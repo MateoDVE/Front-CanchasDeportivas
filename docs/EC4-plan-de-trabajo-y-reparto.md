@@ -4,20 +4,22 @@
 
 | Responsable | Trabajo asignado | Entregable |
 | --- | --- | --- |
-| Mateo | Configuración BDD, proceso de reserva y ejecución conjunta | Escenario PR-01, pasos en TypeScript, reporte de los 17 casos y commit probado |
-| Marcelo | CRUD de Complejo y medición de cobertura del backend | Ocho casos con sus pasos y resultados, reporte de cobertura y capturas |
-| Robert | CRUD de Cancha | Ocho casos con sus pasos y resultados, incluida la verificación de la baja lógica |
-| Ostin | Exclusivamente el informe | Redacta las nueve secciones y comparte el PDF con el equipo para la entrega individual |
+| [Mateo](ec4/mateo/README.md) | Configuración BDD, proceso de reserva y ejecución conjunta | Escenario PR-01, pasos en TypeScript, reporte de los 17 casos y commit probado |
+| [Marcelo](ec4/marcelo/README.md) | CRUD de Complejo y [medición de cobertura del backend](ec4/marcelo/cobertura.md) | Ocho casos con sus pasos y resultados, reporte de cobertura y capturas |
+| [Robert](ec4/robert/README.md) | CRUD de Cancha | Ocho casos con sus pasos y resultados, incluida la verificación de la baja lógica |
+| [Ostin](ec4/ostin/README.md) | Exclusivamente el informe | Redacta las nueve secciones y comparte el PDF con el equipo para la entrega individual |
 
 ## Cómo convertir un caso en una prueba de integración
 
 1. **Dado** establece el estado inicial mediante la API. Crear los datos propios del escenario, iniciar sesión con el rol correspondiente y guardar los IDs devueltos.
-2. **Cuando** ejecuta la operación que se quiere comprobar. Guardar la respuesta HTTP en el contexto de ese escenario para que el paso siguiente pueda inspeccionarla.
-3. **Entonces** comprueba tanto la respuesta como el estado del sistema. Para un alta, consultar el registro creado. Para un cambio rechazado, volver a leer el registro y comparar su valor con el que tenía antes.
+2. **Cuando** ejecuta la operación que se quiere comprobar. En un paso dedicado a una sola respuesta esperada se puede validar allí el estado HTTP. Si se comparte el paso entre casos válidos e inválidos, guardar la respuesta en una fixture del escenario para que cada `Entonces` compruebe su propio resultado.
+3. **Entonces** comprueba el efecto observable. Para un alta, consultar el registro creado. Para un cambio rechazado, volver a leer el registro y comparar su valor con el que tenía antes.
 4. Incluir el ID en el nombre de cada escenario o en cada fila de ejemplos para reconocerlo en el reporte. Cada CRUD suma dos altas válidas, un alta inválida, dos cambios válidos, un cambio inválido, una consulta y una baja. Con PR-01 son **17 ejecuciones**.
 5. Preparar datos independientes por ejecución. Evitar que un caso de consulta dependa del éxito de un caso de alta anterior. Al terminar, retirar los datos propios según el mecanismo que ya utiliza la fixture.
 
 ## Mateo · Proceso principal y ejecución conjunta
+
+La [guía de ejecución de Mateo](ec4/mateo/README.md) contiene el comando para repetir PR-01, los pasos implementados y la evidencia del recorrido local. Marcelo y Robert pueden usar la misma configuración para incorporar sus archivos Gherkin.
 
 1. Configurar Playwright para ejecutar los archivos Gherkin en español con sus definiciones de pasos en TypeScript. Compartir con Marcelo y Robert el comando de ejecución, la ubicación de los archivos y cómo preparar las sesiones de prueba. Usar el cliente HTTP de Playwright para realizar peticiones a la API.
 2. Implementar **PR-01** en `reserva.feature`. Usar una cancha activa y un horario futuro disponible. Conservar el ID de la reserva durante todo el recorrido. Las cuatro filas siguientes forman **un único caso exitoso**.
@@ -34,8 +36,8 @@
 
 ### Cómo dejar el entorno listo para los demás
 
-- Partir de [la configuración de Playwright](../playwright.config.ts) y de las fixtures de [reservas](../e2e/fixtures/reservas.ts) y [administración](../e2e/fixtures/administracion.ts). Revisar cómo preparan los usuarios, los contextos HTTP por rol y los datos de prueba. Reutilizar solo la preparación que corresponda al escenario.
-- Configurar un adaptador que vincule los archivos Gherkin con Playwright. Proponer un archivo por bloque y sus pasos TypeScript asociados. Documentar el comando real que descubre los escenarios y el que los ejecuta. Si el adaptador genera pruebas intermedias, incluir esa generación antes de la ejecución.
+- Usar la configuración de EC4 y sus sesiones HTTP por rol. Cada escenario puede solicitar un complejo o una cancha propios y la fixture se encarga de la limpieza al finalizar. [Configuración de EC4](../ec4/playwright.config.ts) · [Fixtures compartidas](../ec4/fixtures.ts)
+- Agregar un archivo Gherkin por bloque en `ec4/features/` y sus pasos en `ec4/steps/`. Los comandos `npm run test:ec4` y `npm run test:ec4:local` ya ejecutan el generador de `playwright-bdd` antes de Playwright.
 - Comprobar la configuración ejecutando primero un solo ID. Marcelo y Robert deben poder repetirlo desde el repositorio con las mismas instrucciones. Para la ejecución conjunta, comprobar en el listado del corredor que aparecen PR-01, CO-01 a CO-08 y CA-01 a CA-08 una sola vez cada uno.
 
 ### Cómo observar el pago y la anulación
@@ -68,7 +70,7 @@ Implementar estos casos en `complejos.feature`. Preparar registros de prueba ind
 
 ### Cómo obtener la cobertura de esa misma ejecución
 
-1. Seleccionar y documentar una herramienta de cobertura de Node compatible con el arranque del backend. Configurar la salida del reporte en una carpeta dedicada al EC4 y definir los módulos incluidos. Si se ejecuta JavaScript compilado, verificar que el reporte permita identificar los archivos fuente correspondientes.
+1. Seguir la guía de Marcelo para medir el proceso Nest con V8 y generar el HTML con c8. Cada ejecución tiene su propia carpeta y el reporte muestra los archivos TypeScript por medio de los mapas de fuentes. [Comandos de cobertura](ec4/marcelo/cobertura.md)
 2. Iniciar la API bajo la herramienta, apuntar el cliente de Playwright a esa instancia y avisar a Mateo cuando esté lista. Partir de una medición limpia para que el reporte corresponda a los escenarios del EC4.
 3. Cuando Mateo termine la corrida conjunta, finalizar la recolección según la herramienta. Abrir el reporte y verificar que aparezcan archivos del backend recorridos por los escenarios. Si aparece vacío, revisar la instancia a la que apuntó Playwright y qué proceso se instrumentó.
 4. Entregar una captura del resumen y otra de un archivo que permita explicar una línea o rama cubierta o pendiente. Anotar el comando utilizado, los commits de frontend y backend y el alcance para que Ostin pueda vincular la cobertura con esa corrida.
@@ -92,23 +94,10 @@ Implementar estos casos en `canchas.feature`. Preparar un complejo propio para a
 
 - Preparar un complejo activo con la fixture de administración y guardar su ID real. Enviar ese ID en las altas de cancha. Trabajar con el listado administrativo de `/api/v1/admin/courts` para poder comprobar también la baja lógica.
 - Usar `POST /api/v1/admin/courts` para las altas y `PUT /api/v1/admin/courts/:id` para las ediciones. Para CA-03, dar un nombre distintivo a la cancha y consultar su ausencia en el complejo después del rechazo.
-- En CA-06, comparar la tarifa antes y después mediante una nueva lectura. En CA-08, comprobar primero que la cancha está activa, llamar a `toggle` una sola vez y buscarla de nuevo en el listado administrativo. Una segunda llamada invertiría el estado que se quiere demostrar.
+- En CA-06, comparar la tarifa antes y después mediante una nueva lectura. En CA-08, comprobar que la cancha está activa, llamar a `toggle` una sola vez y releer el mismo ID con `GET /api/v1/courts/:id`. Una segunda llamada invertiría el estado que se quiere demostrar.
 - Entregar a Ostin los ocho resultados y una evidencia que permita seguir el ID de una cancha desde su preparación hasta la verificación posterior a la operación.
 
-Ejemplo para redactar CA-06 en el archivo de escenarios:
-
-```gherkin
-# language: es
-Característica: Administración de canchas
-
-  Escenario: CA-06 Conservar la tarifa cuando se rechaza un precio cero
-    Dado que el administrador tiene una cancha con tarifa de 100 Bs por hora
-    Cuando intenta cambiar la tarifa de esa cancha a 0 Bs por hora
-    Entonces la API rechaza el cambio por precio inválido
-    Y al consultar la misma cancha su tarifa sigue siendo 100 Bs por hora
-```
-
-El primer paso guarda el ID y la tarifa inicial. El segundo envía la petición y conserva la respuesta. Los dos últimos comprueban el error de validación y consultan por separado el valor persistido. Si cualquiera de las dos comprobaciones falla, registrar el dato observado.
+El [ejemplo completo de CA-06](ec4/robert/README.md#ejemplo-completo-de-una-modificación-rechazada) incluye el Gherkin, los pasos TypeScript y cómo adjuntar la tarifa consultada después del rechazo.
 
 ## Ostin · Informe y entrega individual
 
