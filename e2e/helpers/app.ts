@@ -1,4 +1,7 @@
 import { expect, type APIRequestContext, type Page, type TestInfo } from '@playwright/test';
+import { boliviaDate, receiptPngBase64 } from '../data/reservation';
+
+export { boliviaDate };
 
 export const apiUrl = process.env['E2E_API_URL'] || 'http://localhost:3000/api/v1';
 export type Role = 'CLIENTE' | 'SECRETARIA' | 'ADMIN';
@@ -22,15 +25,6 @@ export async function demoLogin(page: Page, role: Role) {
   const token = await page.evaluate(() => localStorage.getItem('access_token'));
   if (!token) throw new Error(`No se obtuvo sesión ${role}`);
   return token;
-}
-
-export function boliviaDate(offset = 0) {
-  const today = new Intl.DateTimeFormat('en-CA', {
-    timeZone: 'America/La_Paz', year: 'numeric', month: '2-digit', day: '2-digit',
-  }).format(new Date());
-  const date = new Date(`${today}T12:00:00Z`);
-  date.setUTCDate(date.getUTCDate() + offset);
-  return date.toISOString().slice(0, 10);
 }
 
 export async function chooseDate(page: Page, date: string) {
@@ -87,7 +81,7 @@ export async function sendReceipt(page: Page) {
   // PNG sintético de 1 píxel: no representa una transacción bancaria real.
   await page.locator('input[type=file]').setInputFiles({
     name: 'EC3-comprobante-sintetico.png', mimeType: 'image/png',
-    buffer: Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a0l8AAAAASUVORK5CYII=', 'base64'),
+    buffer: Buffer.from(receiptPngBase64, 'base64'),
   });
   await page.getByRole('button', { name: 'Enviar comprobante a validación' }).click();
   await expect(page.getByRole('heading', { name: 'Comprobante enviado' })).toBeVisible();
