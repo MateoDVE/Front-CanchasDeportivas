@@ -1,0 +1,91 @@
+{
+  "caso": "PR-01",
+  "escenario": "PR-01 El cliente paga su reserva por completo y luego la anula",
+  "resultado": "passed",
+  "reintentos": 0,
+  "entorno": "API Nest en localhost con repositorios en memoria y almacenamiento de comprobantes simulado",
+  "comando": "npm run test:ec4 -- --grep PR-01",
+  "versiones": {
+    "frontendBase": "e3abe5f30d07ee30cd083ee31d7f2b13197c0b3a",
+    "implementacion": "Suite EC4 local sobre el commit base del frontend",
+    "backend": "c3d91314ce5c77a3177edfd2e72c9b542ee62ca9",
+    "playwright": "1.65.1",
+    "playwrightBdd": "9.2.1"
+  },
+  "recorrido": {
+    "slot": {
+      "courtId": 1,
+      "date": "2026-11-29",
+      "startTime": "10:00",
+      "endTime": "11:00"
+    },
+    "balances": [
+      {
+        "reservationId": "fb84e8ad-aa21-4916-b50d-fedabf08fea6",
+        "totalPrice": 100,
+        "advanceRequired": 25,
+        "totalPaid": 0,
+        "pendingBalance": 100,
+        "isFullyPaid": false,
+        "status": "TEMPORAL"
+      },
+      {
+        "reservationId": "fb84e8ad-aa21-4916-b50d-fedabf08fea6",
+        "totalPrice": 100,
+        "advanceRequired": 25,
+        "totalPaid": 0,
+        "pendingBalance": 100,
+        "isFullyPaid": false,
+        "status": "PENDING_VALIDATION"
+      },
+      {
+        "reservationId": "fb84e8ad-aa21-4916-b50d-fedabf08fea6",
+        "totalPrice": 100,
+        "advanceRequired": 25,
+        "totalPaid": 25,
+        "pendingBalance": 75,
+        "isFullyPaid": false,
+        "status": "CONFIRMED"
+      },
+      {
+        "reservationId": "fb84e8ad-aa21-4916-b50d-fedabf08fea6",
+        "totalPrice": 100,
+        "advanceRequired": 25,
+        "totalPaid": 100,
+        "pendingBalance": 0,
+        "isFullyPaid": true,
+        "status": "CONFIRMED"
+      },
+      {
+        "reservationId": "fb84e8ad-aa21-4916-b50d-fedabf08fea6",
+        "totalPrice": 100,
+        "advanceRequired": 25,
+        "totalPaid": 100,
+        "pendingBalance": 0,
+        "isFullyPaid": true,
+        "status": "CANCELLED"
+      }
+    ],
+    "id": "fb84e8ad-aa21-4916-b50d-fedabf08fea6",
+    "advanceId": 1
+  },
+  "verificacionPosterior": {
+    "canchaActiva": false,
+    "complejoEnListadoActivo": false
+  },
+  "repetibilidad": {
+    "comando": "npm run test:ec4:local -- --grep PR-01 --repeat-each=2",
+    "ejecuciones": [
+      {
+        "resultado": "passed",
+        "reserva": "318c055f-3fb1-4588-b705-bde884305960",
+        "cancha": 1
+      },
+      {
+        "resultado": "passed",
+        "reserva": "2be25566-89a1-44ac-bf59-922c856f2069",
+        "cancha": 2
+      }
+    ]
+  }
+}
