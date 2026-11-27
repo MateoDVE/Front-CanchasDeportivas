@@ -28,6 +28,8 @@ export class SecretaryDashboardComponent implements OnInit, OnDestroy {
 
   // Fecha operativa (por defecto hoy)
   selectedDate = signal<string>(this.todayInBolivia());
+  selectedEndDate = signal(this.selectedDate());
+  invalidRange = computed(() => !this.selectedEndDate() || this.selectedEndDate() < this.selectedDate());
   private boardRequestVersion = 0;
   private checkinRequestVersion = 0;
 
@@ -35,11 +37,17 @@ export class SecretaryDashboardComponent implements OnInit, OnDestroy {
     return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/La_Paz' }).format(new Date());
   }
 
-  selectDate(date: string): void {
+  selectDate(date: string, keepEnd = false): void {
     const parsed = new Date(`${date}T12:00:00Z`);
     if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !Number.isFinite(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== date) return;
+    if (!keepEnd || this.selectedEndDate() < date) this.selectedEndDate.set(date);
     this.selectedDate.set(date);
     this.onDateChange();
+  }
+
+  selectEndDate(date: string): void {
+    this.selectedEndDate.set(date);
+    this.refreshBoardRange();
   }
 
   moveDate(days: number): void {
@@ -219,28 +227,35 @@ export class SecretaryDashboardComponent implements OnInit, OnDestroy {
   actionReason = signal<string>('');
   rescheduleDate = signal<string>('');
   rescheduleStartTime = signal<string>('');
-  rescheduleEndTime = signal<string>('');
 
   rescheduleSlots = signal<SlotAvailability[]>([]);
   rescheduleHoursLoading = signal(false);
   rescheduleHoursError = signal('');
   rescheduleSubmitting = signal(false);
   private rescheduleHoursVersion = 0;
-  rescheduleStarts = computed(() => this.rescheduleSlots().filter(slot => slot.isAvailable &&
-    new Date(`${this.rescheduleDate()}T${slot.startTime}:00-04:00`).getTime() > Date.now()).map(slot => slot.startTime));
-  rescheduleEnds = computed(() => {
+  private readonly availableIntervals = computed(() => {
+    const reservation = this.activeReservationAction()?.reservation;
+    const minutes = (time: string) => Number(time.slice(0, 2)) * 60 + Number(time.slice(3, 5));
+    const duration = minutes(reservation?.endTime ?? '') - minutes(reservation?.startTime ?? '');
+    const intervals = new Map<string, string>();
     const slots = this.rescheduleSlots();
-    const index = slots.findIndex(slot => slot.startTime === this.rescheduleStartTime());
-    const ends: string[] = [];
-    if (index < 0) return ends;
-    let next = this.rescheduleStartTime();
-    for (const slot of slots.slice(index)) {
-      if (!slot.isAvailable || slot.startTime !== next) break;
-      ends.push(slot.endTime);
-      next = slot.endTime;
+    for (let i = 0; i < slots.length; i++) {
+      const start = slots[i].startTime;
+      if (new Date(`${this.rescheduleDate()}T${start}:00-04:00`).getTime() <= Date.now()) continue;
+      let next = start;
+      for (let j = i; j < slots.length; j++) {
+        const slot = slots[j];
+        if (!slot.isAvailable || slot.startTime !== next) break;
+        next = slot.endTime;
+        const length = minutes(next) - minutes(start);
+        if (length === duration) intervals.set(start, next);
+        if (length >= duration) break;
+      }
     }
-    return ends;
+    return intervals;
   });
+  rescheduleStarts = computed(() => [...this.availableIntervals().keys()]);
+  rescheduleEndTime = computed(() => this.availableIntervals().get(this.rescheduleStartTime()) ?? '');
 
   private rescheduleNotice(title: string, message: string, danger = false): void {
     void this.confirmation.confirm({ title, message, danger, acknowledgeOnly: true, confirmText: 'Entendido' });
@@ -248,13 +263,11 @@ export class SecretaryDashboardComponent implements OnInit, OnDestroy {
 
   changeRescheduleStart(time: string): void {
     this.rescheduleStartTime.set(time);
-    this.rescheduleEndTime.set('');
   }
 
   loadRescheduleHours(): void {
     const version = ++this.rescheduleHoursVersion;
     this.rescheduleStartTime.set('');
-    this.rescheduleEndTime.set('');
     this.rescheduleSlots.set([]);
     this.rescheduleHoursError.set('');
     this.rescheduleHoursLoading.set(false);
@@ -350,7 +363,8 @@ export class SecretaryDashboardComponent implements OnInit, OnDestroy {
     const version = ++this.boardRequestVersion;
     this.boardData.set(null);
     this.loading.set(true);
-    this.secretaryService.getOperationalBoard(this.selectedDate()).subscribe({
+    if (this.invalidRange()) { this.loading.set(false); return; }
+    this.secretaryService.getOperationalBoard(this.selectedDate(), this.selectedEndDate()).subscribe({
       next: (data: any) => {
         if (version !== this.boardRequestVersion) return;
         if (data) {
@@ -375,16 +389,20 @@ export class SecretaryDashboardComponent implements OnInit, OnDestroy {
     });
   }
 
-  onDateChange(): void {
+  private refreshBoardRange(): void {
     this.boardPage.set(1);
     this.clearAlerts();
     this.searchResults.set([]);
     this.activeReservationAction.set(null);
     this.handleQuickSearch();
+    this.loadBoardData();
+  }
+
+  onDateChange(): void {
+    this.refreshBoardRange();
     this.declaredCash.set(null);
     this.shiftNotes.set('');
     this.shiftCloseResult.set(null);
-    this.loadBoardData();
     this.loadShiftSummary();
   }
 
@@ -394,13 +412,13 @@ export class SecretaryDashboardComponent implements OnInit, OnDestroy {
     const version = ++this.checkinRequestVersion;
     this.searchingCheckin.set(false);
     const q = this.searchQuery().trim();
-    if (!q) {
+    if (!q || this.invalidRange()) {
       this.searchResults.set([]);
       return;
     }
 
     this.searchingCheckin.set(true);
-    this.secretaryService.quickSearch(q, this.selectedDate()).subscribe({
+    this.secretaryService.quickSearch(q, this.selectedDate(), this.selectedEndDate()).subscribe({
       next: (results: any[]) => {
         if (version !== this.checkinRequestVersion) return;
         const mapped = (results || []).map((item) => {
@@ -582,8 +600,8 @@ export class SecretaryDashboardComponent implements OnInit, OnDestroy {
     const date = this.rescheduleDate();
     const start = this.rescheduleStartTime();
     const end = this.rescheduleEndTime();
-    if (this.rescheduleHoursLoading() || !this.rescheduleStarts().includes(start) || !this.rescheduleEnds().includes(end) || new Date(`${date}T${start}:00-04:00`).getTime() <= Date.now()) {
-      this.rescheduleNotice('Selecciona un horario válido', 'Elige una fecha futura y horas disponibles. La duración mínima es de 30 minutos y todos los bloques deben estar libres.', true);
+    if (this.rescheduleHoursLoading() || !this.rescheduleStarts().includes(start) || !end || new Date(`${date}T${start}:00-04:00`).getTime() <= Date.now()) {
+      this.rescheduleNotice('Selecciona un horario válido', 'Elige una fecha futura y horas disponibles. El horario debe cubrir toda la duración original.', true);
       return;
     }
     if (date === (action.reservation.reservationDate || this.selectedDate()) && start === action.reservation.startTime?.slice(0, 5) && end === action.reservation.endTime?.slice(0, 5)) {

@@ -1,6 +1,6 @@
 import { CourtCoverComponent } from '../../components/court-cover/court-cover';
 import { ConfirmationService } from '../../services/confirmation.service';
-import { Component, OnInit, signal, inject } from '@angular/core';
+import { Component, OnInit, computed, signal, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import {
@@ -144,6 +144,11 @@ export class AdminDashboardComponent implements OnInit {
 
   // Tab 5: Auditoría de Reservas & Cajas
   auditReservations = signal<any[]>([]);
+  auditStartDate = signal('');
+  auditEndDate = signal('');
+  filteredAuditReservations = computed(() => this.auditReservations().filter(reservation =>
+    (!this.auditStartDate() || reservation.reservationDate >= this.auditStartDate()) &&
+    (!this.auditEndDate() || reservation.reservationDate <= this.auditEndDate())));
   reservationFilterStatus = signal<string>('');
   cashShiftsAudit = signal<CashShiftAuditItem[]>([]);
 

@@ -544,8 +544,8 @@ describe('SecretaryDashboardComponent', () => {
     component.selectDate('2026-12-31');
     component.moveDate(1);
     expect(component.selectedDate()).toBe('2027-01-01');
-    expect(secretary.getOperationalBoard).toHaveBeenCalledWith('2027-01-01');
-    expect(secretary.quickSearch).toHaveBeenCalledWith('Ana', '2027-01-01');
+    expect(secretary.getOperationalBoard).toHaveBeenCalledWith('2027-01-01', '2027-01-01');
+    expect(secretary.quickSearch).toHaveBeenCalledWith('Ana', '2027-01-01', '2027-01-01');
     component.moveDate(-1);
     expect(component.selectedDate()).toBe('2026-12-31');
   });
@@ -939,9 +939,9 @@ describe('SecretaryDashboardComponent', () => {
     component.openRescheduleModal(reschedulable);
     expect(secretary.getRescheduleAvailability).toHaveBeenCalledWith('R1', '2030-01-07');
     expect(component.rescheduleStartTime()).toBe('');
-    expect(component.rescheduleStarts()).toEqual(['10:00', '10:30', '11:30']);
+    expect(component.rescheduleStarts()).toEqual(['10:00']);
     component.changeRescheduleStart('10:00');
-    expect(component.rescheduleEnds()).toEqual(['10:30', '11:00']);
+    expect(component.rescheduleEndTime()).toBe('11:00');
   });
 
   it('bloquea una segunda reprogramación y explica el motivo en modal', () => {
@@ -961,7 +961,6 @@ describe('SecretaryDashboardComponent', () => {
   it('confirma y comunica el éxito con fecha y horas', async () => {
     component.openRescheduleModal(reschedulable);
     component.changeRescheduleStart('10:00');
-    component.rescheduleEndTime.set('11:00');
     await component.submitReschedule();
     expect(secretary.rescheduleReservation).toHaveBeenCalledWith('R1', jasmine.objectContaining({ newDate: '2030-01-07', newStartTime: '10:00', newEndTime: '11:00' }));
     expect(confirmation.confirm).toHaveBeenCalledWith(jasmine.objectContaining({ title: 'Confirmar reprogramación' }));
@@ -973,7 +972,6 @@ describe('SecretaryDashboardComponent', () => {
     confirmation.confirm.and.resolveTo(false);
     component.openRescheduleModal(reschedulable);
     component.changeRescheduleStart('10:00');
-    component.rescheduleEndTime.set('11:00');
     await component.submitReschedule();
     expect(secretary.rescheduleReservation).not.toHaveBeenCalled();
     expect(component.activeReservationAction()).not.toBeNull();
@@ -983,7 +981,6 @@ describe('SecretaryDashboardComponent', () => {
     secretary.rescheduleReservation.and.returnValue(throwError(() => ({ error: { message: ['El horario ya está ocupado.', 'Selecciona otro horario.'] } })));
     component.openRescheduleModal(reschedulable);
     component.changeRescheduleStart('10:00');
-    component.rescheduleEndTime.set('11:00');
     await component.submitReschedule();
     expect(confirmation.confirm).toHaveBeenCalledWith(jasmine.objectContaining({ title: 'No se pudo reprogramar', message: 'El horario ya está ocupado.\nSelecciona otro horario.', acknowledgeOnly: true }));
     expect(component.rescheduleStartTime()).toBe('10:00');
@@ -992,8 +989,7 @@ describe('SecretaryDashboardComponent', () => {
 
   it('rechaza una hora de fin que atraviesa un bloque ocupado', async () => {
     component.openRescheduleModal(reschedulable);
-    component.changeRescheduleStart('10:00');
-    component.rescheduleEndTime.set('12:00');
+    component.changeRescheduleStart('10:30');
     await component.submitReschedule();
     expect(secretary.rescheduleReservation).not.toHaveBeenCalled();
   });
@@ -1003,7 +999,6 @@ describe('SecretaryDashboardComponent', () => {
     secretary.rescheduleReservation.and.returnValue(pending);
     component.openRescheduleModal(reschedulable);
     component.changeRescheduleStart('10:00');
-    component.rescheduleEndTime.set('11:00');
     await component.submitReschedule();
     await component.submitReschedule();
     component.closeActionModal();

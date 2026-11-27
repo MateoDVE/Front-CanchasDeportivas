@@ -570,7 +570,16 @@
             <h2>Historial Global de Reservas</h2>
             <p>Búsqueda y supervisión de todas las reservas de la plataforma.</p>
           </div>
-            <label for="reservation-status-filter">
+          <label>Fecha de inicio
+            <input type="date" class="form-input" [ngModel]="auditStartDate()" (ngModelChange)="auditStartDate.set($event)" [max]="auditEndDate()" />
+          </label>
+          <label>Fecha de fin
+            <input type="date" class="form-input" [ngModel]="auditEndDate()" (ngModelChange)="auditEndDate.set($event)" [min]="auditStartDate()" />
+          </label>
+          @if(auditEndDate() && auditEndDate() < auditStartDate()){
+            <span role="alert">La fecha de fin debe ser igual o posterior al inicio.</span>
+          }
+          <label for="reservation-status-filter">
               Filtrar por estado:
             </label>
           <select
@@ -600,7 +609,7 @@
             </tr>
           </thead>
           <tbody>
-            @for(r of auditReservations(); track r.id){
+            @for(r of filteredAuditReservations(); track r.id){
               <tr>
                 <td><small>{{ r.id }}</small></td>
                 <td><strong>{{ r.courtName || r.courtId }}</strong></td>
@@ -620,6 +629,8 @@
                   }
                 </td>
               </tr>
+            } @empty {
+              <tr><td colspan="7">No hay reservas para los filtros seleccionados.</td></tr>
             }
           </tbody>
         </table></section>

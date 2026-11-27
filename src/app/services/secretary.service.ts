@@ -111,9 +111,10 @@ export class SecretaryService {
   private readonly apiRoot = environment.apiUrl;
 
   // HU-SEC-02: Tablero Operativo Diario
-  getOperationalBoard(date?: string): Observable<OperationalBoardOutput> {
+  getOperationalBoard(date?: string, endDate?: string): Observable<OperationalBoardOutput> {
     let params = new HttpParams();
     if (date) params = params.set('date', date);
+    if (endDate) params = params.set('endDate', endDate);
     return this.http.get<OperationalBoardOutput>(`${this.baseUrl}/operational-board`, { params });
   }
 
@@ -145,9 +146,10 @@ export class SecretaryService {
   }
 
   // HU-SEC-13: Búsqueda rápida de check-in (por CI o ID)
-  quickSearch(query: string, date?: string): Observable<any[]> {
+  quickSearch(query: string, date?: string, endDate?: string): Observable<any[]> {
     let params = new HttpParams().set('q', query);
     if (date) params = params.set('date', date);
+    if (endDate) params = params.set('endDate', endDate);
     return this.http.get<any[]>(`${this.baseUrl}/checkin/search`, { params });
   }
 
