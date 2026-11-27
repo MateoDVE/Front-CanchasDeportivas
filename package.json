@@ -27,7 +27,11 @@
     "test:e2e:anulacion": "playwright test reservas-anulacion.spec.ts",
     "test:e2e:motivos": "playwright test pagos-motivos.spec.ts",
     "test:e2e:pagos-anulacion": "playwright test --grep @ostin",
-    "test:e2e:summary:pagos": "node e2e/summarize.mjs ostin"
+    "test:e2e:summary:pagos": "node e2e/summarize.mjs ostin",
+    "test:ec4": "bddgen -c ec4/playwright.config.ts && playwright test -c ec4/playwright.config.ts",
+    "test:ec4:local": "bddgen -c ec4/playwright.local.config.ts && playwright test -c ec4/playwright.local.config.ts",
+    "test:ec4:typecheck": "tsc -p ec4/tsconfig.json",
+    "test:ec4:report": "playwright show-report ec4/artifacts/html"
   },
   "prettier": {
     "printWidth": 100,
@@ -73,6 +77,7 @@
     "karma-coverage": "~2.2.0",
     "karma-jasmine": "~5.1.0",
     "karma-jasmine-html-reporter": "~2.1.0",
+    "playwright-bdd": "9.2.1",
     "typescript": "~5.9.2"
   }
 }

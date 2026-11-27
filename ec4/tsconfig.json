@@ -1,0 +1,4 @@
+{
+  "extends": "../e2e/tsconfig.json",
+  "include": ["playwright*.config.ts", "fixtures.ts", "support/**/*.ts", "steps/**/*.ts"]
+}
