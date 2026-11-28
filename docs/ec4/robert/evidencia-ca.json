@@ -1,0 +1,189 @@
+{
+  "ejecucion": {
+    "fecha": "2026-11-28T20:33:38.431Z",
+    "duracionMs": 3404,
+    "esperados": 8,
+    "fallidos": 0,
+    "entorno": "API Nest local con repositorios en memoria",
+    "commit": "a55372ebe73dec28952c3c8a5487ba1d4708ad34"
+  },
+  "casos": [
+    {
+      "id": "CA-01",
+      "titulo": "CA-01 Registrar una cancha válida en un complejo",
+      "estado": "passed",
+      "duracionMs": 92,
+      "adjuntos": {
+        "alta-Cancha Norte": {
+          "respuesta": {
+            "id": 1,
+            "complexId": 1,
+            "name": "Cancha Norte",
+            "courtType": "Futsal",
+            "pricePerHour": 100,
+            "isActive": true,
+            "images": []
+          },
+          "lectura": {
+            "id": 1,
+            "complexId": 1,
+            "name": "Cancha Norte",
+            "courtType": "Futsal",
+            "pricePerHour": 100,
+            "isActive": true,
+            "images": []
+          }
+        }
+      }
+    },
+    {
+      "id": "CA-02",
+      "titulo": "CA-02 Registrar una cancha válida en un complejo",
+      "estado": "passed",
+      "duracionMs": 39,
+      "adjuntos": {
+        "alta-Cancha Sur": {
+          "respuesta": {
+            "id": 2,
+            "complexId": 2,
+            "name": "Cancha Sur",
+            "courtType": "Padel",
+            "pricePerHour": 150,
+            "isActive": true,
+            "images": []
+          },
+          "lectura": {
+            "id": 2,
+            "complexId": 2,
+            "name": "Cancha Sur",
+            "courtType": "Padel",
+            "pricePerHour": 150,
+            "isActive": true,
+            "images": []
+          }
+        }
+      }
+    },
+    {
+      "id": "CA-03",
+      "titulo": "CA-03 Rechazar el alta de una cancha con tarifa cero",
+      "estado": "passed",
+      "duracionMs": 41,
+      "adjuntos": {
+        "CA-03-intento": {
+          "complexId": 3,
+          "nombre": "EC4-Cancha-26e77c3e",
+          "precioEnviado": 0,
+          "http": 400,
+          "respuesta": {
+            "message": [
+              "El precio por hora debe ser mayor a 0"
+            ],
+            "error": "Bad Request",
+            "statusCode": 400
+          }
+        },
+        "CA-03-listado-posterior": {
+          "complexId": 3,
+          "nombre": "EC4-Cancha-26e77c3e",
+          "encontrada": null
+        }
+      }
+    },
+    {
+      "id": "CA-04",
+      "titulo": "CA-04 Cambiar el nombre de una cancha",
+      "estado": "passed",
+      "duracionMs": 50,
+      "adjuntos": {
+        "CA-04-lectura-posterior": {
+          "id": 3,
+          "complexId": 4,
+          "name": "Cancha Principal",
+          "courtType": "Futsal",
+          "pricePerHour": 100,
+          "isActive": true,
+          "images": []
+        }
+      }
+    },
+    {
+      "id": "CA-05",
+      "titulo": "CA-05 Actualizar la tarifa de una cancha",
+      "estado": "passed",
+      "duracionMs": 49,
+      "adjuntos": {
+        "CA-05-lectura-posterior": {
+          "id": 4,
+          "complexId": 5,
+          "name": "Cancha EC4-5",
+          "courtType": "Futsal",
+          "pricePerHour": 120,
+          "isActive": true,
+          "images": []
+        }
+      }
+    },
+    {
+      "id": "CA-06",
+      "titulo": "CA-06 Conservar la tarifa cuando se rechaza un precio cero",
+      "estado": "passed",
+      "duracionMs": 42,
+      "adjuntos": {
+        "CA-06-intento": {
+          "id": 5,
+          "precioEnviado": 0,
+          "http": 400,
+          "respuesta": {
+            "message": [
+              "pricePerHour must be a positive number"
+            ],
+            "error": "Bad Request",
+            "statusCode": 400
+          }
+        },
+        "CA-06-tarifa-posterior": {
+          "id": 5,
+          "tarifaObservada": 100
+        }
+      }
+    },
+    {
+      "id": "CA-07",
+      "titulo": "CA-07 Consultar una cancha en el listado administrativo",
+      "estado": "passed",
+      "duracionMs": 39,
+      "adjuntos": {
+        "CA-07-fila": {
+          "courtId": 6,
+          "totalListado": 6,
+          "fila": {
+            "id": 6,
+            "complexId": 7,
+            "name": "Cancha EC4-7",
+            "courtType": "Futsal",
+            "pricePerHour": 100,
+            "isActive": true,
+            "images": []
+          }
+        }
+      }
+    },
+    {
+      "id": "CA-08",
+      "titulo": "CA-08 Dar de baja una cancha activa",
+      "estado": "passed",
+      "duracionMs": 34,
+      "adjuntos": {
+        "CA-08-estado-antes": {
+          "id": 7,
+          "isActive": true
+        },
+        "CA-08-estado-despues": {
+          "id": 7,
+          "isActive": false
+        }
+      }
+    }
+  ]
+}

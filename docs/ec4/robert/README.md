@@ -96,3 +96,22 @@ npm run test:ec4:report
 ```
 
 Comprueba que aparecen **ocho ID distintos**. Entrega a Ostin los archivos de escenarios y pasos, los resultados por ID, el intento y la lectura posterior de CA-06 y el estado antes y después de CA-08. Conserva los adjuntos con el reporte de la ejecución correspondiente. A Mateo le corresponde integrar este bloque en la corrida de 17 casos.
+
+## Resultados del bloque
+
+Los ocho casos pasaron en la API local con repositorios en memoria (`npm run test:ec4:local -- --grep "CA-"`, 8 passed en 3,4 s). La suite completa con PR-01 también pasó (9 passed). El [registro de ejecución](evidencia-ca.json) conserva el resultado por ID y los adjuntos JSON de cada caso.
+
+| ID | Resultado | Evidencia adjunta |
+| --- | --- | --- |
+| CA-01 | Pasó | `alta-Cancha Norte`: respuesta 201 y lectura por ID (Futsal, Bs 100/h, activa). |
+| CA-02 | Pasó | `alta-Cancha Sur`: respuesta 201 y lectura por ID (Padel, Bs 150/h, activa). |
+| CA-03 | Pasó | `CA-03-intento` (HTTP 400, "El precio por hora debe ser mayor a 0") y `CA-03-listado-posterior` sin el nombre exclusivo. |
+| CA-04 | Pasó | `CA-04-lectura-posterior`: nombre Cancha Principal y mismo complejo. |
+| CA-05 | Pasó | `CA-05-lectura-posterior`: tarifa Bs 120/h. |
+| CA-06 | Pasó | `CA-06-intento` (precio 0, HTTP 400) y `CA-06-tarifa-posterior` con Bs 100/h. |
+| CA-07 | Pasó | `CA-07-fila`: fila localizada por ID en `GET admin/courts` con complejo, Futsal y Bs 100/h. |
+| CA-08 | Pasó | `CA-08-estado-antes` (`isActive: true`) y `CA-08-estado-despues` (`isActive: false`) tras un solo `toggle`. |
+
+Archivos del bloque: [canchas.feature](../../../ec4/features/canchas.feature), [canchas.steps.ts](../../../ec4/steps/canchas.steps.ts) y [support/canchas.ts](../../../ec4/support/canchas.ts). La fixture `canchas` de [fixtures.ts](../../../ec4/fixtures.ts) registra las altas creadas en cada caso y las desactiva al terminar, antes de dar de baja el complejo de prueba.
+
+En Linux, la configuración local espera el backend en `../back-canchas-deportivas` (con minúsculas) y un `dist` recompilado con `npm run build`.
