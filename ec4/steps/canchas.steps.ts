@@ -1,7 +1,9 @@
 import { expect, type APIRequestContext, type APIResponse } from '@playwright/test';
 import { Given, When, Then, test } from '../fixtures';
 import {
+  buscarPorNombre,
   consultarCancha,
+  nombreUnico,
   type Cancha,
   type CanchasScenario,
   type RespuestaObservada,
@@ -81,6 +83,51 @@ Then(
     });
   },
 );
+
+// ---------------------------------------------------------------------------
+// Alta rechazada (CA-03)
+// ---------------------------------------------------------------------------
+
+Given(
+  'que el complejo de prueba no tiene una cancha con un nombre exclusivo',
+  async ({ adminApi, canchas }) => {
+    canchas.nombre = nombreUnico();
+    const previa = await buscarPorNombre(adminApi, canchas.complexId, canchas.nombre);
+    expect(previa, `${canchas.nombre} no debe existir antes del alta`).toBeUndefined();
+  },
+);
+
+When(
+  'intenta registrar esa cancha de tipo {string} a {int} Bs por hora',
+  async ({ adminApi, canchas }, deporte: string, tarifa: number) => {
+    const nombre = canchas.nombre;
+    if (!nombre) throw new Error('Falta el nombre exclusivo del escenario.');
+    const respuesta = await registrarAlta(adminApi, canchas, {
+      name: nombre,
+      courtType: deporte,
+      pricePerHour: tarifa,
+    });
+    await adjuntar('CA-03-intento', {
+      complexId: canchas.complexId,
+      nombre,
+      precioEnviado: tarifa,
+      http: respuesta.status,
+      respuesta: respuesta.body,
+    });
+  },
+);
+
+Then('el alta se rechaza y el complejo sigue sin esa cancha', async ({ adminApi, canchas }) => {
+  respuestaCon(canchas, 400);
+  const nombre = canchas.nombre ?? '';
+  const posterior = await buscarPorNombre(adminApi, canchas.complexId, nombre);
+  await adjuntar('CA-03-listado-posterior', {
+    complexId: canchas.complexId,
+    nombre,
+    encontrada: posterior ?? null,
+  });
+  expect(posterior, `${nombre} no debe registrarse`).toBeUndefined();
+});
 
 // ---------------------------------------------------------------------------
 // Tarifa de una cancha existente (CA-06)
