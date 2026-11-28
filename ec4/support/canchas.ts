@@ -18,6 +18,7 @@ export interface RespuestaObservada {
 
 /** Contexto de un escenario de canchas: altas propias y última respuesta HTTP. */
 export interface CanchasScenario {
+  complexId: number;
   creadas: number[];
   nombre?: string;
   respuesta?: RespuestaObservada;

@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { expect, type APIRequestContext } from '@playwright/test';
 import { createBdd, test as base } from 'playwright-bdd';
 import { boliviaDate } from '../e2e/data/reservation';
+import { desactivarSiActiva, type CanchasScenario } from './support/canchas';
 import { readJson } from './support/http';
 import {
   releaseReservation,
@@ -21,6 +22,7 @@ interface ScenarioFixtures {
   courtId: number;
   slot: CourtSlot;
   reservation: ReservationScenario;
+  canchas: CanchasScenario;
 }
 
 export const test = base.extend<ScenarioFixtures, Sessions>({
@@ -90,6 +92,16 @@ export const test = base.extend<ScenarioFixtures, Sessions>({
       } finally {
         if (scenario.id) await releaseReservation(clientApi, secretaryApi, scenario.id);
       }
+    }
+  },
+
+  // Depende de complexId para que las altas se desactiven antes de dar de baja el complejo.
+  canchas: async ({ adminApi, complexId }, use) => {
+    const scenario: CanchasScenario = { complexId, creadas: [] };
+    try {
+      await use(scenario);
+    } finally {
+      for (const id of scenario.creadas) await desactivarSiActiva(adminApi, id);
     }
   },
 });
