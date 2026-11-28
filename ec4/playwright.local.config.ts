@@ -5,7 +5,10 @@ import ec4 from './playwright.config';
 
 const port = 3104;
 const origin = `http://127.0.0.1:${port}`;
-const entryPoint = resolve(__dirname, '../../back-canchas-deportivas/dist/main.js');
+const entryPoint = resolve(
+  __dirname,
+  '../../Back-CanchasDeportivas/dist/main.js'
+);
 
 export default defineConfig(ec4, {
   metadata: { entorno: 'API Nest local con repositorios en memoria' },
