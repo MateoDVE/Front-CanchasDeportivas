@@ -218,3 +218,27 @@ Then(
     expect(despues).toMatchObject({ id: courtId, pricePerHour: tarifa });
   },
 );
+
+// ---------------------------------------------------------------------------
+// Consulta en el listado administrativo (CA-07)
+// ---------------------------------------------------------------------------
+
+When('consulta el listado administrativo de canchas', async ({ adminApi, canchas }) => {
+  canchas.respuesta = await observar(await adminApi.get('admin/courts'));
+});
+
+Then(
+  'la cancha aparece en el listado con su complejo, tipo {string} y {int} Bs por hora',
+  async ({ courtId, canchas }, deporte: string, tarifa: number) => {
+    const listado = respuestaCon(canchas, 200).body as Cancha[];
+    const fila = listado.find((c) => c.id === courtId);
+    await adjuntar('CA-07-fila', { courtId, totalListado: listado.length, fila: fila ?? null });
+    expect(fila, `La cancha ${courtId} debe figurar en el listado`).toBeDefined();
+    expect(fila).toMatchObject({
+      id: courtId,
+      complexId: canchas.complexId,
+      courtType: deporte,
+      pricePerHour: tarifa,
+    });
+  },
+);

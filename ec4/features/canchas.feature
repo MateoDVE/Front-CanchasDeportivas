@@ -31,3 +31,8 @@ Característica: Administración de canchas
     Dado que el administrador tiene una cancha con una tarifa de 100 Bs por hora
     Cuando intenta cambiar la tarifa de esa cancha a 0 Bs por hora
     Entonces la cancha conserva su tarifa de 100 Bs por hora
+
+  Escenario: CA-07 Consultar una cancha en el listado administrativo
+    Dado que el administrador tiene una cancha registrada en su complejo
+    Cuando consulta el listado administrativo de canchas
+    Entonces la cancha aparece en el listado con su complejo, tipo "Futsal" y 100 Bs por hora
