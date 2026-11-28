@@ -17,6 +17,16 @@ Característica: Administración de canchas
     Cuando intenta registrar esa cancha de tipo "Futsal" a 0 Bs por hora
     Entonces el alta se rechaza y el complejo sigue sin esa cancha
 
+  Escenario: CA-04 Cambiar el nombre de una cancha
+    Dado que el administrador tiene una cancha registrada en su complejo
+    Cuando cambia el nombre de esa cancha a "Cancha Principal"
+    Entonces la cancha se llama "Cancha Principal" y conserva su complejo
+
+  Escenario: CA-05 Actualizar la tarifa de una cancha
+    Dado que el administrador tiene una cancha con una tarifa de 100 Bs por hora
+    Cuando cambia la tarifa de esa cancha a 120 Bs por hora
+    Entonces la cancha muestra una tarifa de 120 Bs por hora
+
   Escenario: CA-06 Conservar la tarifa cuando se rechaza un precio cero
     Dado que el administrador tiene una cancha con una tarifa de 100 Bs por hora
     Cuando intenta cambiar la tarifa de esa cancha a 0 Bs por hora

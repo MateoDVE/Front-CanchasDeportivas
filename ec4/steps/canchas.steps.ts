@@ -130,6 +130,56 @@ Then('el alta se rechaza y el complejo sigue sin esa cancha', async ({ adminApi,
 });
 
 // ---------------------------------------------------------------------------
+// Ediciones válidas (CA-04, CA-05)
+// ---------------------------------------------------------------------------
+
+Given(
+  'que el administrador tiene una cancha registrada en su complejo',
+  async ({ adminApi, courtId, canchas }) => {
+    const antes = await consultarCancha(adminApi, courtId);
+    expect(antes).toMatchObject({ id: courtId, complexId: canchas.complexId });
+  },
+);
+
+When(
+  'cambia el nombre de esa cancha a {string}',
+  async ({ adminApi, courtId, canchas }, nombre: string) => {
+    canchas.respuesta = await observar(
+      await adminApi.put(`admin/courts/${courtId}`, { data: { name: nombre } }),
+    );
+  },
+);
+
+Then(
+  'la cancha se llama {string} y conserva su complejo',
+  async ({ adminApi, courtId, canchas }, nombre: string) => {
+    respuestaCon(canchas, 200);
+    const despues = await consultarCancha(adminApi, courtId);
+    await adjuntar('CA-04-lectura-posterior', despues);
+    expect(despues).toMatchObject({ id: courtId, name: nombre, complexId: canchas.complexId });
+  },
+);
+
+When(
+  'cambia la tarifa de esa cancha a {int} Bs por hora',
+  async ({ adminApi, courtId, canchas }, precio: number) => {
+    canchas.respuesta = await observar(
+      await adminApi.put(`admin/courts/${courtId}`, { data: { pricePerHour: precio } }),
+    );
+  },
+);
+
+Then(
+  'la cancha muestra una tarifa de {int} Bs por hora',
+  async ({ adminApi, courtId, canchas }, tarifa: number) => {
+    respuestaCon(canchas, 200);
+    const despues = await consultarCancha(adminApi, courtId);
+    await adjuntar('CA-05-lectura-posterior', despues);
+    expect(despues).toMatchObject({ id: courtId, pricePerHour: tarifa });
+  },
+);
+
+// ---------------------------------------------------------------------------
 // Tarifa de una cancha existente (CA-06)
 // ---------------------------------------------------------------------------
 
