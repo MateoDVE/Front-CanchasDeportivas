@@ -36,3 +36,8 @@ Característica: Administración de canchas
     Dado que el administrador tiene una cancha registrada en su complejo
     Cuando consulta el listado administrativo de canchas
     Entonces la cancha aparece en el listado con su complejo, tipo "Futsal" y 100 Bs por hora
+
+  Escenario: CA-08 Dar de baja una cancha activa
+    Dado que el administrador tiene una cancha activa
+    Cuando cambia una sola vez el estado de esa cancha
+    Entonces la cancha queda inactiva

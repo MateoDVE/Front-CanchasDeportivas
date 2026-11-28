@@ -242,3 +242,24 @@ Then(
     });
   },
 );
+
+// ---------------------------------------------------------------------------
+// Baja lógica con toggle (CA-08)
+// ---------------------------------------------------------------------------
+
+Given('que el administrador tiene una cancha activa', async ({ adminApi, courtId }) => {
+  const antes = await consultarCancha(adminApi, courtId);
+  await adjuntar('CA-08-estado-antes', { id: antes.id, isActive: antes.isActive });
+  expect(antes).toMatchObject({ id: courtId, isActive: true });
+});
+
+When('cambia una sola vez el estado de esa cancha', async ({ adminApi, courtId, canchas }) => {
+  canchas.respuesta = await observar(await adminApi.patch(`admin/courts/${courtId}/toggle`));
+});
+
+Then('la cancha queda inactiva', async ({ adminApi, courtId, canchas }) => {
+  respuestaCon(canchas, 200);
+  const despues = await consultarCancha(adminApi, courtId);
+  await adjuntar('CA-08-estado-despues', { id: despues.id, isActive: despues.isActive });
+  expect(despues).toMatchObject({ id: courtId, isActive: false });
+});
