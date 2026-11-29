@@ -1,0 +1,281 @@
+
+{
+  "responsable": "Marcelo",
+  "actividad": "Medición de cobertura del backend EC4",
+  "proyecto": "SportReserva",
+  "estado": "preliminar",
+  "medicionPreliminar": {
+    "fecha": "2026-11-28",
+    "inicioPruebasUTC": "2026-11-28T11:07:52.320Z",
+    "generacionReporteUTC": "2026-11-28T11:09:32.593Z",
+    "identificador": "d204081614da425aaca19f2074c791c0",
+    "entorno": {
+      "backend": "NestJS",
+      "sistemaOperativo": "Windows",
+      "terminal": "PowerShell",
+      "nodeEnv": "test",
+      "puerto": 3105,
+      "baseURL": "http://127.0.0.1:3105/api/v1/",
+      "persistencia": "Repositorios en memoria",
+      "supabaseReal": false,
+      "almacenamientoComprobantes": "Simulado"
+    },
+    "herramientas": {
+      "node": "22.23.2",
+      "instrumentacion": "V8",
+      "c8": "10.1.3",
+      "playwright": "1.65.1",
+      "playwrightBdd": "9.2.1",
+      "reporteHTML": "Istanbul"
+    },
+    "versiones": {
+      "frontendDuranteEjecucion": "8147900f026bff767ca180766b409ec34c178964",
+      "frontendActual": "21ed22e011922f48011b0f73c1be18e643528b23",
+      "backendActual": "81106aac1373aec1629e7a9dc5bd84d7e0a72667",
+      "backendDuranteEjecucion": null,
+      "estadoLocalDuranteEjecucion": null
+    },
+    "comandos": {
+      "compilacion": "npm run build",
+      "inicioBackend": "node --enable-source-maps --interactive --require $entrada",
+      "pruebas": "npm run test:ec4 -- --grep \"CO-|PR-01\"",
+      "guardarCobertura": "require('node:v8').takeCoverage()",
+      "generarReporte": "npx.cmd --yes c8@10.1.3 @opcionesC8"
+    },
+    "configuracionCobertura": {
+      "variableInstrumentacion": "NODE_V8_COVERAGE",
+      "include": "dist/**/*.js",
+      "all": true,
+      "sourceMaps": true,
+      "reporters": [
+        "text-summary",
+        "html",
+        "json-summary"
+      ]
+    },
+    "pruebas": {
+      "escenarios": [
+        "CO-01",
+        "CO-02",
+        "CO-03",
+        "CO-04",
+        "CO-05",
+        "CO-06",
+        "CO-07",
+        "CO-08",
+        "PR-01"
+      ],
+      "total": 9,
+      "aprobados": 9,
+      "fallidos": 0,
+      "omitidos": 0,
+      "flaky": 0,
+      "reintentos": 0,
+      "workers": 1,
+      "duracionMs": 3586.161
+    },
+    "cobertura": {
+      "statements": {
+        "total": 11095,
+        "covered": 6519,
+        "skipped": 0,
+        "pct": 58.75
+      },
+      "branches": {
+        "total": 556,
+        "covered": 383,
+        "skipped": 0,
+        "pct": 68.88
+      },
+      "functions": {
+        "total": 545,
+        "covered": 331,
+        "skipped": 0,
+        "pct": 60.73
+      },
+      "lines": {
+        "total": 11095,
+        "covered": 6519,
+        "skipped": 0,
+        "pct": 58.75
+      }
+    },
+    "componentesComplejos": [
+      {
+        "archivo": "create-complex.use-case.ts",
+        "statements": 100,
+        "branches": 60,
+        "functions": 60,
+        "lines": 100
+      },
+      {
+        "archivo": "deactivate-complex.use-case.ts",
+        "statements": 100,
+        "branches": 75,
+        "functions": 100,
+        "lines": 100
+      },
+      {
+        "archivo": "update-complex.use-case.ts",
+        "statements": 95.65,
+        "branches": 62.5,
+        "functions": 100,
+        "lines": 95.65
+      },
+      {
+        "archivo": "in-memory-complex.repository.ts",
+        "statements": 94.87,
+        "branches": 71.42,
+        "functions": 100,
+        "lines": 94.87
+      },
+      {
+        "archivo": "supabase-complex.repository.ts",
+        "statements": 9.87,
+        "branches": 0,
+        "functions": 0,
+        "lines": 9.87
+      },
+      {
+        "archivo": "admin-complexes.controller.ts",
+        "statements": 85.84,
+        "branches": 100,
+        "functions": 66.66,
+        "lines": 85.84
+      },
+      {
+        "archivo": "create-complex.dto.ts",
+        "statements": 100,
+        "branches": 100,
+        "functions": 100,
+        "lines": 100
+      },
+      {
+        "archivo": "update-complex.dto.ts",
+        "statements": 100,
+        "branches": 100,
+        "functions": 100,
+        "lines": 100
+      }
+    ],
+    "analisisDetallado": {
+      "archivo": "src/modules/complexes/application/use-cases/deactivate-complex.use-case.ts",
+      "escenarioRelacionado": "CO-08",
+      "statements": {
+        "total": 14,
+        "covered": 14,
+        "pct": 100
+      },
+      "branches": {
+        "total": 4,
+        "covered": 3,
+        "pct": 75
+      },
+      "functions": {
+        "total": 3,
+        "covered": 3,
+        "pct": 100
+      },
+      "lines": {
+        "total": 14,
+        "covered": 14,
+        "pct": 100
+      },
+      "ramaNoCubierta": {
+        "linea": 10,
+        "condicion": "if (!complex)",
+        "comportamiento": "EntityNotFoundException",
+        "motivo": "No se ejecutó una solicitud de baja de un complejo inexistente."
+      },
+      "observacion": "La cobertura es acumulada e incluye las operaciones de limpieza de las fixtures."
+    },
+    "archivosGenerados": {
+      "coverageRoot": "coverage/ec4/d204081614da425aaca19f2074c791c0/",
+      "v8": [
+        {
+          "archivo": "v8/coverage-9052-1795864102650-0.json",
+          "bytes": 5232006
+        },
+        {
+          "archivo": "v8/coverage-9052-1795864106403-0.json",
+          "bytes": 3295651
+        }
+      ],
+      "resumen": "reporte/coverage-summary.json",
+      "html": "reporte/index.html",
+      "playwright": "ec4/artifacts/html/",
+      "playwrightJSON": "ec4/artifacts/results.json"
+    },
+    "incidencias": [
+      {
+        "mensaje": "Precise coverage has not been started.",
+        "momento": "Salida de Node.js después de stopCoverage()",
+        "resultado": "Se generaron los archivos de cobertura y c8 produjo el reporte."
+      }
+    ],
+    "limitaciones": [
+      "La medición comprende nueve escenarios, no los diecisiete definitivos.",
+      "No se verificó la persistencia mediante Supabase real.",
+      "La cobertura incluye la inicialización del backend y las operaciones de fixtures.",
+      "Los commits actuales fueron confirmados después de la ejecución preliminar.",
+      "No se registró el estado de los cambios locales antes de la ejecución preliminar."
+    ]
+  },
+  "medicionDefinitiva": {
+    "estado": "pendiente",
+    "fecha": null,
+    "entorno": null,
+    "versiones": {
+      "frontend": null,
+      "backend": null,
+      "frontendStatus": null,
+      "backendStatus": null
+    },
+    "comando": "npm run test:ec4",
+    "escenariosEsperados": [
+      "PR-01",
+      "CO-01",
+      "CO-02",
+      "CO-03",
+      "CO-04",
+      "CO-05",
+      "CO-06",
+      "CO-07",
+      "CO-08",
+      "CA-01",
+      "CA-02",
+      "CA-03",
+      "CA-04",
+      "CA-05",
+      "CA-06",
+      "CA-07",
+      "CA-08"
+    ],
+    "pruebas": {
+      "totalEsperado": 17,
+      "totalEjecutado": null,
+      "aprobados": null,
+      "fallidos": null,
+      "omitidos": null,
+      "flaky": null,
+      "duracionMs": null
+    },
+    "cobertura": {
+      "statements": null,
+      "branches": null,
+      "functions": null,
+      "lines": null
+    },
+    "analisisDetallado": null,
+    "archivosGenerados": null,
+    "motivoPendiente": "Integración de los escenarios de canchas desarrollados por Robert y ejecución conjunta coordinada con Mateo."
+  },
+  "fuentes": [
+    "coverage-summary.json",
+    "results.json",
+    "Code coverage report for All files.pdf",
+    "Playwright Test Report(2).pdf",
+    "Registro de PowerShell del backend",
+    "Reporte detallado de deactivate-complex.use-case.ts"
+  ]
+}

@@ -1,0 +1,284 @@
+
+{
+  "caso": "CO-01 a CO-08",
+  "modulo": "Administración de complejos deportivos",
+  "responsable": "Marcelo",
+  "resultado": "passed",
+  "fecha": "2026-11-28",
+  "entorno": "API Nest local con repositorios en memoria",
+  "baseURL": "http://127.0.0.1:3105/api/v1/",
+  "comando": "npm run test:ec4 -- --grep \"CO-|PR-01\"",
+  "versiones": {
+    "frontendBase": "8147900f026bff767ca180766b409ec34c178964",
+    "frontendActual": "21ed22e011922f48011b0f73c1be18e643528b23",
+    "backendActual": "81106aac1373aec1629e7a9dc5bd84d7e0a72667",
+    "estadoLocalDuranteEjecucion": null,
+    "backendCommitDuranteEjecucion": null,
+    "node": "22.23.2",
+    "playwright": "1.65.1",
+    "playwrightBdd": "9.2.1"
+  },
+  "resumen": {
+    "total": 8,
+    "aprobados": 8,
+    "fallidos": 0,
+    "omitidos": 0,
+    "flaky": 0,
+    "reintentos": 0,
+    "happyPaths": 6,
+    "unhappyPaths": 2
+  },
+  "escenarios": [
+    {
+      "id": "CO-01",
+      "escenario": "Registrar el complejo Complejo Norte",
+      "operacion": "INSERT",
+      "tipo": "happy-path",
+      "resultado": "passed",
+      "duracionMs": 168,
+      "httpEsperado": 201,
+      "httpObservado": 201,
+      "entrada": {
+        "name": "Complejo Norte",
+        "location": "Av. América",
+        "contactInfo": "70000001"
+      },
+      "observado": {
+        "id": 1,
+        "name": "Complejo Norte",
+        "location": "Av. América",
+        "contactInfo": "70000001",
+        "paymentQrUrl": null,
+        "isActive": true
+      }
+    },
+    {
+      "id": "CO-02",
+      "escenario": "Registrar el complejo Complejo Sur",
+      "operacion": "INSERT",
+      "tipo": "happy-path",
+      "resultado": "passed",
+      "duracionMs": 92,
+      "httpEsperado": 201,
+      "httpObservado": 201,
+      "entrada": {
+        "name": "Complejo Sur",
+        "location": "Av. Petrolera",
+        "contactInfo": "70000002"
+      },
+      "observado": {
+        "id": 2,
+        "name": "Complejo Sur",
+        "location": "Av. Petrolera",
+        "contactInfo": "70000002",
+        "paymentQrUrl": null,
+        "isActive": true
+      }
+    },
+    {
+      "id": "CO-03",
+      "escenario": "Rechazar el registro de un complejo con nombre vacío",
+      "operacion": "INSERT",
+      "tipo": "unhappy-path",
+      "resultado": "passed",
+      "duracionMs": 68,
+      "httpEsperado": 400,
+      "httpObservado": 400,
+      "entrada": {
+        "name": "",
+        "location": "EC4-d3346a13-d74a-4341-916d-d7846f8115ef",
+        "contactInfo": "70000003"
+      },
+      "verificacionPosterior": {
+        "locationExistsBefore": false,
+        "locationExistsAfter": false,
+        "createdIds": []
+      }
+    },
+    {
+      "id": "CO-04",
+      "escenario": "Actualizar el nombre de un complejo deportivo",
+      "operacion": "UPDATE",
+      "tipo": "happy-path",
+      "resultado": "passed",
+      "duracionMs": 87,
+      "httpEsperado": 200,
+      "httpObservado": 200,
+      "complejoId": 3,
+      "original": {
+        "id": 3,
+        "name": "EC4-97de79aa-fd71-49b1-87d4-60c43bb56631",
+        "location": "Pruebas EC4",
+        "contactInfo": "70000000",
+        "paymentQrUrl": null,
+        "isActive": true
+      },
+      "entrada": {
+        "name": "Complejo Central"
+      },
+      "observado": {
+        "id": 3,
+        "name": "Complejo Central",
+        "location": "Pruebas EC4",
+        "contactInfo": "70000000",
+        "paymentQrUrl": null,
+        "isActive": true
+      }
+    },
+    {
+      "id": "CO-05",
+      "escenario": "Actualizar la ubicación de un complejo deportivo",
+      "operacion": "UPDATE",
+      "tipo": "happy-path",
+      "resultado": "passed",
+      "duracionMs": 115,
+      "httpEsperado": 200,
+      "httpObservado": 200,
+      "complejoId": 4,
+      "original": {
+        "id": 4,
+        "name": "EC4-8872bd89-ea8d-4d4d-b39f-4cb838f4e00f",
+        "location": "Pruebas EC4",
+        "contactInfo": "70000000",
+        "paymentQrUrl": null,
+        "isActive": true
+      },
+      "entrada": {
+        "location": "Av. Blanco Galindo"
+      },
+      "observado": {
+        "id": 4,
+        "name": "EC4-8872bd89-ea8d-4d4d-b39f-4cb838f4e00f",
+        "location": "Av. Blanco Galindo",
+        "contactInfo": "70000000",
+        "paymentQrUrl": null,
+        "isActive": true
+      }
+    },
+    {
+      "id": "CO-06",
+      "escenario": "Rechazar la actualización de un complejo con nombre vacío",
+      "operacion": "UPDATE",
+      "tipo": "unhappy-path",
+      "resultado": "passed",
+      "duracionMs": 69,
+      "httpEsperado": 400,
+      "httpObservado": 400,
+      "complejoId": 5,
+      "original": {
+        "id": 5,
+        "name": "EC4-8e0b51ba-fc71-41d5-8e36-9c6715f867f5",
+        "location": "Pruebas EC4",
+        "contactInfo": "70000000",
+        "paymentQrUrl": null,
+        "isActive": true
+      },
+      "entrada": {
+        "name": ""
+      },
+      "observado": {
+        "id": 5,
+        "name": "EC4-8e0b51ba-fc71-41d5-8e36-9c6715f867f5",
+        "location": "Pruebas EC4",
+        "contactInfo": "70000000",
+        "paymentQrUrl": null,
+        "isActive": true
+      }
+    },
+    {
+      "id": "CO-07",
+      "escenario": "Consultar un complejo deportivo registrado",
+      "operacion": "SELECT",
+      "tipo": "happy-path",
+      "resultado": "passed",
+      "duracionMs": 68,
+      "httpEsperado": 200,
+      "httpObservado": 200,
+      "complejoId": 6,
+      "original": {
+        "id": 6,
+        "name": "EC4-ebdcbc7a-db67-48b4-bb4a-8a88e7269606",
+        "location": "Pruebas EC4",
+        "contactInfo": "70000000",
+        "paymentQrUrl": null,
+        "isActive": true
+      },
+      "observado": {
+        "id": 6,
+        "name": "EC4-ebdcbc7a-db67-48b4-bb4a-8a88e7269606",
+        "location": "Pruebas EC4",
+        "contactInfo": "70000000",
+        "paymentQrUrl": null,
+        "isActive": true
+      }
+    },
+    {
+      "id": "CO-08",
+      "escenario": "Dar de baja un complejo activo",
+      "operacion": "DELETE",
+      "tipo": "happy-path",
+      "resultado": "passed",
+      "duracionMs": 48,
+      "httpEsperado": 204,
+      "httpObservado": 204,
+      "complejoId": 7,
+      "original": {
+        "id": 7,
+        "name": "EC4-c42e6d3a-9c1d-4213-b848-915e4cc69706",
+        "location": "Pruebas EC4",
+        "contactInfo": "70000000",
+        "paymentQrUrl": null,
+        "isActive": true
+      },
+      "observado": {
+        "id": 7,
+        "name": "EC4-c42e6d3a-9c1d-4213-b848-915e4cc69706",
+        "location": "Pruebas EC4",
+        "contactInfo": "70000000",
+        "paymentQrUrl": null,
+        "isActive": false
+      }
+    }
+  ],
+  "ejecuciones": [
+    {
+      "fecha": "2026-11-27",
+      "tipo": "CRUD de complejos",
+      "total": 8,
+      "aprobados": 8,
+      "fallidos": 0,
+      "duracionSegundos": 5.0
+    },
+    {
+      "fecha": "2026-11-27",
+      "tipo": "Regresión con PR-01",
+      "total": 9,
+      "aprobados": 9,
+      "fallidos": 0,
+      "duracionSegundos": 5.5
+    },
+    {
+      "fecha": "2026-11-28",
+      "tipo": "Ejecución instrumentada",
+      "inicioUTC": "2026-11-28T11:07:52.320Z",
+      "total": 9,
+      "aprobados": 9,
+      "fallidos": 0,
+      "omitidos": 0,
+      "flaky": 0,
+      "duracionMs": 3586.161,
+      "procesoPrincipal": {
+        "caso": "PR-01",
+        "resultado": "passed",
+        "duracionMs": 276
+      }
+    }
+  ],
+  "fuente": "ec4/artifacts/results.json",
+  "observaciones": [
+    "Las respuestas HTTP 400 corresponden a rechazos esperados.",
+    "La operación DELETE realiza una baja lógica.",
+    "Las evidencias fueron obtenidas utilizando repositorios en memoria.",
+    "El commit actual del frontend difiere del registrado por Playwright durante la medición preliminar."
+  ]
+}
