@@ -1,7 +1,19 @@
+
 import { randomUUID } from 'node:crypto';
 import { expect, type APIRequestContext } from '@playwright/test';
 import { createBdd, test as base } from 'playwright-bdd';
 import { boliviaDate } from '../e2e/data/reservation';
+
+import {
+  deactivateTestComplex,
+  type ComplexScenario,
+} from './support/complex';
+
+import {
+  desactivarSiActiva,
+  type CanchasScenario,
+} from './support/canchas';
+
 import { readJson } from './support/http';
 
 import {
@@ -9,11 +21,6 @@ import {
   type CourtSlot,
   type ReservationScenario,
 } from './support/reservation';
-
-import {
-  deactivateTestComplex,
-  type ComplexScenario,
-} from './support/complex';
 
 import { sessionFor } from './support/session';
 
@@ -28,23 +35,17 @@ interface ScenarioFixtures {
   courtId: number;
   slot: CourtSlot;
   reservation: ReservationScenario;
-
-  // Contexto independiente del CRUD de complejos.
   complexScenario: ComplexScenario;
+  canchas: CanchasScenario;
 }
 
 export const test = base.extend<ScenarioFixtures, Sessions>({
-  /**
-   * Sesiones autenticadas por rol.
-   */
+  // Sesiones compartidas por trabajador.
   adminApi: [sessionFor('ADMIN'), { scope: 'worker' }],
   clientApi: [sessionFor('CLIENTE'), { scope: 'worker' }],
   secretaryApi: [sessionFor('SECRETARIA'), { scope: 'worker' }],
 
-  /**
-   * Complejo independiente preparado para cada escenario
-   * que solicite esta fixture.
-   */
+  // Complejo independiente para cada escenario.
   complexId: async ({ adminApi }, use) => {
     const complex = await readJson<{ id: number }>(
       adminApi.post('admin/complexes', {
@@ -64,46 +65,7 @@ export const test = base.extend<ScenarioFixtures, Sessions>({
     }
   },
 
-  /**
-   * Contexto utilizado por los escenarios CO-01 a CO-08.
-   */
-  complexScenario: async ({ adminApi }, use, info) => {
-    const scenario: ComplexScenario = {
-      createdIds: [],
-    };
-
-    try {
-      await use(scenario);
-    } finally {
-      try {
-        await info.attach('Evidencia del CRUD de complejos', {
-          body: JSON.stringify(scenario, null, 2),
-          contentType: 'application/json',
-        });
-      } finally {
-        const cleanupErrors: unknown[] = [];
-
-        for (const id of scenario.createdIds) {
-          try {
-            await deactivateTestComplex(adminApi, id);
-          } catch (error) {
-            cleanupErrors.push(error);
-          }
-        }
-
-        if (cleanupErrors.length > 0) {
-          throw new AggregateError(
-            cleanupErrors,
-            'No se pudieron dar de baja todos los complejos de prueba.',
-          );
-        }
-      }
-    }
-  },
-
-  /**
-   * Fixture existente de cancha.
-   */
+  // Cancha independiente asociada al complejo de prueba.
   courtId: async ({ adminApi, complexId }, use) => {
     const court = await readJson<{ id: number }>(
       adminApi.post('admin/courts', {
@@ -120,26 +82,11 @@ export const test = base.extend<ScenarioFixtures, Sessions>({
     try {
       await use(court.id);
     } finally {
-      const current = await readJson<{ isActive: boolean }>(
-        adminApi.get(`courts/${court.id}`),
-      );
-
-      if (current.isActive) {
-        const disabled = await readJson<{ isActive: boolean }>(
-          adminApi.patch(`admin/courts/${court.id}/toggle`),
-        );
-
-        expect(
-          disabled.isActive,
-          'Dar de baja la cancha de prueba',
-        ).toBe(false);
-      }
+      await desactivarSiActiva(adminApi, court.id);
     }
   },
 
-  /**
-   * Fixture existente de horario.
-   */
+  // Horario exclusivo utilizado por PR-01.
   slot: async ({ adminApi, courtId }, use) => {
     const slot: CourtSlot = {
       courtId,
@@ -167,9 +114,7 @@ export const test = base.extend<ScenarioFixtures, Sessions>({
     await use(slot);
   },
 
-  /**
-   * Fixture existente del proceso principal PR-01.
-   */
+  // Contexto del proceso principal implementado por Mateo.
   reservation: async (
     { clientApi, secretaryApi, slot },
     use,
@@ -196,6 +141,59 @@ export const test = base.extend<ScenarioFixtures, Sessions>({
             scenario.id,
           );
         }
+      }
+    }
+  },
+
+  // Contexto del CRUD de complejos implementado por Marcelo.
+  complexScenario: async ({ adminApi }, use, info) => {
+    const scenario: ComplexScenario = {
+      createdIds: [],
+    };
+
+    try {
+      await use(scenario);
+    } finally {
+      try {
+        await info.attach('Evidencia del CRUD de complejos', {
+          body: JSON.stringify(scenario, null, 2),
+          contentType: 'application/json',
+        });
+      } finally {
+        const cleanupErrors: unknown[] = [];
+
+        for (const id of scenario.createdIds) {
+          try {
+            await deactivateTestComplex(adminApi, id);
+          } catch (error) {
+            cleanupErrors.push(error);
+          }
+        }
+
+        if (cleanupErrors.length > 0) {
+          throw new AggregateError(
+            cleanupErrors,
+            'Error al limpiar los complejos de prueba',
+          );
+        }
+      }
+    }
+  },
+
+  // Contexto del CRUD de canchas implementado por Robert.
+  // Depende de complexId para limpiar las canchas
+  // antes de desactivar el complejo asociado.
+  canchas: async ({ adminApi, complexId }, use) => {
+    const scenario: CanchasScenario = {
+      complexId,
+      creadas: [],
+    };
+
+    try {
+      await use(scenario);
+    } finally {
+      for (const id of scenario.creadas) {
+        await desactivarSiActiva(adminApi, id);
       }
     }
   },
