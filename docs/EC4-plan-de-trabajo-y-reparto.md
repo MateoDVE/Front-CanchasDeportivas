@@ -9,6 +9,8 @@
 | [Robert](ec4/robert/README.md) | CRUD de Cancha | Ocho casos con sus pasos y resultados, incluida la verificación de la baja lógica |
 | [Ostin](ec4/ostin/README.md) | Exclusivamente el informe | Redacta las nueve secciones y comparte el PDF con el equipo para la entrega individual |
 
+La corrida conjunta en memoria ya está disponible para el informe. La guía de Ostin reúne los 17 resultados, el reporte de Playwright y las dos capturas de cobertura. [Matriz y evidencias](ec4/ostin/README.md)
+
 ## Cómo convertir un caso en una prueba de integración
 
 1. **Dado** establece el estado inicial mediante la API. Crear los datos propios del escenario, iniciar sesión con el rol correspondiente y guardar los IDs devueltos.

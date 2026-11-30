@@ -1,0 +1,4662 @@
+{
+  "total": {
+    "lines": {
+      "total": 11095,
+      "covered": 6604,
+      "skipped": 0,
+      "pct": 59.52
+    },
+    "statements": {
+      "total": 11095,
+      "covered": 6604,
+      "skipped": 0,
+      "pct": 59.52
+    },
+    "functions": {
+      "total": 545,
+      "covered": 338,
+      "skipped": 0,
+      "pct": 62.01
+    },
+    "branches": {
+      "total": 567,
+      "covered": 396,
+      "skipped": 0,
+      "pct": 69.84
+    },
+    "branchesTrue": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "src/app.controller.ts": {
+    "lines": {
+      "total": 12,
+      "covered": 12,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 3,
+      "covered": 3,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 12,
+      "covered": 12,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 3,
+      "covered": 3,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "src/app.module.ts": {
+    "lines": {
+      "total": 40,
+      "covered": 40,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 40,
+      "covered": 40,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "src/app.service.ts": {
+    "lines": {
+      "total": 8,
+      "covered": 8,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 1,
+      "covered": 1,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 8,
+      "covered": 8,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 1,
+      "covered": 1,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "src/main.ts": {
+    "lines": {
+      "total": 41,
+      "covered": 41,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 1,
+      "covered": 1,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 41,
+      "covered": 41,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 2,
+      "covered": 1,
+      "skipped": 0,
+      "pct": 50
+    }
+  },
+  "src/common/decorators/current-user.decorator.ts": {
+    "lines": {
+      "total": 15,
+      "covered": 15,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 15,
+      "covered": 15,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 1,
+      "covered": 1,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "src/common/decorators/public.decorator.ts": {
+    "lines": {
+      "total": 4,
+      "covered": 4,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 1,
+      "covered": 1,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 4,
+      "covered": 4,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 1,
+      "covered": 1,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "src/common/decorators/roles.decorator.ts": {
+    "lines": {
+      "total": 5,
+      "covered": 5,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 1,
+      "covered": 1,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 5,
+      "covered": 5,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 1,
+      "covered": 1,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "src/common/domain/exceptions/domain.exception.ts": {
+    "lines": {
+      "total": 49,
+      "covered": 31,
+      "skipped": 0,
+      "pct": 63.26
+    },
+    "functions": {
+      "total": 8,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "statements": {
+      "total": 49,
+      "covered": 31,
+      "skipped": 0,
+      "pct": 63.26
+    },
+    "branches": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "src/common/filters/domain-exception.filter.ts": {
+    "lines": {
+      "total": 98,
+      "covered": 45,
+      "skipped": 0,
+      "pct": 45.91
+    },
+    "functions": {
+      "total": 2,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 98,
+      "covered": 45,
+      "skipped": 0,
+      "pct": 45.91
+    },
+    "branches": {
+      "total": 7,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 28.57
+    }
+  },
+  "src/common/guards/jwt-auth.guard.ts": {
+    "lines": {
+      "total": 22,
+      "covered": 20,
+      "skipped": 0,
+      "pct": 90.9
+    },
+    "functions": {
+      "total": 3,
+      "covered": 3,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 22,
+      "covered": 20,
+      "skipped": 0,
+      "pct": 90.9
+    },
+    "branches": {
+      "total": 4,
+      "covered": 3,
+      "skipped": 0,
+      "pct": 75
+    }
+  },
+  "src/common/guards/roles.guard.ts": {
+    "lines": {
+      "total": 33,
+      "covered": 25,
+      "skipped": 0,
+      "pct": 75.75
+    },
+    "functions": {
+      "total": 3,
+      "covered": 3,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 33,
+      "covered": 25,
+      "skipped": 0,
+      "pct": 75.75
+    },
+    "branches": {
+      "total": 6,
+      "covered": 3,
+      "skipped": 0,
+      "pct": 50
+    }
+  },
+  "src/common/supabase/audit-context.ts": {
+    "lines": {
+      "total": 26,
+      "covered": 20,
+      "skipped": 0,
+      "pct": 76.92
+    },
+    "functions": {
+      "total": 2,
+      "covered": 1,
+      "skipped": 0,
+      "pct": 50
+    },
+    "statements": {
+      "total": 26,
+      "covered": 20,
+      "skipped": 0,
+      "pct": 76.92
+    },
+    "branches": {
+      "total": 8,
+      "covered": 7,
+      "skipped": 0,
+      "pct": 87.5
+    }
+  },
+  "src/common/supabase/supabase-storage.service.ts": {
+    "lines": {
+      "total": 124,
+      "covered": 59,
+      "skipped": 0,
+      "pct": 47.58
+    },
+    "functions": {
+      "total": 7,
+      "covered": 3,
+      "skipped": 0,
+      "pct": 42.85
+    },
+    "statements": {
+      "total": 124,
+      "covered": 59,
+      "skipped": 0,
+      "pct": 47.58
+    },
+    "branches": {
+      "total": 8,
+      "covered": 3,
+      "skipped": 0,
+      "pct": 37.5
+    }
+  },
+  "src/common/supabase/supabase.module.ts": {
+    "lines": {
+      "total": 12,
+      "covered": 12,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 12,
+      "covered": 12,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "src/common/supabase/supabase.provider.ts": {
+    "lines": {
+      "total": 36,
+      "covered": 25,
+      "skipped": 0,
+      "pct": 69.44
+    },
+    "functions": {
+      "total": 1,
+      "covered": 1,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 36,
+      "covered": 25,
+      "skipped": 0,
+      "pct": 69.44
+    },
+    "branches": {
+      "total": 3,
+      "covered": 1,
+      "skipped": 0,
+      "pct": 33.33
+    }
+  },
+  "src/modules/analytics/analytics.module.ts": {
+    "lines": {
+      "total": 43,
+      "covered": 43,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 43,
+      "covered": 43,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 3,
+      "covered": 3,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "src/modules/analytics/application/use-cases/compare-courts-performance.use-case.ts": {
+    "lines": {
+      "total": 71,
+      "covered": 35,
+      "skipped": 0,
+      "pct": 49.29
+    },
+    "functions": {
+      "total": 3,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 66.66
+    },
+    "statements": {
+      "total": 71,
+      "covered": 35,
+      "skipped": 0,
+      "pct": 49.29
+    },
+    "branches": {
+      "total": 2,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "src/modules/analytics/application/use-cases/get-court-occupancy-ranking.use-case.ts": {
+    "lines": {
+      "total": 86,
+      "covered": 34,
+      "skipped": 0,
+      "pct": 39.53
+    },
+    "functions": {
+      "total": 3,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 66.66
+    },
+    "statements": {
+      "total": 86,
+      "covered": 34,
+      "skipped": 0,
+      "pct": 39.53
+    },
+    "branches": {
+      "total": 2,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "src/modules/analytics/application/use-cases/get-executive-kpi-summary.use-case.ts": {
+    "lines": {
+      "total": 153,
+      "covered": 51,
+      "skipped": 0,
+      "pct": 33.33
+    },
+    "functions": {
+      "total": 3,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 66.66
+    },
+    "statements": {
+      "total": 153,
+      "covered": 51,
+      "skipped": 0,
+      "pct": 33.33
+    },
+    "branches": {
+      "total": 2,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "src/modules/analytics/application/use-cases/get-peak-hours-analysis.use-case.ts": {
+    "lines": {
+      "total": 65,
+      "covered": 25,
+      "skipped": 0,
+      "pct": 38.46
+    },
+    "functions": {
+      "total": 3,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 66.66
+    },
+    "statements": {
+      "total": 65,
+      "covered": 25,
+      "skipped": 0,
+      "pct": 38.46
+    },
+    "branches": {
+      "total": 2,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "src/modules/analytics/application/use-cases/get-pending-receivables.use-case.ts": {
+    "lines": {
+      "total": 69,
+      "covered": 39,
+      "skipped": 0,
+      "pct": 56.52
+    },
+    "functions": {
+      "total": 3,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 66.66
+    },
+    "statements": {
+      "total": 69,
+      "covered": 39,
+      "skipped": 0,
+      "pct": 56.52
+    },
+    "branches": {
+      "total": 2,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "src/modules/analytics/application/use-cases/get-revenue-report.use-case.ts": {
+    "lines": {
+      "total": 137,
+      "covered": 59,
+      "skipped": 0,
+      "pct": 43.06
+    },
+    "functions": {
+      "total": 3,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 66.66
+    },
+    "statements": {
+      "total": 137,
+      "covered": 59,
+      "skipped": 0,
+      "pct": 43.06
+    },
+    "branches": {
+      "total": 2,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "src/modules/analytics/presentation/controllers/admin-analytics.controller.ts": {
+    "lines": {
+      "total": 93,
+      "covered": 66,
+      "skipped": 0,
+      "pct": 70.96
+    },
+    "functions": {
+      "total": 8,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 25
+    },
+    "statements": {
+      "total": 93,
+      "covered": 66,
+      "skipped": 0,
+      "pct": 70.96
+    },
+    "branches": {
+      "total": 2,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "src/modules/auth/auth.module.ts": {
+    "lines": {
+      "total": 49,
+      "covered": 49,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 1,
+      "covered": 1,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 49,
+      "covered": 49,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 1,
+      "covered": 1,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "src/modules/auth/application/use-cases/login.use-case.ts": {
+    "lines": {
+      "total": 78,
+      "covered": 70,
+      "skipped": 0,
+      "pct": 89.74
+    },
+    "functions": {
+      "total": 3,
+      "covered": 3,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 78,
+      "covered": 70,
+      "skipped": 0,
+      "pct": 89.74
+    },
+    "branches": {
+      "total": 7,
+      "covered": 3,
+      "skipped": 0,
+      "pct": 42.85
+    }
+  },
+  "src/modules/auth/application/use-cases/register-client.use-case.ts": {
+    "lines": {
+      "total": 75,
+      "covered": 41,
+      "skipped": 0,
+      "pct": 54.66
+    },
+    "functions": {
+      "total": 3,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 66.66
+    },
+    "statements": {
+      "total": 75,
+      "covered": 41,
+      "skipped": 0,
+      "pct": 54.66
+    },
+    "branches": {
+      "total": 2,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "src/modules/auth/application/use-cases/resend-verification.use-case.ts": {
+    "lines": {
+      "total": 17,
+      "covered": 13,
+      "skipped": 0,
+      "pct": 76.47
+    },
+    "functions": {
+      "total": 3,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 66.66
+    },
+    "statements": {
+      "total": 17,
+      "covered": 13,
+      "skipped": 0,
+      "pct": 76.47
+    },
+    "branches": {
+      "total": 2,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "src/modules/auth/application/use-cases/verify-email.use-case.ts": {
+    "lines": {
+      "total": 56,
+      "covered": 28,
+      "skipped": 0,
+      "pct": 50
+    },
+    "functions": {
+      "total": 3,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 66.66
+    },
+    "statements": {
+      "total": 56,
+      "covered": 28,
+      "skipped": 0,
+      "pct": 50
+    },
+    "branches": {
+      "total": 2,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "src/modules/auth/domain/services/email-verification.interface.ts": {
+    "lines": {
+      "total": 6,
+      "covered": 6,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 6,
+      "covered": 6,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "src/modules/auth/domain/services/password-hasher.interface.ts": {
+    "lines": {
+      "total": 6,
+      "covered": 6,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 6,
+      "covered": 6,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "src/modules/auth/infrastructure/services/bcrypt-password-hasher.service.ts": {
+    "lines": {
+      "total": 17,
+      "covered": 14,
+      "skipped": 0,
+      "pct": 82.35
+    },
+    "functions": {
+      "total": 3,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 66.66
+    },
+    "statements": {
+      "total": 17,
+      "covered": 14,
+      "skipped": 0,
+      "pct": 82.35
+    },
+    "branches": {
+      "total": 2,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "src/modules/auth/infrastructure/services/email-verification.service.ts": {
+    "lines": {
+      "total": 43,
+      "covered": 13,
+      "skipped": 0,
+      "pct": 30.23
+    },
+    "functions": {
+      "total": 4,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 50
+    },
+    "statements": {
+      "total": 43,
+      "covered": 13,
+      "skipped": 0,
+      "pct": 30.23
+    },
+    "branches": {
+      "total": 2,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "src/modules/auth/infrastructure/strategies/jwt.strategy.ts": {
+    "lines": {
+      "total": 37,
+      "covered": 35,
+      "skipped": 0,
+      "pct": 94.59
+    },
+    "functions": {
+      "total": 3,
+      "covered": 3,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 37,
+      "covered": 35,
+      "skipped": 0,
+      "pct": 94.59
+    },
+    "branches": {
+      "total": 5,
+      "covered": 3,
+      "skipped": 0,
+      "pct": 60
+    }
+  },
+  "src/modules/auth/presentation/controllers/auth.controller.ts": {
+    "lines": {
+      "total": 82,
+      "covered": 76,
+      "skipped": 0,
+      "pct": 92.68
+    },
+    "functions": {
+      "total": 7,
+      "covered": 3,
+      "skipped": 0,
+      "pct": 42.85
+    },
+    "statements": {
+      "total": 82,
+      "covered": 76,
+      "skipped": 0,
+      "pct": 92.68
+    },
+    "branches": {
+      "total": 3,
+      "covered": 3,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "src/modules/auth/presentation/dtos/auth-response.dto.ts": {
+    "lines": {
+      "total": 14,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "functions": {
+      "total": 1,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "statements": {
+      "total": 14,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "branches": {
+      "total": 1,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    }
+  },
+  "src/modules/auth/presentation/dtos/login.dto.ts": {
+    "lines": {
+      "total": 11,
+      "covered": 11,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 1,
+      "covered": 1,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 11,
+      "covered": 11,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 1,
+      "covered": 1,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "src/modules/auth/presentation/dtos/register.dto.ts": {
+    "lines": {
+      "total": 34,
+      "covered": 4,
+      "skipped": 0,
+      "pct": 11.76
+    },
+    "functions": {
+      "total": 1,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "statements": {
+      "total": 34,
+      "covered": 4,
+      "skipped": 0,
+      "pct": 11.76
+    },
+    "branches": {
+      "total": 1,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    }
+  },
+  "src/modules/auth/presentation/dtos/resend-verification.dto.ts": {
+    "lines": {
+      "total": 7,
+      "covered": 3,
+      "skipped": 0,
+      "pct": 42.85
+    },
+    "functions": {
+      "total": 1,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "statements": {
+      "total": 7,
+      "covered": 3,
+      "skipped": 0,
+      "pct": 42.85
+    },
+    "branches": {
+      "total": 1,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    }
+  },
+  "src/modules/auth/presentation/dtos/verify-email.dto.ts": {
+    "lines": {
+      "total": 11,
+      "covered": 3,
+      "skipped": 0,
+      "pct": 27.27
+    },
+    "functions": {
+      "total": 1,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "statements": {
+      "total": 11,
+      "covered": 3,
+      "skipped": 0,
+      "pct": 27.27
+    },
+    "branches": {
+      "total": 1,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    }
+  },
+  "src/modules/auth/presentation/guards/auth-rate-limit.guard.ts": {
+    "lines": {
+      "total": 17,
+      "covered": 17,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 2,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 17,
+      "covered": 17,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 6,
+      "covered": 4,
+      "skipped": 0,
+      "pct": 66.66
+    }
+  },
+  "src/modules/cash-shifts/cash-shifts.module.ts": {
+    "lines": {
+      "total": 47,
+      "covered": 45,
+      "skipped": 0,
+      "pct": 95.74
+    },
+    "functions": {
+      "total": 1,
+      "covered": 1,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 47,
+      "covered": 45,
+      "skipped": 0,
+      "pct": 95.74
+    },
+    "branches": {
+      "total": 2,
+      "covered": 1,
+      "skipped": 0,
+      "pct": 50
+    }
+  },
+  "src/modules/cash-shifts/application/use-cases/audit-secretary-shifts.use-case.ts": {
+    "lines": {
+      "total": 61,
+      "covered": 31,
+      "skipped": 0,
+      "pct": 50.81
+    },
+    "functions": {
+      "total": 3,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 66.66
+    },
+    "statements": {
+      "total": 61,
+      "covered": 31,
+      "skipped": 0,
+      "pct": 50.81
+    },
+    "branches": {
+      "total": 2,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "src/modules/cash-shifts/application/use-cases/close-cash-shift.use-case.ts": {
+    "lines": {
+      "total": 118,
+      "covered": 36,
+      "skipped": 0,
+      "pct": 30.5
+    },
+    "functions": {
+      "total": 3,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 66.66
+    },
+    "statements": {
+      "total": 118,
+      "covered": 36,
+      "skipped": 0,
+      "pct": 30.5
+    },
+    "branches": {
+      "total": 2,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "src/modules/cash-shifts/application/use-cases/get-current-shift-summary.use-case.ts": {
+    "lines": {
+      "total": 129,
+      "covered": 52,
+      "skipped": 0,
+      "pct": 40.31
+    },
+    "functions": {
+      "total": 3,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 66.66
+    },
+    "statements": {
+      "total": 129,
+      "covered": 52,
+      "skipped": 0,
+      "pct": 40.31
+    },
+    "branches": {
+      "total": 2,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "src/modules/cash-shifts/domain/entities/cash-shift.entity.ts": {
+    "lines": {
+      "total": 44,
+      "covered": 3,
+      "skipped": 0,
+      "pct": 6.81
+    },
+    "functions": {
+      "total": 1,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "statements": {
+      "total": 44,
+      "covered": 3,
+      "skipped": 0,
+      "pct": 6.81
+    },
+    "branches": {
+      "total": 1,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    }
+  },
+  "src/modules/cash-shifts/domain/repositories/cash-shift.repository.interface.ts": {
+    "lines": {
+      "total": 12,
+      "covered": 12,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 12,
+      "covered": 12,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "src/modules/cash-shifts/infrastructure/repositories/in-memory-cash-shift.repository.ts": {
+    "lines": {
+      "total": 54,
+      "covered": 21,
+      "skipped": 0,
+      "pct": 38.88
+    },
+    "functions": {
+      "total": 7,
+      "covered": 1,
+      "skipped": 0,
+      "pct": 14.28
+    },
+    "statements": {
+      "total": 54,
+      "covered": 21,
+      "skipped": 0,
+      "pct": 38.88
+    },
+    "branches": {
+      "total": 1,
+      "covered": 1,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "src/modules/cash-shifts/infrastructure/repositories/supabase-cash-shift.repository.ts": {
+    "lines": {
+      "total": 129,
+      "covered": 8,
+      "skipped": 0,
+      "pct": 6.2
+    },
+    "functions": {
+      "total": 1,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "statements": {
+      "total": 129,
+      "covered": 8,
+      "skipped": 0,
+      "pct": 6.2
+    },
+    "branches": {
+      "total": 1,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    }
+  },
+  "src/modules/cash-shifts/presentation/controllers/admin-cash-shifts.controller.ts": {
+    "lines": {
+      "total": 36,
+      "covered": 26,
+      "skipped": 0,
+      "pct": 72.22
+    },
+    "functions": {
+      "total": 3,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 66.66
+    },
+    "statements": {
+      "total": 36,
+      "covered": 26,
+      "skipped": 0,
+      "pct": 72.22
+    },
+    "branches": {
+      "total": 2,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "src/modules/cash-shifts/presentation/controllers/secretary-cash-shifts.controller.ts": {
+    "lines": {
+      "total": 56,
+      "covered": 41,
+      "skipped": 0,
+      "pct": 73.21
+    },
+    "functions": {
+      "total": 4,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 50
+    },
+    "statements": {
+      "total": 56,
+      "covered": 41,
+      "skipped": 0,
+      "pct": 73.21
+    },
+    "branches": {
+      "total": 2,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "src/modules/cash-shifts/presentation/dtos/close-cash-shift.dto.ts": {
+    "lines": {
+      "total": 20,
+      "covered": 5,
+      "skipped": 0,
+      "pct": 25
+    },
+    "functions": {
+      "total": 1,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "statements": {
+      "total": 20,
+      "covered": 5,
+      "skipped": 0,
+      "pct": 25
+    },
+    "branches": {
+      "total": 1,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    }
+  },
+  "src/modules/complexes/complexes.module.ts": {
+    "lines": {
+      "total": 55,
+      "covered": 53,
+      "skipped": 0,
+      "pct": 96.36
+    },
+    "functions": {
+      "total": 1,
+      "covered": 1,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 55,
+      "covered": 53,
+      "skipped": 0,
+      "pct": 96.36
+    },
+    "branches": {
+      "total": 2,
+      "covered": 1,
+      "skipped": 0,
+      "pct": 50
+    }
+  },
+  "src/modules/complexes/application/use-cases/create-complex.use-case.ts": {
+    "lines": {
+      "total": 51,
+      "covered": 51,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 5,
+      "covered": 3,
+      "skipped": 0,
+      "pct": 60
+    },
+    "statements": {
+      "total": 51,
+      "covered": 51,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 5,
+      "covered": 3,
+      "skipped": 0,
+      "pct": 60
+    }
+  },
+  "src/modules/complexes/application/use-cases/deactivate-complex.use-case.ts": {
+    "lines": {
+      "total": 14,
+      "covered": 14,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 3,
+      "covered": 3,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 14,
+      "covered": 14,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 4,
+      "covered": 3,
+      "skipped": 0,
+      "pct": 75
+    }
+  },
+  "src/modules/complexes/application/use-cases/get-active-complexes.use-case.ts": {
+    "lines": {
+      "total": 26,
+      "covered": 26,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 3,
+      "covered": 3,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 26,
+      "covered": 26,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 4,
+      "covered": 4,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "src/modules/complexes/application/use-cases/get-complex-qr.use-case.ts": {
+    "lines": {
+      "total": 35,
+      "covered": 23,
+      "skipped": 0,
+      "pct": 65.71
+    },
+    "functions": {
+      "total": 3,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 66.66
+    },
+    "statements": {
+      "total": 35,
+      "covered": 23,
+      "skipped": 0,
+      "pct": 65.71
+    },
+    "branches": {
+      "total": 2,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "src/modules/complexes/application/use-cases/toggle-complex-status.use-case.ts": {
+    "lines": {
+      "total": 39,
+      "covered": 17,
+      "skipped": 0,
+      "pct": 43.58
+    },
+    "functions": {
+      "total": 3,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 66.66
+    },
+    "statements": {
+      "total": 39,
+      "covered": 17,
+      "skipped": 0,
+      "pct": 43.58
+    },
+    "branches": {
+      "total": 2,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "src/modules/complexes/application/use-cases/update-business-info.use-case.ts": {
+    "lines": {
+      "total": 44,
+      "covered": 24,
+      "skipped": 0,
+      "pct": 54.54
+    },
+    "functions": {
+      "total": 3,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 66.66
+    },
+    "statements": {
+      "total": 44,
+      "covered": 24,
+      "skipped": 0,
+      "pct": 54.54
+    },
+    "branches": {
+      "total": 2,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "src/modules/complexes/application/use-cases/update-complex.use-case.ts": {
+    "lines": {
+      "total": 46,
+      "covered": 44,
+      "skipped": 0,
+      "pct": 95.65
+    },
+    "functions": {
+      "total": 3,
+      "covered": 3,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 46,
+      "covered": 44,
+      "skipped": 0,
+      "pct": 95.65
+    },
+    "branches": {
+      "total": 8,
+      "covered": 5,
+      "skipped": 0,
+      "pct": 62.5
+    }
+  },
+  "src/modules/complexes/application/use-cases/upload-complex-qr.use-case.ts": {
+    "lines": {
+      "total": 43,
+      "covered": 22,
+      "skipped": 0,
+      "pct": 51.16
+    },
+    "functions": {
+      "total": 3,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 66.66
+    },
+    "statements": {
+      "total": 43,
+      "covered": 22,
+      "skipped": 0,
+      "pct": 51.16
+    },
+    "branches": {
+      "total": 2,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "src/modules/complexes/domain/entities/complex.entity.ts": {
+    "lines": {
+      "total": 18,
+      "covered": 16,
+      "skipped": 0,
+      "pct": 88.88
+    },
+    "functions": {
+      "total": 4,
+      "covered": 3,
+      "skipped": 0,
+      "pct": 75
+    },
+    "statements": {
+      "total": 18,
+      "covered": 16,
+      "skipped": 0,
+      "pct": 88.88
+    },
+    "branches": {
+      "total": 3,
+      "covered": 3,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "src/modules/complexes/domain/repositories/complex.repository.interface.ts": {
+    "lines": {
+      "total": 10,
+      "covered": 10,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 10,
+      "covered": 10,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "src/modules/complexes/infrastructure/repositories/in-memory-complex.repository.ts": {
+    "lines": {
+      "total": 39,
+      "covered": 37,
+      "skipped": 0,
+      "pct": 94.87
+    },
+    "functions": {
+      "total": 5,
+      "covered": 5,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 39,
+      "covered": 37,
+      "skipped": 0,
+      "pct": 94.87
+    },
+    "branches": {
+      "total": 7,
+      "covered": 5,
+      "skipped": 0,
+      "pct": 71.42
+    }
+  },
+  "src/modules/complexes/infrastructure/repositories/supabase-complex.repository.ts": {
+    "lines": {
+      "total": 81,
+      "covered": 8,
+      "skipped": 0,
+      "pct": 9.87
+    },
+    "functions": {
+      "total": 1,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "statements": {
+      "total": 81,
+      "covered": 8,
+      "skipped": 0,
+      "pct": 9.87
+    },
+    "branches": {
+      "total": 1,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    }
+  },
+  "src/modules/complexes/presentation/controllers/admin-complexes.controller.ts": {
+    "lines": {
+      "total": 113,
+      "covered": 97,
+      "skipped": 0,
+      "pct": 85.84
+    },
+    "functions": {
+      "total": 9,
+      "covered": 6,
+      "skipped": 0,
+      "pct": 66.66
+    },
+    "statements": {
+      "total": 113,
+      "covered": 97,
+      "skipped": 0,
+      "pct": 85.84
+    },
+    "branches": {
+      "total": 6,
+      "covered": 6,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "src/modules/complexes/presentation/controllers/complexes.controller.ts": {
+    "lines": {
+      "total": 33,
+      "covered": 27,
+      "skipped": 0,
+      "pct": 81.81
+    },
+    "functions": {
+      "total": 4,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 50
+    },
+    "statements": {
+      "total": 33,
+      "covered": 27,
+      "skipped": 0,
+      "pct": 81.81
+    },
+    "branches": {
+      "total": 2,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "src/modules/complexes/presentation/dtos/create-complex.dto.ts": {
+    "lines": {
+      "total": 28,
+      "covered": 28,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 1,
+      "covered": 1,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 28,
+      "covered": 28,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 1,
+      "covered": 1,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "src/modules/complexes/presentation/dtos/update-business-info.dto.ts": {
+    "lines": {
+      "total": 23,
+      "covered": 4,
+      "skipped": 0,
+      "pct": 17.39
+    },
+    "functions": {
+      "total": 1,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "statements": {
+      "total": 23,
+      "covered": 4,
+      "skipped": 0,
+      "pct": 17.39
+    },
+    "branches": {
+      "total": 1,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    }
+  },
+  "src/modules/complexes/presentation/dtos/update-complex.dto.ts": {
+    "lines": {
+      "total": 28,
+      "covered": 28,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 1,
+      "covered": 1,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 28,
+      "covered": 28,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 1,
+      "covered": 1,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "src/modules/complexes/presentation/dtos/upload-qr.dto.ts": {
+    "lines": {
+      "total": 7,
+      "covered": 3,
+      "skipped": 0,
+      "pct": 42.85
+    },
+    "functions": {
+      "total": 1,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "statements": {
+      "total": 7,
+      "covered": 3,
+      "skipped": 0,
+      "pct": 42.85
+    },
+    "branches": {
+      "total": 1,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    }
+  },
+  "src/modules/courts/courts.module.ts": {
+    "lines": {
+      "total": 98,
+      "covered": 94,
+      "skipped": 0,
+      "pct": 95.91
+    },
+    "functions": {
+      "total": 2,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 98,
+      "covered": 94,
+      "skipped": 0,
+      "pct": 95.91
+    },
+    "branches": {
+      "total": 5,
+      "covered": 3,
+      "skipped": 0,
+      "pct": 60
+    }
+  },
+  "src/modules/courts/application/use-cases/calculate-reservation-cost.use-case.ts": {
+    "lines": {
+      "total": 49,
+      "covered": 26,
+      "skipped": 0,
+      "pct": 53.06
+    },
+    "functions": {
+      "total": 3,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 66.66
+    },
+    "statements": {
+      "total": 49,
+      "covered": 26,
+      "skipped": 0,
+      "pct": 53.06
+    },
+    "branches": {
+      "total": 2,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "src/modules/courts/application/use-cases/create-court.use-case.ts": {
+    "lines": {
+      "total": 70,
+      "covered": 66,
+      "skipped": 0,
+      "pct": 94.28
+    },
+    "functions": {
+      "total": 6,
+      "covered": 3,
+      "skipped": 0,
+      "pct": 50
+    },
+    "statements": {
+      "total": 70,
+      "covered": 66,
+      "skipped": 0,
+      "pct": 94.28
+    },
+    "branches": {
+      "total": 5,
+      "covered": 3,
+      "skipped": 0,
+      "pct": 60
+    }
+  },
+  "src/modules/courts/application/use-cases/get-affected-reservations.use-case.ts": {
+    "lines": {
+      "total": 101,
+      "covered": 50,
+      "skipped": 0,
+      "pct": 49.5
+    },
+    "functions": {
+      "total": 3,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 66.66
+    },
+    "statements": {
+      "total": 101,
+      "covered": 50,
+      "skipped": 0,
+      "pct": 49.5
+    },
+    "branches": {
+      "total": 2,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "src/modules/courts/application/use-cases/get-all-courts.use-case.ts": {
+    "lines": {
+      "total": 27,
+      "covered": 27,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 3,
+      "covered": 3,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 27,
+      "covered": 27,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 4,
+      "covered": 4,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "src/modules/courts/application/use-cases/get-court-by-id.use-case.ts": {
+    "lines": {
+      "total": 32,
+      "covered": 30,
+      "skipped": 0,
+      "pct": 93.75
+    },
+    "functions": {
+      "total": 3,
+      "covered": 3,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 32,
+      "covered": 30,
+      "skipped": 0,
+      "pct": 93.75
+    },
+    "branches": {
+      "total": 4,
+      "covered": 3,
+      "skipped": 0,
+      "pct": 75
+    }
+  },
+  "src/modules/courts/application/use-cases/get-court-types.use-case.ts": {
+    "lines": {
+      "total": 19,
+      "covered": 17,
+      "skipped": 0,
+      "pct": 89.47
+    },
+    "functions": {
+      "total": 3,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 66.66
+    },
+    "statements": {
+      "total": 19,
+      "covered": 17,
+      "skipped": 0,
+      "pct": 89.47
+    },
+    "branches": {
+      "total": 2,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "src/modules/courts/application/use-cases/get-courts-by-complex.use-case.ts": {
+    "lines": {
+      "total": 36,
+      "covered": 20,
+      "skipped": 0,
+      "pct": 55.55
+    },
+    "functions": {
+      "total": 3,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 66.66
+    },
+    "statements": {
+      "total": 36,
+      "covered": 20,
+      "skipped": 0,
+      "pct": 55.55
+    },
+    "branches": {
+      "total": 2,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "src/modules/courts/application/use-cases/register-incident.use-case.ts": {
+    "lines": {
+      "total": 56,
+      "covered": 27,
+      "skipped": 0,
+      "pct": 48.21
+    },
+    "functions": {
+      "total": 3,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 66.66
+    },
+    "statements": {
+      "total": 56,
+      "covered": 27,
+      "skipped": 0,
+      "pct": 48.21
+    },
+    "branches": {
+      "total": 2,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "src/modules/courts/application/use-cases/reschedule-incident.use-case.ts": {
+    "lines": {
+      "total": 57,
+      "covered": 30,
+      "skipped": 0,
+      "pct": 52.63
+    },
+    "functions": {
+      "total": 3,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 66.66
+    },
+    "statements": {
+      "total": 57,
+      "covered": 30,
+      "skipped": 0,
+      "pct": 52.63
+    },
+    "branches": {
+      "total": 2,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "src/modules/courts/application/use-cases/schedule-maintenance.use-case.ts": {
+    "lines": {
+      "total": 67,
+      "covered": 36,
+      "skipped": 0,
+      "pct": 53.73
+    },
+    "functions": {
+      "total": 3,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 66.66
+    },
+    "statements": {
+      "total": 67,
+      "covered": 36,
+      "skipped": 0,
+      "pct": 53.73
+    },
+    "branches": {
+      "total": 2,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "src/modules/courts/application/use-cases/toggle-court-status.use-case.ts": {
+    "lines": {
+      "total": 40,
+      "covered": 36,
+      "skipped": 0,
+      "pct": 90
+    },
+    "functions": {
+      "total": 3,
+      "covered": 3,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 40,
+      "covered": 36,
+      "skipped": 0,
+      "pct": 90
+    },
+    "branches": {
+      "total": 5,
+      "covered": 3,
+      "skipped": 0,
+      "pct": 60
+    }
+  },
+  "src/modules/courts/application/use-cases/update-court-price.use-case.ts": {
+    "lines": {
+      "total": 44,
+      "covered": 22,
+      "skipped": 0,
+      "pct": 50
+    },
+    "functions": {
+      "total": 3,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 66.66
+    },
+    "statements": {
+      "total": 44,
+      "covered": 22,
+      "skipped": 0,
+      "pct": 50
+    },
+    "branches": {
+      "total": 2,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "src/modules/courts/application/use-cases/update-court.use-case.ts": {
+    "lines": {
+      "total": 56,
+      "covered": 48,
+      "skipped": 0,
+      "pct": 85.71
+    },
+    "functions": {
+      "total": 3,
+      "covered": 3,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 56,
+      "covered": 48,
+      "skipped": 0,
+      "pct": 85.71
+    },
+    "branches": {
+      "total": 8,
+      "covered": 5,
+      "skipped": 0,
+      "pct": 62.5
+    }
+  },
+  "src/modules/courts/domain/entities/court-incident.entity.ts": {
+    "lines": {
+      "total": 25,
+      "covered": 3,
+      "skipped": 0,
+      "pct": 12
+    },
+    "functions": {
+      "total": 1,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "statements": {
+      "total": 25,
+      "covered": 3,
+      "skipped": 0,
+      "pct": 12
+    },
+    "branches": {
+      "total": 1,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    }
+  },
+  "src/modules/courts/domain/entities/court.entity.ts": {
+    "lines": {
+      "total": 43,
+      "covered": 37,
+      "skipped": 0,
+      "pct": 86.04
+    },
+    "functions": {
+      "total": 7,
+      "covered": 6,
+      "skipped": 0,
+      "pct": 85.71
+    },
+    "statements": {
+      "total": 43,
+      "covered": 37,
+      "skipped": 0,
+      "pct": 86.04
+    },
+    "branches": {
+      "total": 7,
+      "covered": 6,
+      "skipped": 0,
+      "pct": 85.71
+    }
+  },
+  "src/modules/courts/domain/entities/incident-overlap.ts": {
+    "lines": {
+      "total": 9,
+      "covered": 9,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 1,
+      "covered": 1,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 9,
+      "covered": 9,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 1,
+      "covered": 1,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "src/modules/courts/domain/repositories/court-incident.repository.interface.ts": {
+    "lines": {
+      "total": 10,
+      "covered": 10,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 10,
+      "covered": 10,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "src/modules/courts/domain/repositories/court.repository.interface.ts": {
+    "lines": {
+      "total": 13,
+      "covered": 13,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 13,
+      "covered": 13,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "src/modules/courts/infrastructure/repositories/in-memory-court-incident.repository.ts": {
+    "lines": {
+      "total": 37,
+      "covered": 19,
+      "skipped": 0,
+      "pct": 51.35
+    },
+    "functions": {
+      "total": 5,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 40
+    },
+    "statements": {
+      "total": 37,
+      "covered": 19,
+      "skipped": 0,
+      "pct": 51.35
+    },
+    "branches": {
+      "total": 2,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "src/modules/courts/infrastructure/repositories/in-memory-court.repository.ts": {
+    "lines": {
+      "total": 66,
+      "covered": 43,
+      "skipped": 0,
+      "pct": 65.15
+    },
+    "functions": {
+      "total": 8,
+      "covered": 5,
+      "skipped": 0,
+      "pct": 62.5
+    },
+    "statements": {
+      "total": 66,
+      "covered": 43,
+      "skipped": 0,
+      "pct": 65.15
+    },
+    "branches": {
+      "total": 7,
+      "covered": 5,
+      "skipped": 0,
+      "pct": 71.42
+    }
+  },
+  "src/modules/courts/infrastructure/repositories/supabase-court-incident.repository.ts": {
+    "lines": {
+      "total": 76,
+      "covered": 8,
+      "skipped": 0,
+      "pct": 10.52
+    },
+    "functions": {
+      "total": 1,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "statements": {
+      "total": 76,
+      "covered": 8,
+      "skipped": 0,
+      "pct": 10.52
+    },
+    "branches": {
+      "total": 1,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    }
+  },
+  "src/modules/courts/infrastructure/repositories/supabase-court.repository.ts": {
+    "lines": {
+      "total": 133,
+      "covered": 8,
+      "skipped": 0,
+      "pct": 6.01
+    },
+    "functions": {
+      "total": 1,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "statements": {
+      "total": 133,
+      "covered": 8,
+      "skipped": 0,
+      "pct": 6.01
+    },
+    "branches": {
+      "total": 1,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    }
+  },
+  "src/modules/courts/presentation/controllers/admin-courts.controller.ts": {
+    "lines": {
+      "total": 135,
+      "covered": 108,
+      "skipped": 0,
+      "pct": 80
+    },
+    "functions": {
+      "total": 9,
+      "covered": 6,
+      "skipped": 0,
+      "pct": 66.66
+    },
+    "statements": {
+      "total": 135,
+      "covered": 108,
+      "skipped": 0,
+      "pct": 80
+    },
+    "branches": {
+      "total": 6,
+      "covered": 6,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "src/modules/courts/presentation/controllers/courts.controller.ts": {
+    "lines": {
+      "total": 81,
+      "covered": 65,
+      "skipped": 0,
+      "pct": 80.24
+    },
+    "functions": {
+      "total": 7,
+      "covered": 3,
+      "skipped": 0,
+      "pct": 42.85
+    },
+    "statements": {
+      "total": 81,
+      "covered": 65,
+      "skipped": 0,
+      "pct": 80.24
+    },
+    "branches": {
+      "total": 3,
+      "covered": 3,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "src/modules/courts/presentation/controllers/incidents.controller.ts": {
+    "lines": {
+      "total": 60,
+      "covered": 43,
+      "skipped": 0,
+      "pct": 71.66
+    },
+    "functions": {
+      "total": 4,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 50
+    },
+    "statements": {
+      "total": 60,
+      "covered": 43,
+      "skipped": 0,
+      "pct": 71.66
+    },
+    "branches": {
+      "total": 2,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "src/modules/courts/presentation/dtos/create-court.dto.ts": {
+    "lines": {
+      "total": 82,
+      "covered": 77,
+      "skipped": 0,
+      "pct": 93.9
+    },
+    "functions": {
+      "total": 1,
+      "covered": 1,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 82,
+      "covered": 77,
+      "skipped": 0,
+      "pct": 93.9
+    },
+    "branches": {
+      "total": 14,
+      "covered": 6,
+      "skipped": 0,
+      "pct": 42.85
+    }
+  },
+  "src/modules/courts/presentation/dtos/register-incident.dto.ts": {
+    "lines": {
+      "total": 14,
+      "covered": 4,
+      "skipped": 0,
+      "pct": 28.57
+    },
+    "functions": {
+      "total": 1,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "statements": {
+      "total": 14,
+      "covered": 4,
+      "skipped": 0,
+      "pct": 28.57
+    },
+    "branches": {
+      "total": 1,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    }
+  },
+  "src/modules/courts/presentation/dtos/reschedule-incident.dto.ts": {
+    "lines": {
+      "total": 20,
+      "covered": 3,
+      "skipped": 0,
+      "pct": 15
+    },
+    "functions": {
+      "total": 1,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "statements": {
+      "total": 20,
+      "covered": 3,
+      "skipped": 0,
+      "pct": 15
+    },
+    "branches": {
+      "total": 1,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    }
+  },
+  "src/modules/courts/presentation/dtos/schedule-maintenance.dto.ts": {
+    "lines": {
+      "total": 17,
+      "covered": 4,
+      "skipped": 0,
+      "pct": 23.52
+    },
+    "functions": {
+      "total": 1,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "statements": {
+      "total": 17,
+      "covered": 4,
+      "skipped": 0,
+      "pct": 23.52
+    },
+    "branches": {
+      "total": 1,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    }
+  },
+  "src/modules/courts/presentation/dtos/update-court-price.dto.ts": {
+    "lines": {
+      "total": 9,
+      "covered": 4,
+      "skipped": 0,
+      "pct": 44.44
+    },
+    "functions": {
+      "total": 1,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "statements": {
+      "total": 9,
+      "covered": 4,
+      "skipped": 0,
+      "pct": 44.44
+    },
+    "branches": {
+      "total": 1,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    }
+  },
+  "src/modules/courts/presentation/dtos/update-court.dto.ts": {
+    "lines": {
+      "total": 78,
+      "covered": 59,
+      "skipped": 0,
+      "pct": 75.64
+    },
+    "functions": {
+      "total": 1,
+      "covered": 1,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 78,
+      "covered": 59,
+      "skipped": 0,
+      "pct": 75.64
+    },
+    "branches": {
+      "total": 1,
+      "covered": 1,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "src/modules/payments/payments.module.ts": {
+    "lines": {
+      "total": 65,
+      "covered": 63,
+      "skipped": 0,
+      "pct": 96.92
+    },
+    "functions": {
+      "total": 1,
+      "covered": 1,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 65,
+      "covered": 63,
+      "skipped": 0,
+      "pct": 96.92
+    },
+    "branches": {
+      "total": 4,
+      "covered": 3,
+      "skipped": 0,
+      "pct": 75
+    }
+  },
+  "src/modules/payments/application/use-cases/get-payment-status.use-case.ts": {
+    "lines": {
+      "total": 66,
+      "covered": 58,
+      "skipped": 0,
+      "pct": 87.87
+    },
+    "functions": {
+      "total": 3,
+      "covered": 3,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 66,
+      "covered": 58,
+      "skipped": 0,
+      "pct": 87.87
+    },
+    "branches": {
+      "total": 8,
+      "covered": 4,
+      "skipped": 0,
+      "pct": 50
+    }
+  },
+  "src/modules/payments/application/use-cases/get-pending-payments.use-case.ts": {
+    "lines": {
+      "total": 120,
+      "covered": 64,
+      "skipped": 0,
+      "pct": 53.33
+    },
+    "functions": {
+      "total": 3,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 66.66
+    },
+    "statements": {
+      "total": 120,
+      "covered": 64,
+      "skipped": 0,
+      "pct": 53.33
+    },
+    "branches": {
+      "total": 2,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "src/modules/payments/application/use-cases/register-final-payment.use-case.ts": {
+    "lines": {
+      "total": 108,
+      "covered": 95,
+      "skipped": 0,
+      "pct": 87.96
+    },
+    "functions": {
+      "total": 3,
+      "covered": 3,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 108,
+      "covered": 95,
+      "skipped": 0,
+      "pct": 87.96
+    },
+    "branches": {
+      "total": 9,
+      "covered": 4,
+      "skipped": 0,
+      "pct": 44.44
+    }
+  },
+  "src/modules/payments/application/use-cases/register-refund-exception.use-case.ts": {
+    "lines": {
+      "total": 95,
+      "covered": 37,
+      "skipped": 0,
+      "pct": 38.94
+    },
+    "functions": {
+      "total": 3,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 66.66
+    },
+    "statements": {
+      "total": 95,
+      "covered": 37,
+      "skipped": 0,
+      "pct": 38.94
+    },
+    "branches": {
+      "total": 2,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "src/modules/payments/application/use-cases/reject-advance-payment.use-case.ts": {
+    "lines": {
+      "total": 65,
+      "covered": 31,
+      "skipped": 0,
+      "pct": 47.69
+    },
+    "functions": {
+      "total": 3,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 66.66
+    },
+    "statements": {
+      "total": 65,
+      "covered": 31,
+      "skipped": 0,
+      "pct": 47.69
+    },
+    "branches": {
+      "total": 2,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "src/modules/payments/application/use-cases/upload-receipt.use-case.ts": {
+    "lines": {
+      "total": 111,
+      "covered": 95,
+      "skipped": 0,
+      "pct": 85.58
+    },
+    "functions": {
+      "total": 3,
+      "covered": 3,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 111,
+      "covered": 95,
+      "skipped": 0,
+      "pct": 85.58
+    },
+    "branches": {
+      "total": 7,
+      "covered": 3,
+      "skipped": 0,
+      "pct": 42.85
+    }
+  },
+  "src/modules/payments/application/use-cases/validate-advance-payment.use-case.ts": {
+    "lines": {
+      "total": 78,
+      "covered": 70,
+      "skipped": 0,
+      "pct": 89.74
+    },
+    "functions": {
+      "total": 3,
+      "covered": 3,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 78,
+      "covered": 70,
+      "skipped": 0,
+      "pct": 89.74
+    },
+    "branches": {
+      "total": 5,
+      "covered": 3,
+      "skipped": 0,
+      "pct": 60
+    }
+  },
+  "src/modules/payments/domain/entities/payment.entity.ts": {
+    "lines": {
+      "total": 76,
+      "covered": 51,
+      "skipped": 0,
+      "pct": 67.1
+    },
+    "functions": {
+      "total": 7,
+      "covered": 6,
+      "skipped": 0,
+      "pct": 85.71
+    },
+    "statements": {
+      "total": 76,
+      "covered": 51,
+      "skipped": 0,
+      "pct": 67.1
+    },
+    "branches": {
+      "total": 9,
+      "covered": 6,
+      "skipped": 0,
+      "pct": 66.66
+    }
+  },
+  "src/modules/payments/domain/repositories/payment.repository.interface.ts": {
+    "lines": {
+      "total": 21,
+      "covered": 21,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 21,
+      "covered": 21,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "src/modules/payments/infrastructure/repositories/in-memory-payment.repository.ts": {
+    "lines": {
+      "total": 129,
+      "covered": 93,
+      "skipped": 0,
+      "pct": 72.09
+    },
+    "functions": {
+      "total": 11,
+      "covered": 6,
+      "skipped": 0,
+      "pct": 54.54
+    },
+    "statements": {
+      "total": 129,
+      "covered": 93,
+      "skipped": 0,
+      "pct": 72.09
+    },
+    "branches": {
+      "total": 14,
+      "covered": 10,
+      "skipped": 0,
+      "pct": 71.42
+    }
+  },
+  "src/modules/payments/infrastructure/repositories/supabase-payment.repository.ts": {
+    "lines": {
+      "total": 189,
+      "covered": 14,
+      "skipped": 0,
+      "pct": 7.4
+    },
+    "functions": {
+      "total": 1,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "statements": {
+      "total": 189,
+      "covered": 14,
+      "skipped": 0,
+      "pct": 7.4
+    },
+    "branches": {
+      "total": 1,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    }
+  },
+  "src/modules/payments/presentation/controllers/payments.controller.ts": {
+    "lines": {
+      "total": 61,
+      "covered": 61,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 4,
+      "covered": 4,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 61,
+      "covered": 61,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 4,
+      "covered": 4,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "src/modules/payments/presentation/controllers/secretary-payments.controller.ts": {
+    "lines": {
+      "total": 123,
+      "covered": 99,
+      "skipped": 0,
+      "pct": 80.48
+    },
+    "functions": {
+      "total": 7,
+      "covered": 4,
+      "skipped": 0,
+      "pct": 57.14
+    },
+    "statements": {
+      "total": 123,
+      "covered": 99,
+      "skipped": 0,
+      "pct": 80.48
+    },
+    "branches": {
+      "total": 4,
+      "covered": 4,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "src/modules/payments/presentation/dtos/final-payment.dto.ts": {
+    "lines": {
+      "total": 23,
+      "covered": 22,
+      "skipped": 0,
+      "pct": 95.65
+    },
+    "functions": {
+      "total": 1,
+      "covered": 1,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 23,
+      "covered": 22,
+      "skipped": 0,
+      "pct": 95.65
+    },
+    "branches": {
+      "total": 4,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 50
+    }
+  },
+  "src/modules/payments/presentation/dtos/refund-exception.dto.ts": {
+    "lines": {
+      "total": 27,
+      "covered": 11,
+      "skipped": 0,
+      "pct": 40.74
+    },
+    "functions": {
+      "total": 1,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "statements": {
+      "total": 27,
+      "covered": 11,
+      "skipped": 0,
+      "pct": 40.74
+    },
+    "branches": {
+      "total": 1,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    }
+  },
+  "src/modules/payments/presentation/dtos/upload-receipt.dto.ts": {
+    "lines": {
+      "total": 7,
+      "covered": 7,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 1,
+      "covered": 1,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 7,
+      "covered": 7,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 1,
+      "covered": 1,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "src/modules/reservations/reservations.module.ts": {
+    "lines": {
+      "total": 130,
+      "covered": 128,
+      "skipped": 0,
+      "pct": 98.46
+    },
+    "functions": {
+      "total": 1,
+      "covered": 1,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 130,
+      "covered": 128,
+      "skipped": 0,
+      "pct": 98.46
+    },
+    "branches": {
+      "total": 5,
+      "covered": 4,
+      "skipped": 0,
+      "pct": 80
+    }
+  },
+  "src/modules/reservations/application/use-cases/admin-list-all-reservations.use-case.ts": {
+    "lines": {
+      "total": 22,
+      "covered": 20,
+      "skipped": 0,
+      "pct": 90.9
+    },
+    "functions": {
+      "total": 3,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 66.66
+    },
+    "statements": {
+      "total": 22,
+      "covered": 20,
+      "skipped": 0,
+      "pct": 90.9
+    },
+    "branches": {
+      "total": 2,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "src/modules/reservations/application/use-cases/authorize-entry.use-case.ts": {
+    "lines": {
+      "total": 60,
+      "covered": 30,
+      "skipped": 0,
+      "pct": 50
+    },
+    "functions": {
+      "total": 3,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 66.66
+    },
+    "statements": {
+      "total": 60,
+      "covered": 30,
+      "skipped": 0,
+      "pct": 50
+    },
+    "branches": {
+      "total": 2,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "src/modules/reservations/application/use-cases/authorize-reservation-access.use-case.ts": {
+    "lines": {
+      "total": 20,
+      "covered": 18,
+      "skipped": 0,
+      "pct": 90
+    },
+    "functions": {
+      "total": 3,
+      "covered": 3,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 20,
+      "covered": 18,
+      "skipped": 0,
+      "pct": 90
+    },
+    "branches": {
+      "total": 5,
+      "covered": 4,
+      "skipped": 0,
+      "pct": 80
+    }
+  },
+  "src/modules/reservations/application/use-cases/cancel-reservation.use-case.ts": {
+    "lines": {
+      "total": 83,
+      "covered": 71,
+      "skipped": 0,
+      "pct": 85.54
+    },
+    "functions": {
+      "total": 3,
+      "covered": 3,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 83,
+      "covered": 71,
+      "skipped": 0,
+      "pct": 85.54
+    },
+    "branches": {
+      "total": 7,
+      "covered": 3,
+      "skipped": 0,
+      "pct": 42.85
+    }
+  },
+  "src/modules/reservations/application/use-cases/create-manual-reservation.use-case.ts": {
+    "lines": {
+      "total": 113,
+      "covered": 53,
+      "skipped": 0,
+      "pct": 46.9
+    },
+    "functions": {
+      "total": 4,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 50
+    },
+    "statements": {
+      "total": 113,
+      "covered": 53,
+      "skipped": 0,
+      "pct": 46.9
+    },
+    "branches": {
+      "total": 2,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "src/modules/reservations/application/use-cases/create-temporal-reservation.use-case.ts": {
+    "lines": {
+      "total": 141,
+      "covered": 123,
+      "skipped": 0,
+      "pct": 87.23
+    },
+    "functions": {
+      "total": 3,
+      "covered": 3,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 141,
+      "covered": 123,
+      "skipped": 0,
+      "pct": 87.23
+    },
+    "branches": {
+      "total": 12,
+      "covered": 3,
+      "skipped": 0,
+      "pct": 25
+    }
+  },
+  "src/modules/reservations/application/use-cases/get-active-temporal-reservations.use-case.ts": {
+    "lines": {
+      "total": 46,
+      "covered": 32,
+      "skipped": 0,
+      "pct": 69.56
+    },
+    "functions": {
+      "total": 3,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 66.66
+    },
+    "statements": {
+      "total": 46,
+      "covered": 32,
+      "skipped": 0,
+      "pct": 69.56
+    },
+    "branches": {
+      "total": 2,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "src/modules/reservations/application/use-cases/get-cancellation-policy.use-case.ts": {
+    "lines": {
+      "total": 32,
+      "covered": 18,
+      "skipped": 0,
+      "pct": 56.25
+    },
+    "functions": {
+      "total": 1,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "statements": {
+      "total": 32,
+      "covered": 18,
+      "skipped": 0,
+      "pct": 56.25
+    },
+    "branches": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "src/modules/reservations/application/use-cases/get-client-reservations.use-case.ts": {
+    "lines": {
+      "total": 83,
+      "covered": 40,
+      "skipped": 0,
+      "pct": 48.19
+    },
+    "functions": {
+      "total": 3,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 66.66
+    },
+    "statements": {
+      "total": 83,
+      "covered": 40,
+      "skipped": 0,
+      "pct": 48.19
+    },
+    "branches": {
+      "total": 2,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "src/modules/reservations/application/use-cases/get-court-availability.use-case.ts": {
+    "lines": {
+      "total": 203,
+      "covered": 150,
+      "skipped": 0,
+      "pct": 73.89
+    },
+    "functions": {
+      "total": 5,
+      "covered": 5,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 203,
+      "covered": 150,
+      "skipped": 0,
+      "pct": 73.89
+    },
+    "branches": {
+      "total": 15,
+      "covered": 6,
+      "skipped": 0,
+      "pct": 40
+    }
+  },
+  "src/modules/reservations/application/use-cases/get-court-calendar-month.use-case.ts": {
+    "lines": {
+      "total": 79,
+      "covered": 33,
+      "skipped": 0,
+      "pct": 41.77
+    },
+    "functions": {
+      "total": 3,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 66.66
+    },
+    "statements": {
+      "total": 79,
+      "covered": 33,
+      "skipped": 0,
+      "pct": 41.77
+    },
+    "branches": {
+      "total": 2,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "src/modules/reservations/application/use-cases/get-daily-operational-board.use-case.ts": {
+    "lines": {
+      "total": 163,
+      "covered": 74,
+      "skipped": 0,
+      "pct": 45.39
+    },
+    "functions": {
+      "total": 3,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 66.66
+    },
+    "statements": {
+      "total": 163,
+      "covered": 74,
+      "skipped": 0,
+      "pct": 45.39
+    },
+    "branches": {
+      "total": 2,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "src/modules/reservations/application/use-cases/get-master-calendar-grid.use-case.ts": {
+    "lines": {
+      "total": 105,
+      "covered": 58,
+      "skipped": 0,
+      "pct": 55.23
+    },
+    "functions": {
+      "total": 3,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 66.66
+    },
+    "statements": {
+      "total": 105,
+      "covered": 58,
+      "skipped": 0,
+      "pct": 55.23
+    },
+    "branches": {
+      "total": 2,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "src/modules/reservations/application/use-cases/get-no-show-candidates.use-case.ts": {
+    "lines": {
+      "total": 32,
+      "covered": 19,
+      "skipped": 0,
+      "pct": 59.37
+    },
+    "functions": {
+      "total": 3,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 66.66
+    },
+    "statements": {
+      "total": 32,
+      "covered": 19,
+      "skipped": 0,
+      "pct": 59.37
+    },
+    "branches": {
+      "total": 2,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "src/modules/reservations/application/use-cases/get-reschedule-info.use-case.ts": {
+    "lines": {
+      "total": 53,
+      "covered": 26,
+      "skipped": 0,
+      "pct": 49.05
+    },
+    "functions": {
+      "total": 3,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 66.66
+    },
+    "statements": {
+      "total": 53,
+      "covered": 26,
+      "skipped": 0,
+      "pct": 49.05
+    },
+    "branches": {
+      "total": 2,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "src/modules/reservations/application/use-cases/get-reservation-balance.use-case.ts": {
+    "lines": {
+      "total": 72,
+      "covered": 68,
+      "skipped": 0,
+      "pct": 94.44
+    },
+    "functions": {
+      "total": 3,
+      "covered": 3,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 72,
+      "covered": 68,
+      "skipped": 0,
+      "pct": 94.44
+    },
+    "branches": {
+      "total": 8,
+      "covered": 6,
+      "skipped": 0,
+      "pct": 75
+    }
+  },
+  "src/modules/reservations/application/use-cases/get-reservation-detail.use-case.ts": {
+    "lines": {
+      "total": 169,
+      "covered": 164,
+      "skipped": 0,
+      "pct": 97.04
+    },
+    "functions": {
+      "total": 3,
+      "covered": 3,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 169,
+      "covered": 164,
+      "skipped": 0,
+      "pct": 97.04
+    },
+    "branches": {
+      "total": 11,
+      "covered": 5,
+      "skipped": 0,
+      "pct": 45.45
+    }
+  },
+  "src/modules/reservations/application/use-cases/get-reservation-status.use-case.ts": {
+    "lines": {
+      "total": 37,
+      "covered": 35,
+      "skipped": 0,
+      "pct": 94.59
+    },
+    "functions": {
+      "total": 3,
+      "covered": 3,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 37,
+      "covered": 35,
+      "skipped": 0,
+      "pct": 94.59
+    },
+    "branches": {
+      "total": 4,
+      "covered": 3,
+      "skipped": 0,
+      "pct": 75
+    }
+  },
+  "src/modules/reservations/application/use-cases/get-reservation-summary.use-case.ts": {
+    "lines": {
+      "total": 110,
+      "covered": 58,
+      "skipped": 0,
+      "pct": 52.72
+    },
+    "functions": {
+      "total": 3,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 66.66
+    },
+    "statements": {
+      "total": 110,
+      "covered": 58,
+      "skipped": 0,
+      "pct": 52.72
+    },
+    "branches": {
+      "total": 2,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "src/modules/reservations/application/use-cases/mark-no-show-and-release.use-case.ts": {
+    "lines": {
+      "total": 45,
+      "covered": 26,
+      "skipped": 0,
+      "pct": 57.77
+    },
+    "functions": {
+      "total": 3,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 66.66
+    },
+    "statements": {
+      "total": 45,
+      "covered": 26,
+      "skipped": 0,
+      "pct": 57.77
+    },
+    "branches": {
+      "total": 2,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "src/modules/reservations/application/use-cases/quick-search-reservation.use-case.ts": {
+    "lines": {
+      "total": 128,
+      "covered": 59,
+      "skipped": 0,
+      "pct": 46.09
+    },
+    "functions": {
+      "total": 3,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 66.66
+    },
+    "statements": {
+      "total": 128,
+      "covered": 59,
+      "skipped": 0,
+      "pct": 46.09
+    },
+    "branches": {
+      "total": 2,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "src/modules/reservations/application/use-cases/release-expired-reservation.use-case.ts": {
+    "lines": {
+      "total": 41,
+      "covered": 22,
+      "skipped": 0,
+      "pct": 53.65
+    },
+    "functions": {
+      "total": 3,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 66.66
+    },
+    "statements": {
+      "total": 41,
+      "covered": 22,
+      "skipped": 0,
+      "pct": 53.65
+    },
+    "branches": {
+      "total": 2,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "src/modules/reservations/application/use-cases/reschedule-reservation.use-case.ts": {
+    "lines": {
+      "total": 214,
+      "covered": 56,
+      "skipped": 0,
+      "pct": 26.16
+    },
+    "functions": {
+      "total": 3,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 66.66
+    },
+    "statements": {
+      "total": 214,
+      "covered": 56,
+      "skipped": 0,
+      "pct": 26.16
+    },
+    "branches": {
+      "total": 2,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "src/modules/reservations/application/use-cases/reservation-route-token.service.ts": {
+    "lines": {
+      "total": 18,
+      "covered": 10,
+      "skipped": 0,
+      "pct": 55.55
+    },
+    "functions": {
+      "total": 4,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 50
+    },
+    "statements": {
+      "total": 18,
+      "covered": 10,
+      "skipped": 0,
+      "pct": 55.55
+    },
+    "branches": {
+      "total": 2,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "src/modules/reservations/application/use-cases/search-reservations.use-case.ts": {
+    "lines": {
+      "total": 19,
+      "covered": 17,
+      "skipped": 0,
+      "pct": 89.47
+    },
+    "functions": {
+      "total": 3,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 66.66
+    },
+    "statements": {
+      "total": 19,
+      "covered": 17,
+      "skipped": 0,
+      "pct": 89.47
+    },
+    "branches": {
+      "total": 2,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "src/modules/reservations/domain/entities/reservation.entity.ts": {
+    "lines": {
+      "total": 253,
+      "covered": 158,
+      "skipped": 0,
+      "pct": 62.45
+    },
+    "functions": {
+      "total": 18,
+      "covered": 12,
+      "skipped": 0,
+      "pct": 66.66
+    },
+    "statements": {
+      "total": 253,
+      "covered": 158,
+      "skipped": 0,
+      "pct": 62.45
+    },
+    "branches": {
+      "total": 29,
+      "covered": 21,
+      "skipped": 0,
+      "pct": 72.41
+    }
+  },
+  "src/modules/reservations/domain/repositories/reservation.repository.interface.ts": {
+    "lines": {
+      "total": 41,
+      "covered": 41,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 41,
+      "covered": 41,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "src/modules/reservations/domain/value-objects/time-slot.vo.ts": {
+    "lines": {
+      "total": 78,
+      "covered": 55,
+      "skipped": 0,
+      "pct": 70.51
+    },
+    "functions": {
+      "total": 6,
+      "covered": 5,
+      "skipped": 0,
+      "pct": 83.33
+    },
+    "statements": {
+      "total": 78,
+      "covered": 55,
+      "skipped": 0,
+      "pct": 70.51
+    },
+    "branches": {
+      "total": 9,
+      "covered": 5,
+      "skipped": 0,
+      "pct": 55.55
+    }
+  },
+  "src/modules/reservations/infrastructure/cron/reservation-expiration.cron.ts": {
+    "lines": {
+      "total": 28,
+      "covered": 19,
+      "skipped": 0,
+      "pct": 67.85
+    },
+    "functions": {
+      "total": 3,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 66.66
+    },
+    "statements": {
+      "total": 28,
+      "covered": 19,
+      "skipped": 0,
+      "pct": 67.85
+    },
+    "branches": {
+      "total": 2,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "src/modules/reservations/infrastructure/repositories/in-memory-reservation.repository.ts": {
+    "lines": {
+      "total": 231,
+      "covered": 94,
+      "skipped": 0,
+      "pct": 40.69
+    },
+    "functions": {
+      "total": 17,
+      "covered": 9,
+      "skipped": 0,
+      "pct": 52.94
+    },
+    "statements": {
+      "total": 231,
+      "covered": 94,
+      "skipped": 0,
+      "pct": 40.69
+    },
+    "branches": {
+      "total": 14,
+      "covered": 10,
+      "skipped": 0,
+      "pct": 71.42
+    }
+  },
+  "src/modules/reservations/infrastructure/repositories/supabase-reservation.repository.ts": {
+    "lines": {
+      "total": 295,
+      "covered": 16,
+      "skipped": 0,
+      "pct": 5.42
+    },
+    "functions": {
+      "total": 1,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "statements": {
+      "total": 295,
+      "covered": 16,
+      "skipped": 0,
+      "pct": 5.42
+    },
+    "branches": {
+      "total": 1,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    }
+  },
+  "src/modules/reservations/presentation/controllers/admin-reservations.controller.ts": {
+    "lines": {
+      "total": 50,
+      "covered": 34,
+      "skipped": 0,
+      "pct": 68
+    },
+    "functions": {
+      "total": 4,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 50
+    },
+    "statements": {
+      "total": 50,
+      "covered": 34,
+      "skipped": 0,
+      "pct": 68
+    },
+    "branches": {
+      "total": 2,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "src/modules/reservations/presentation/controllers/reservations.controller.ts": {
+    "lines": {
+      "total": 214,
+      "covered": 184,
+      "skipped": 0,
+      "pct": 85.98
+    },
+    "functions": {
+      "total": 15,
+      "covered": 8,
+      "skipped": 0,
+      "pct": 53.33
+    },
+    "statements": {
+      "total": 214,
+      "covered": 184,
+      "skipped": 0,
+      "pct": 85.98
+    },
+    "branches": {
+      "total": 8,
+      "covered": 8,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "src/modules/reservations/presentation/controllers/secretary-reservations.controller.ts": {
+    "lines": {
+      "total": 259,
+      "covered": 154,
+      "skipped": 0,
+      "pct": 59.45
+    },
+    "functions": {
+      "total": 17,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 11.76
+    },
+    "statements": {
+      "total": 259,
+      "covered": 154,
+      "skipped": 0,
+      "pct": 59.45
+    },
+    "branches": {
+      "total": 2,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "src/modules/reservations/presentation/dtos/create-reservation.request.dto.ts": {
+    "lines": {
+      "total": 25,
+      "covered": 25,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 1,
+      "covered": 1,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 25,
+      "covered": 25,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 1,
+      "covered": 1,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "src/modules/reservations/presentation/dtos/manual-reservation.dto.ts": {
+    "lines": {
+      "total": 33,
+      "covered": 3,
+      "skipped": 0,
+      "pct": 9.09
+    },
+    "functions": {
+      "total": 1,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "statements": {
+      "total": 33,
+      "covered": 3,
+      "skipped": 0,
+      "pct": 9.09
+    },
+    "branches": {
+      "total": 1,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    }
+  },
+  "src/modules/reservations/presentation/dtos/reschedule-reservation.dto.ts": {
+    "lines": {
+      "total": 32,
+      "covered": 4,
+      "skipped": 0,
+      "pct": 12.5
+    },
+    "functions": {
+      "total": 1,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "statements": {
+      "total": 32,
+      "covered": 4,
+      "skipped": 0,
+      "pct": 12.5
+    },
+    "branches": {
+      "total": 1,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    }
+  },
+  "src/modules/reservations/presentation/dtos/resolve-route.dto.ts": {
+    "lines": {
+      "total": 7,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 28.57
+    },
+    "functions": {
+      "total": 1,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "statements": {
+      "total": 7,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 28.57
+    },
+    "branches": {
+      "total": 1,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    }
+  },
+  "src/modules/schedules/schedules.module.ts": {
+    "lines": {
+      "total": 42,
+      "covered": 40,
+      "skipped": 0,
+      "pct": 95.23
+    },
+    "functions": {
+      "total": 1,
+      "covered": 1,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 42,
+      "covered": 40,
+      "skipped": 0,
+      "pct": 95.23
+    },
+    "branches": {
+      "total": 3,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 66.66
+    }
+  },
+  "src/modules/schedules/application/use-cases/get-court-schedules.use-case.ts": {
+    "lines": {
+      "total": 32,
+      "covered": 17,
+      "skipped": 0,
+      "pct": 53.12
+    },
+    "functions": {
+      "total": 3,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 66.66
+    },
+    "statements": {
+      "total": 32,
+      "covered": 17,
+      "skipped": 0,
+      "pct": 53.12
+    },
+    "branches": {
+      "total": 2,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "src/modules/schedules/application/use-cases/set-specific-date-schedule.use-case.ts": {
+    "lines": {
+      "total": 59,
+      "covered": 51,
+      "skipped": 0,
+      "pct": 86.44
+    },
+    "functions": {
+      "total": 3,
+      "covered": 3,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 59,
+      "covered": 51,
+      "skipped": 0,
+      "pct": 86.44
+    },
+    "branches": {
+      "total": 6,
+      "covered": 3,
+      "skipped": 0,
+      "pct": 50
+    }
+  },
+  "src/modules/schedules/application/use-cases/set-weekly-schedule.use-case.ts": {
+    "lines": {
+      "total": 69,
+      "covered": 34,
+      "skipped": 0,
+      "pct": 49.27
+    },
+    "functions": {
+      "total": 3,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 66.66
+    },
+    "statements": {
+      "total": 69,
+      "covered": 34,
+      "skipped": 0,
+      "pct": 49.27
+    },
+    "branches": {
+      "total": 2,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "src/modules/schedules/domain/entities/court-schedule.entity.ts": {
+    "lines": {
+      "total": 26,
+      "covered": 20,
+      "skipped": 0,
+      "pct": 76.92
+    },
+    "functions": {
+      "total": 3,
+      "covered": 3,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 26,
+      "covered": 20,
+      "skipped": 0,
+      "pct": 76.92
+    },
+    "branches": {
+      "total": 6,
+      "covered": 3,
+      "skipped": 0,
+      "pct": 50
+    }
+  },
+  "src/modules/schedules/domain/repositories/schedule.repository.interface.ts": {
+    "lines": {
+      "total": 22,
+      "covered": 22,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 22,
+      "covered": 22,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "src/modules/schedules/infrastructure/repositories/in-memory-schedule.repository.ts": {
+    "lines": {
+      "total": 80,
+      "covered": 47,
+      "skipped": 0,
+      "pct": 58.75
+    },
+    "functions": {
+      "total": 6,
+      "covered": 3,
+      "skipped": 0,
+      "pct": 50
+    },
+    "statements": {
+      "total": 80,
+      "covered": 47,
+      "skipped": 0,
+      "pct": 58.75
+    },
+    "branches": {
+      "total": 5,
+      "covered": 4,
+      "skipped": 0,
+      "pct": 80
+    }
+  },
+  "src/modules/schedules/infrastructure/repositories/supabase-schedule.repository.ts": {
+    "lines": {
+      "total": 143,
+      "covered": 11,
+      "skipped": 0,
+      "pct": 7.69
+    },
+    "functions": {
+      "total": 1,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "statements": {
+      "total": 143,
+      "covered": 11,
+      "skipped": 0,
+      "pct": 7.69
+    },
+    "branches": {
+      "total": 1,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    }
+  },
+  "src/modules/schedules/presentation/controllers/admin-schedules.controller.ts": {
+    "lines": {
+      "total": 72,
+      "covered": 60,
+      "skipped": 0,
+      "pct": 83.33
+    },
+    "functions": {
+      "total": 5,
+      "covered": 3,
+      "skipped": 0,
+      "pct": 60
+    },
+    "statements": {
+      "total": 72,
+      "covered": 60,
+      "skipped": 0,
+      "pct": 83.33
+    },
+    "branches": {
+      "total": 3,
+      "covered": 3,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "src/modules/schedules/presentation/dtos/set-special-schedule.dto.ts": {
+    "lines": {
+      "total": 17,
+      "covered": 17,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 1,
+      "covered": 1,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 17,
+      "covered": 17,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 1,
+      "covered": 1,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "src/modules/schedules/presentation/dtos/set-weekly-schedule.dto.ts": {
+    "lines": {
+      "total": 37,
+      "covered": 15,
+      "skipped": 0,
+      "pct": 40.54
+    },
+    "functions": {
+      "total": 2,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "statements": {
+      "total": 37,
+      "covered": 15,
+      "skipped": 0,
+      "pct": 40.54
+    },
+    "branches": {
+      "total": 2,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    }
+  },
+  "src/modules/users/users.module.ts": {
+    "lines": {
+      "total": 37,
+      "covered": 35,
+      "skipped": 0,
+      "pct": 94.59
+    },
+    "functions": {
+      "total": 1,
+      "covered": 1,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 37,
+      "covered": 35,
+      "skipped": 0,
+      "pct": 94.59
+    },
+    "branches": {
+      "total": 2,
+      "covered": 1,
+      "skipped": 0,
+      "pct": 50
+    }
+  },
+  "src/modules/users/application/use-cases/manage-staff.use-case.ts": {
+    "lines": {
+      "total": 113,
+      "covered": 44,
+      "skipped": 0,
+      "pct": 38.93
+    },
+    "functions": {
+      "total": 5,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 40
+    },
+    "statements": {
+      "total": 113,
+      "covered": 44,
+      "skipped": 0,
+      "pct": 38.93
+    },
+    "branches": {
+      "total": 2,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "src/modules/users/domain/entities/user.entity.ts": {
+    "lines": {
+      "total": 31,
+      "covered": 27,
+      "skipped": 0,
+      "pct": 87.09
+    },
+    "functions": {
+      "total": 5,
+      "covered": 3,
+      "skipped": 0,
+      "pct": 60
+    },
+    "statements": {
+      "total": 31,
+      "covered": 27,
+      "skipped": 0,
+      "pct": 87.09
+    },
+    "branches": {
+      "total": 3,
+      "covered": 3,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "src/modules/users/domain/repositories/user.repository.interface.ts": {
+    "lines": {
+      "total": 13,
+      "covered": 13,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 13,
+      "covered": 13,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "src/modules/users/infrastructure/repositories/in-memory-user.repository.ts": {
+    "lines": {
+      "total": 62,
+      "covered": 40,
+      "skipped": 0,
+      "pct": 64.51
+    },
+    "functions": {
+      "total": 9,
+      "covered": 4,
+      "skipped": 0,
+      "pct": 44.44
+    },
+    "statements": {
+      "total": 62,
+      "covered": 40,
+      "skipped": 0,
+      "pct": 64.51
+    },
+    "branches": {
+      "total": 9,
+      "covered": 7,
+      "skipped": 0,
+      "pct": 77.77
+    }
+  },
+  "src/modules/users/infrastructure/repositories/supabase-user.repository.ts": {
+    "lines": {
+      "total": 122,
+      "covered": 9,
+      "skipped": 0,
+      "pct": 7.37
+    },
+    "functions": {
+      "total": 1,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "statements": {
+      "total": 122,
+      "covered": 9,
+      "skipped": 0,
+      "pct": 7.37
+    },
+    "branches": {
+      "total": 1,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    }
+  },
+  "src/modules/users/presentation/controllers/admin-staff.controller.ts": {
+    "lines": {
+      "total": 54,
+      "covered": 45,
+      "skipped": 0,
+      "pct": 83.33
+    },
+    "functions": {
+      "total": 5,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 40
+    },
+    "statements": {
+      "total": 54,
+      "covered": 45,
+      "skipped": 0,
+      "pct": 83.33
+    },
+    "branches": {
+      "total": 2,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "src/modules/users/presentation/dtos/create-staff.dto.ts": {
+    "lines": {
+      "total": 28,
+      "covered": 3,
+      "skipped": 0,
+      "pct": 10.71
+    },
+    "functions": {
+      "total": 1,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "statements": {
+      "total": 28,
+      "covered": 3,
+      "skipped": 0,
+      "pct": 10.71
+    },
+    "branches": {
+      "total": 1,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    }
+  },
+  "src/modules/users/presentation/dtos/update-staff-status.dto.ts": {
+    "lines": {
+      "total": 7,
+      "covered": 4,
+      "skipped": 0,
+      "pct": 57.14
+    },
+    "functions": {
+      "total": 1,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "statements": {
+      "total": 7,
+      "covered": 4,
+      "skipped": 0,
+      "pct": 57.14
+    },
+    "branches": {
+      "total": 1,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    }
+  }
+}

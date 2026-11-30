@@ -2,13 +2,13 @@
 
 Tu responsabilidad es redactar el informe según la guía UCB, comprobar que las evidencias se puedan rastrear hasta el código y distribuir el PDF para la entrega individual. Mateo, Marcelo y Robert ejecutan las pruebas y te entregan sus resultados.
 
-## Qué recibir de cada compañero
+## Fuentes para las secciones 4 y 5
 
-| Persona | Material que debes recibir | Cómo revisarlo |
+| Responsable y bloque | Archivos que debes abrir | Qué relacionar en el informe |
 | --- | --- | --- |
-| Mateo | `reserva.feature`, pasos de PR-01, reporte HTML y JSON de Playwright de la corrida conjunta, ambiente y commits. | Comprueba que las cinco lecturas del recorrido pertenecen a la misma reserva. En el reporte conjunto, localiza cada uno de los 17 ID. |
-| Marcelo | Gherkin y pasos de CO-01 a CO-08, resultados individuales, evidencia de un rechazo y una baja lógica. También el resumen de cobertura, dos capturas y el alcance medido. | En CO-08 debe poder verse cómo se comprobó que el mismo complejo quedó inactivo. Vincula la cobertura con la instancia a la que apuntó Mateo. |
-| Robert | Gherkin y pasos de CA-01 a CA-08, resultados individuales y consultas posteriores. | En CA-06, busca el precio enviado y la lectura posterior de la tarifa. En CA-08, verifica que el cambio de activo a inactivo corresponde al mismo ID. |
+| Mateo · Proceso principal | [Escenario PR-01](../../../ec4/features/reserva.feature) · [Pasos TypeScript](../../../ec4/steps/reserva.steps.ts) | Relaciona las acciones del cliente y de secretaría con las cinco lecturas de saldo del mismo ID de reserva. |
+| Marcelo · CRUD de Complejo | [Escenarios CO-01 a CO-08](../../../ec4/features/complejos.feature) · [Pasos TypeScript](../../../ec4/steps/complejos.steps.ts) | En CO-03 se busca la ubicación exclusiva antes y después del rechazo. En CO-08 se localiza el mismo ID en el listado administrativo después de su baja. |
+| Robert · CRUD de Cancha | [Escenarios CA-01 a CA-08](../../../ec4/features/canchas.feature) · [Pasos TypeScript](../../../ec4/steps/canchas.steps.ts) | En CA-06 se comprueba por qué falló la edición y cuánto quedó guardado. En CA-08 se compara el estado de la misma cancha antes y después de ejecutar una vez la baja lógica. |
 
 Pide a cada responsable una dificultad que haya encontrado y cómo la resolvió. Conserva una copia identificable del reporte y de los adjuntos que uses. Playwright reemplaza sus archivos de salida en las ejecuciones posteriores.
 
@@ -26,31 +26,44 @@ Pide a cada responsable una dificultad que haya encontrado y cómo la resolvió.
 | 8. Conclusiones y lecciones | Apoya cada conclusión en un resultado o dificultad del equipo. Por ejemplo, explica qué defecto permitiría detectar una lectura de la tarifa después de rechazar el precio cero. |
 | 9. Anexos | Incluye los enlaces de los dos repositorios y los enlaces permanentes al commit, los `.feature`, los pasos y las evidencias de la entrega. |
 
-## Matriz para completar con la corrida final
+## Sección 6 · Resultados de la corrida conjunta
 
-Sustituye cada guion por un dato obtenido del reporte conjunto. En «Observado» registra un valor verificable, como HTTP 400 y tarifa posterior de Bs 100. Un caso de entrada inválida **aprueba** si la API rechaza el dato y la comprobación posterior confirma el estado esperado. Usa `Pendiente` si el caso aún no se ha ejecutado y `Omitido` si aparece así en el reporte.
+Los 17 escenarios aprobaron en 2,45 segundos, con cero fallos y cero omisiones. Playwright envió peticiones HTTP a la API Nest local con repositorios en memoria. En PR-01 el almacenamiento del comprobante fue simulado. El backend ejecutado fue `c3d9131`. El frontend partió de `b108c3e` e incluyó las correcciones locales de ruta y de validación de tarifa. El JSON conserva los resultados, los adjuntos y las versiones de esta corrida. [Resultados por ID](../evidencias/resultados.json) · [Reporte interactivo de Playwright](../evidencias/reporte-playwright.html)
+
+La columna «Evidencia» indica qué buscar en los adjuntos del ID correspondiente. En los casos de entrada inválida, el rechazo y la lectura posterior forman parte del resultado esperado.
 
 | ID | Comportamiento esperado | Observado | Estado | Evidencia |
 | --- | --- | --- | --- | --- |
-| PR-01 | Reservar, validar anticipo, pagar el saldo y anular la misma reserva | — | — | — |
-| CO-01 | Guardar y recuperar el primer complejo válido | — | — | — |
-| CO-02 | Guardar y recuperar el segundo complejo válido | — | — | — |
-| CO-03 | Rechazar nombre vacío en alta y comprobar ausencia del registro | — | — | — |
-| CO-04 | Conservar el nuevo nombre tras la edición | — | — | — |
-| CO-05 | Conservar la nueva ubicación tras la edición | — | — | — |
-| CO-06 | Rechazar nombre vacío en edición y conservar el original | — | — | — |
-| CO-07 | Encontrar en el listado el complejo esperado por ID | — | — | — |
-| CO-08 | Conservar el complejo como inactivo tras su baja | — | — | — |
-| CA-01 | Guardar y recuperar la primera cancha en su complejo | — | — | — |
-| CA-02 | Guardar y recuperar la segunda cancha en su complejo | — | — | — |
-| CA-03 | Rechazar tarifa cero en alta y comprobar ausencia del registro | — | — | — |
-| CA-04 | Conservar el nuevo nombre de la cancha | — | — | — |
-| CA-05 | Conservar la nueva tarifa de la cancha | — | — | — |
-| CA-06 | Rechazar tarifa cero en edición y conservar la anterior | — | — | — |
-| CA-07 | Encontrar por ID la cancha, el complejo y la tarifa esperados | — | — | — |
-| CA-08 | Conservar la cancha como inactiva tras su baja | — | — | — |
+| PR-01 | Reservar, pagar y anular la misma reserva | Las cinco lecturas del ID `0e859dd9-89aa-4189-b7f5-62f082bfd4b3` dieron saldos de Bs 100, 100, 75, 0 y 0. Terminó en `CANCELLED`. | Pasó | `Recorrido de PR-01`, campo `balances` |
+| CO-01 | Registrar el primer complejo y recuperarlo activo | HTTP 201. ID 9, Complejo Norte, Av. América, contacto 70000001, activo. | Pasó | `input` y `observed` |
+| CO-02 | Registrar el segundo complejo y recuperarlo activo | HTTP 201. ID 10, Complejo Sur, Av. Petrolera, contacto 70000002, activo. | Pasó | `input` y `observed` |
+| CO-03 | Rechazar el alta con nombre vacío | HTTP 400. La ubicación exclusiva estaba ausente antes y después del intento. | Pasó | `locationExistsBefore` y `locationExistsAfter` |
+| CO-04 | Actualizar el nombre | HTTP 200. La nueva consulta del ID 11 devolvió Complejo Central. | Pasó | `updateInput` y `observed` |
+| CO-05 | Actualizar la ubicación y conservar el nombre | HTTP 200. El ID 12 pasó de Pruebas EC4 a Av. Blanco Galindo y conservó su nombre. | Pasó | `original` y `observed` |
+| CO-06 | Rechazar nombre vacío en edición y conservar el original | HTTP 400. La consulta posterior devolvió el mismo nombre para el ID 13. | Pasó | `updateInput`, `original` y `observed` |
+| CO-07 | Encontrar el complejo preparado en el listado | HTTP 200. Se encontró el ID 14 activo con su nombre original, ubicación Pruebas EC4 y contacto 70000000. | Pasó | `listedComplexes` y `original` |
+| CO-08 | Dar de baja el complejo y conservarlo como inactivo | HTTP 204. El ID 15 pasó de activo a inactivo y siguió en el listado administrativo. | Pasó | `original.isActive` y `observed.isActive` |
+| CA-01 | Guardar una cancha de Futsal a Bs 100/h | La lectura del ID 1 devolvió Cancha Norte, complejo 1, Futsal, Bs 100/h, activa. | Pasó | `alta-Cancha Norte` |
+| CA-02 | Guardar una cancha de Padel a Bs 150/h | La lectura del ID 2 devolvió Cancha Sur, complejo 2, Padel, Bs 150/h, activa. | Pasó | `alta-Cancha Sur` |
+| CA-03 | Rechazar una tarifa cero en el alta | HTTP 400 por el precio por hora. El nombre exclusivo siguió ausente del complejo 3. | Pasó | `CA-03-intento` y `CA-03-listado-posterior` |
+| CA-04 | Editar el nombre y conservar el complejo | El ID 3 pasó a llamarse Cancha Principal y siguió asociado al complejo 4. | Pasó | `CA-04-lectura-posterior` |
+| CA-05 | Actualizar la tarifa de Bs 100/h a Bs 120/h | Una nueva consulta devolvió Bs 120/h para la cancha 4. | Pasó | `CA-05-lectura-posterior` |
+| CA-06 | Rechazar la edición a cero y conservar Bs 100/h | HTTP 400 con el mensaje `pricePerHour must be a positive number`. La cancha 5 conservó Bs 100/h. | Pasó | `CA-06-intento` y `CA-06-tarifa-posterior` |
+| CA-07 | Encontrar la cancha con el complejo y la tarifa esperados | El listado administrativo incluyó la cancha 6, complejo 7, Futsal, Bs 100/h. | Pasó | `CA-07-fila` |
+| CA-08 | Desactivar la cancha con una sola operación | La cancha 7 pasó de `isActive: true` a `isActive: false`. | Pasó | `CA-08-estado-antes` y `CA-08-estado-despues` |
 
-**Ejemplo con evidencia disponible.** En la corrida individual de Mateo, PR-01 pasó con repositorios en memoria. Tras crear la reserva, presentar el comprobante, validar el anticipo, cobrar y anular, los saldos observados fueron Bs 100, 100, 75, 0 y 0. Puedes usarlo como ejemplo de lectura de un adjunto. Para la matriz final usa los datos de la corrida conjunta y su ambiente real. [Evidencia individual de PR-01](../mateo/evidencia-pr-01.json)
+## Sección 7 · Cobertura del backend
+
+V8 registró la ejecución del proceso de Nest durante la misma corrida. c8 contabilizó los archivos compilados en `dist`, incorporó los archivos elegibles sin ejecutar y usó los mapas de fuentes para mostrar TypeScript. Los resultados incluyen el arranque del backend, la preparación de los datos y la limpieza de las fixtures. [Medición de Marcelo](../marcelo/evidencia-cobertura.json) · [Captura del resumen](../evidencias/cobertura-resumen.png)
+
+| Métrica | Cubierto / total | Porcentaje |
+| --- | ---: | ---: |
+| Líneas | 6.604 / 11.095 | 59,52 % |
+| Sentencias | 6.604 / 11.095 | 59,52 % |
+| Funciones | 338 / 545 | 62,01 % |
+| Ramas | 396 / 567 | 69,84 % |
+
+En el caso de uso de baja de Complejo se ejecutaron 14 de 14 líneas y 3 de 4 ramas. En CO-08 el administrador dio de baja un complejo existente. La alternativa que lanza una excepción al no encontrarlo quedó pendiente. Para el PDF, inserta ambas capturas y utiliza este ejemplo para explicar cómo un archivo puede alcanzar el 100 % de sus líneas y el 75 % de sus ramas. [Captura del detalle de la baja](../evidencias/cobertura-baja-complejo.png)
 
 ## Comprobar el PDF y preparar la defensa
 
@@ -59,7 +72,7 @@ Sustituye cada guion por un dato obtenido del reporte conjunto. En «Observado»
 3. Revisa que la sección 7 identifique los porcentajes de cobertura de código y la fuente de cada captura. En la defensa, prepárate para explicar qué significa que hayan aprobado los casos y cómo se obtuvo el porcentaje de líneas cubiertas.
 4. Exporta el documento a PDF, abre el archivo exportado y comprueba que las tablas y capturas se lean completas. Verifica los enlaces y el acceso del docente a las versiones citadas. Comparte ese PDF con los cuatro integrantes para la entrega individual. [Repositorio del frontend](https://github.com/MateoDVE/Front-CanchasDeportivas) · [Repositorio del backend](https://github.com/MateoDVE/Back-CanchasDeportivas)
 
-Las carpetas donde Playwright y c8 escriben sus reportes son locales. Para que el docente pueda abrir las evidencias desde el PDF, el equipo puede guardar en `docs/ec4/evidencias/` el resumen por ID, el resumen de cobertura y las capturas con datos de prueba. En los anexos, enlaza esos archivos y el código de los escenarios en la revisión de Git que el equipo entregue.
+Para los anexos, abre en GitHub la revisión que contenga los archivos de `docs/ec4/evidencias/` y copia los enlaces permanentes a los resultados y las capturas. Un enlace permanente debe abrirse desde la cuenta del docente y conservar su contenido si el equipo realiza otra ejecución.
 
 ### Dos preguntas de práctica para cada integrante
 

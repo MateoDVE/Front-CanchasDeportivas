@@ -1,0 +1,619 @@
+{
+  "inicioUTC": "2026-11-30T02:05:18.186Z",
+  "entorno": "API Nest local con repositorios en memoria y almacenamiento de comprobantes simulado",
+  "baseURL": "http://127.0.0.1:52713/api/v1",
+  "versiones": {
+    "frontendBase": "b108c3e75cf7f25148773d629edbe0d3dc8c4faf",
+    "backend": "c3d91314ce5c77a3177edfd2e72c9b542ee62ca9",
+    "frontendStatus": [
+      " M docs/ec4/marcelo/cobertura.md",
+      " M docs/ec4/ostin/README.md",
+      " M docs/ec4/robert/README.md",
+      " M ec4/playwright.local.config.ts",
+      " M ec4/steps/canchas.steps.ts"
+    ],
+    "backendStatus": [],
+    "archivosProbadosSHA256": {
+      "ec4/steps/canchas.steps.ts": "7D6EDD97CB7ADD007B40654F2BF8A6C55C13E85A08C8EEFFBA129F289BB4562F",
+      "ec4/playwright.local.config.ts": "B92BE6F0D4525C0B43D8BE035D5658303384868BF5D6AF4A474612840706419B"
+    },
+    "node": "v22.20.0",
+    "playwright": "1.65.1",
+    "playwrightBdd": "9.2.1",
+    "c8": "10.1.3"
+  },
+  "resumen": {
+    "total": 17,
+    "aprobados": 17,
+    "fallidos": 0,
+    "omitidos": 0,
+    "flaky": 0,
+    "reintentos": 0,
+    "duracionMs": 2449.1
+  },
+  "casos": [
+    {
+      "id": "CA-01",
+      "titulo": "CA-01 Registrar una cancha válida en un complejo",
+      "estado": "passed",
+      "duracionMs": 92,
+      "pasos": [
+        "Dado que el administrador gestiona un complejo de prueba",
+        "Cuando registra la cancha \"Cancha Norte\" de tipo \"Futsal\" a 100 Bs por hora",
+        "Entonces la cancha \"Cancha Norte\" queda activa en el complejo con tipo \"Futsal\" y 100 Bs por hora"
+      ],
+      "adjuntos": {
+        "alta-Cancha Norte": {
+          "respuesta": {
+            "id": 1,
+            "complexId": 1,
+            "name": "Cancha Norte",
+            "courtType": "Futsal",
+            "pricePerHour": 100,
+            "isActive": true,
+            "images": []
+          },
+          "lectura": {
+            "id": 1,
+            "complexId": 1,
+            "name": "Cancha Norte",
+            "courtType": "Futsal",
+            "pricePerHour": 100,
+            "isActive": true,
+            "images": []
+          }
+        }
+      }
+    },
+    {
+      "id": "CA-02",
+      "titulo": "CA-02 Registrar una cancha válida en un complejo",
+      "estado": "passed",
+      "duracionMs": 50,
+      "pasos": [
+        "Dado que el administrador gestiona un complejo de prueba",
+        "Cuando registra la cancha \"Cancha Sur\" de tipo \"Padel\" a 150 Bs por hora",
+        "Entonces la cancha \"Cancha Sur\" queda activa en el complejo con tipo \"Padel\" y 150 Bs por hora"
+      ],
+      "adjuntos": {
+        "alta-Cancha Sur": {
+          "respuesta": {
+            "id": 2,
+            "complexId": 2,
+            "name": "Cancha Sur",
+            "courtType": "Padel",
+            "pricePerHour": 150,
+            "isActive": true,
+            "images": []
+          },
+          "lectura": {
+            "id": 2,
+            "complexId": 2,
+            "name": "Cancha Sur",
+            "courtType": "Padel",
+            "pricePerHour": 150,
+            "isActive": true,
+            "images": []
+          }
+        }
+      }
+    },
+    {
+      "id": "CA-03",
+      "titulo": "CA-03 Rechazar el alta de una cancha con tarifa cero",
+      "estado": "passed",
+      "duracionMs": 48,
+      "pasos": [
+        "Dado que el complejo de prueba no tiene una cancha con un nombre exclusivo",
+        "Cuando intenta registrar esa cancha de tipo \"Futsal\" a 0 Bs por hora",
+        "Entonces el alta se rechaza y el complejo sigue sin esa cancha"
+      ],
+      "adjuntos": {
+        "CA-03-intento": {
+          "complexId": 3,
+          "nombre": "EC4-Cancha-c9994a7a",
+          "precioEnviado": 0,
+          "http": 400,
+          "respuesta": {
+            "message": [
+              "El precio por hora debe ser mayor a 0"
+            ],
+            "error": "Bad Request",
+            "statusCode": 400
+          }
+        },
+        "CA-03-listado-posterior": {
+          "complexId": 3,
+          "nombre": "EC4-Cancha-c9994a7a",
+          "encontrada": null
+        }
+      }
+    },
+    {
+      "id": "CA-04",
+      "titulo": "CA-04 Cambiar el nombre de una cancha",
+      "estado": "passed",
+      "duracionMs": 41,
+      "pasos": [
+        "Dado que el administrador tiene una cancha registrada en su complejo",
+        "Cuando cambia el nombre de esa cancha a \"Cancha Principal\"",
+        "Entonces la cancha se llama \"Cancha Principal\" y conserva su complejo"
+      ],
+      "adjuntos": {
+        "CA-04-lectura-posterior": {
+          "id": 3,
+          "complexId": 4,
+          "name": "Cancha Principal",
+          "courtType": "Futsal",
+          "pricePerHour": 100,
+          "isActive": true,
+          "images": []
+        }
+      }
+    },
+    {
+      "id": "CA-05",
+      "titulo": "CA-05 Actualizar la tarifa de una cancha",
+      "estado": "passed",
+      "duracionMs": 45,
+      "pasos": [
+        "Dado que el administrador tiene una cancha con una tarifa de 100 Bs por hora",
+        "Cuando cambia la tarifa de esa cancha a 120 Bs por hora",
+        "Entonces la cancha muestra una tarifa de 120 Bs por hora"
+      ],
+      "adjuntos": {
+        "CA-05-lectura-posterior": {
+          "id": 4,
+          "complexId": 5,
+          "name": "Cancha EC4-5",
+          "courtType": "Futsal",
+          "pricePerHour": 120,
+          "isActive": true,
+          "images": []
+        }
+      }
+    },
+    {
+      "id": "CA-06",
+      "titulo": "CA-06 Conservar la tarifa cuando se rechaza un precio cero",
+      "estado": "passed",
+      "duracionMs": 39,
+      "pasos": [
+        "Dado que el administrador tiene una cancha con una tarifa de 100 Bs por hora",
+        "Cuando intenta cambiar la tarifa de esa cancha a 0 Bs por hora",
+        "Entonces la cancha conserva su tarifa de 100 Bs por hora"
+      ],
+      "adjuntos": {
+        "CA-06-intento": {
+          "id": 5,
+          "precioEnviado": 0,
+          "http": 400,
+          "respuesta": {
+            "message": [
+              "pricePerHour must be a positive number"
+            ],
+            "error": "Bad Request",
+            "statusCode": 400
+          }
+        },
+        "CA-06-tarifa-posterior": {
+          "id": 5,
+          "tarifaObservada": 100
+        }
+      }
+    },
+    {
+      "id": "CA-07",
+      "titulo": "CA-07 Consultar una cancha en el listado administrativo",
+      "estado": "passed",
+      "duracionMs": 35,
+      "pasos": [
+        "Dado que el administrador tiene una cancha registrada en su complejo",
+        "Cuando consulta el listado administrativo de canchas",
+        "Entonces la cancha aparece en el listado con su complejo, tipo \"Futsal\" y 100 Bs por hora"
+      ],
+      "adjuntos": {
+        "CA-07-fila": {
+          "courtId": 6,
+          "totalListado": 6,
+          "fila": {
+            "id": 6,
+            "complexId": 7,
+            "name": "Cancha EC4-7",
+            "courtType": "Futsal",
+            "pricePerHour": 100,
+            "isActive": true,
+            "images": []
+          }
+        }
+      }
+    },
+    {
+      "id": "CA-08",
+      "titulo": "CA-08 Dar de baja una cancha activa",
+      "estado": "passed",
+      "duracionMs": 35,
+      "pasos": [
+        "Dado que el administrador tiene una cancha activa",
+        "Cuando cambia una sola vez el estado de esa cancha",
+        "Entonces la cancha queda inactiva"
+      ],
+      "adjuntos": {
+        "CA-08-estado-antes": {
+          "id": 7,
+          "isActive": true
+        },
+        "CA-08-estado-despues": {
+          "id": 7,
+          "isActive": false
+        }
+      }
+    },
+    {
+      "id": "CO-01",
+      "titulo": "CO-01 Registrar el complejo Complejo Norte",
+      "estado": "passed",
+      "duracionMs": 28,
+      "pasos": [
+        "Dado que el administrador dispone de una sesión autenticada",
+        "Cuando registra un complejo con nombre \"Complejo Norte\", ubicación \"Av. América\" y contacto \"70000001\"",
+        "Entonces el registro del complejo responde con código HTTP 201",
+        "Y el complejo registrado conserva los datos enviados y está activo"
+      ],
+      "adjuntos": {
+        "Evidencia del CRUD de complejos": {
+          "createdIds": [
+            9
+          ],
+          "input": {
+            "name": "Complejo Norte",
+            "location": "Av. América",
+            "contactInfo": "70000001"
+          },
+          "responseStatus": 201,
+          "id": 9,
+          "observed": {
+            "id": 9,
+            "name": "Complejo Norte",
+            "location": "Av. América",
+            "contactInfo": "70000001",
+            "paymentQrUrl": null,
+            "isActive": true
+          }
+        }
+      }
+    },
+    {
+      "id": "CO-02",
+      "titulo": "CO-02 Registrar el complejo Complejo Sur",
+      "estado": "passed",
+      "duracionMs": 25,
+      "pasos": [
+        "Dado que el administrador dispone de una sesión autenticada",
+        "Cuando registra un complejo con nombre \"Complejo Sur\", ubicación \"Av. Petrolera\" y contacto \"70000002\"",
+        "Entonces el registro del complejo responde con código HTTP 201",
+        "Y el complejo registrado conserva los datos enviados y está activo"
+      ],
+      "adjuntos": {
+        "Evidencia del CRUD de complejos": {
+          "createdIds": [
+            10
+          ],
+          "input": {
+            "name": "Complejo Sur",
+            "location": "Av. Petrolera",
+            "contactInfo": "70000002"
+          },
+          "responseStatus": 201,
+          "id": 10,
+          "observed": {
+            "id": 10,
+            "name": "Complejo Sur",
+            "location": "Av. Petrolera",
+            "contactInfo": "70000002",
+            "paymentQrUrl": null,
+            "isActive": true
+          }
+        }
+      }
+    },
+    {
+      "id": "CO-03",
+      "titulo": "CO-03 Rechazar el registro de un complejo con nombre vacío",
+      "estado": "passed",
+      "duracionMs": 20,
+      "pasos": [
+        "Dado que el administrador dispone de una ubicación exclusiva sin complejos registrados",
+        "Cuando intenta registrar un complejo con nombre vacío y los demás datos válidos",
+        "Entonces el registro del complejo responde con código HTTP 400",
+        "Y no existe ningún complejo registrado con la ubicación exclusiva"
+      ],
+      "adjuntos": {
+        "Evidencia del CRUD de complejos": {
+          "createdIds": [],
+          "exclusiveLocation": "EC4-503b4cdf-8320-45f9-900d-afc1b137c0eb",
+          "locationExistsBefore": false,
+          "input": {
+            "name": "",
+            "location": "EC4-503b4cdf-8320-45f9-900d-afc1b137c0eb",
+            "contactInfo": "70000003"
+          },
+          "responseStatus": 400,
+          "locationExistsAfter": false
+        }
+      }
+    },
+    {
+      "id": "CO-04",
+      "titulo": "CO-04 Actualizar el nombre de un complejo deportivo",
+      "estado": "passed",
+      "duracionMs": 41,
+      "pasos": [
+        "Dado que el administrador tiene un complejo activo registrado",
+        "Cuando actualiza el nombre del complejo a \"Complejo Central\"",
+        "Entonces la actualización del complejo responde con código HTTP 200",
+        "Y el complejo conserva su identificador y presenta el nombre \"Complejo Central\""
+      ],
+      "adjuntos": {
+        "Evidencia del CRUD de complejos": {
+          "createdIds": [],
+          "id": 11,
+          "original": {
+            "id": 11,
+            "name": "EC4-1b2054a5-b1db-473a-aad3-195bdddbf1d1",
+            "location": "Pruebas EC4",
+            "contactInfo": "70000000",
+            "paymentQrUrl": null,
+            "isActive": true
+          },
+          "updateInput": {
+            "name": "Complejo Central"
+          },
+          "responseStatus": 200,
+          "observed": {
+            "id": 11,
+            "name": "Complejo Central",
+            "location": "Pruebas EC4",
+            "contactInfo": "70000000",
+            "paymentQrUrl": null,
+            "isActive": true
+          }
+        }
+      }
+    },
+    {
+      "id": "CO-05",
+      "titulo": "CO-05 Actualizar la ubicación de un complejo deportivo",
+      "estado": "passed",
+      "duracionMs": 29,
+      "pasos": [
+        "Dado que el administrador tiene un complejo activo registrado",
+        "Cuando actualiza la ubicación del complejo a \"Av. Blanco Galindo\"",
+        "Entonces la actualización del complejo responde con código HTTP 200",
+        "Y el complejo presenta la ubicación \"Av. Blanco Galindo\" y conserva su nombre original"
+      ],
+      "adjuntos": {
+        "Evidencia del CRUD de complejos": {
+          "createdIds": [],
+          "id": 12,
+          "original": {
+            "id": 12,
+            "name": "EC4-a014c763-1862-45c7-a2d9-3be1287d9946",
+            "location": "Pruebas EC4",
+            "contactInfo": "70000000",
+            "paymentQrUrl": null,
+            "isActive": true
+          },
+          "updateInput": {
+            "location": "Av. Blanco Galindo"
+          },
+          "responseStatus": 200,
+          "observed": {
+            "id": 12,
+            "name": "EC4-a014c763-1862-45c7-a2d9-3be1287d9946",
+            "location": "Av. Blanco Galindo",
+            "contactInfo": "70000000",
+            "paymentQrUrl": null,
+            "isActive": true
+          }
+        }
+      }
+    },
+    {
+      "id": "CO-06",
+      "titulo": "CO-06 Rechazar la actualización de un complejo con nombre vacío",
+      "estado": "passed",
+      "duracionMs": 30,
+      "pasos": [
+        "Dado que el administrador tiene un complejo activo registrado",
+        "Cuando intenta actualizar el nombre del complejo con un valor vacío",
+        "Entonces la actualización del complejo responde con código HTTP 400",
+        "Y el complejo conserva su nombre original después del rechazo"
+      ],
+      "adjuntos": {
+        "Evidencia del CRUD de complejos": {
+          "createdIds": [],
+          "id": 13,
+          "original": {
+            "id": 13,
+            "name": "EC4-f41183e9-abb3-455c-ba89-c8fc2caf1d83",
+            "location": "Pruebas EC4",
+            "contactInfo": "70000000",
+            "paymentQrUrl": null,
+            "isActive": true
+          },
+          "updateInput": {
+            "name": ""
+          },
+          "responseStatus": 400,
+          "observed": {
+            "id": 13,
+            "name": "EC4-f41183e9-abb3-455c-ba89-c8fc2caf1d83",
+            "location": "Pruebas EC4",
+            "contactInfo": "70000000",
+            "paymentQrUrl": null,
+            "isActive": true
+          }
+        }
+      }
+    },
+    {
+      "id": "CO-07",
+      "titulo": "CO-07 Consultar un complejo deportivo registrado",
+      "estado": "passed",
+      "duracionMs": 29,
+      "pasos": [
+        "Dado que el administrador tiene un complejo registrado con datos conocidos",
+        "Cuando consulta el listado administrativo de complejos deportivos",
+        "Entonces la consulta de complejos responde con código HTTP 200",
+        "Y el complejo preparado aparece por su identificador con los datos originales"
+      ],
+      "adjuntos": {
+        "Evidencia del CRUD de complejos": {
+          "createdIds": [],
+          "id": 14,
+          "original": {
+            "id": 14,
+            "name": "EC4-d498f0b4-6cb3-460d-b3d4-04c221751670",
+            "location": "Pruebas EC4",
+            "contactInfo": "70000000",
+            "paymentQrUrl": null,
+            "isActive": true
+          },
+          "responseStatus": 200,
+          "listedComplexes": [
+            {
+              "id": 14,
+              "name": "EC4-d498f0b4-6cb3-460d-b3d4-04c221751670",
+              "location": "Pruebas EC4",
+              "contactInfo": "70000000",
+              "paymentQrUrl": null,
+              "isActive": true
+            }
+          ],
+          "observed": {
+            "id": 14,
+            "name": "EC4-d498f0b4-6cb3-460d-b3d4-04c221751670",
+            "location": "Pruebas EC4",
+            "contactInfo": "70000000",
+            "paymentQrUrl": null,
+            "isActive": true
+          }
+        }
+      }
+    },
+    {
+      "id": "CO-08",
+      "titulo": "CO-08 Dar de baja un complejo activo",
+      "estado": "passed",
+      "duracionMs": 26,
+      "pasos": [
+        "Dado que el administrador tiene un complejo activo registrado",
+        "Cuando da de baja ese complejo",
+        "Entonces la baja del complejo responde con código HTTP 204",
+        "Y el complejo figura como inactivo en administración"
+      ],
+      "adjuntos": {
+        "Evidencia del CRUD de complejos": {
+          "createdIds": [],
+          "id": 15,
+          "original": {
+            "id": 15,
+            "name": "EC4-1b42368d-0381-4048-b6cf-92f7777376b8",
+            "location": "Pruebas EC4",
+            "contactInfo": "70000000",
+            "paymentQrUrl": null,
+            "isActive": true
+          },
+          "responseStatus": 204,
+          "observed": {
+            "id": 15,
+            "name": "EC4-1b42368d-0381-4048-b6cf-92f7777376b8",
+            "location": "Pruebas EC4",
+            "contactInfo": "70000000",
+            "paymentQrUrl": null,
+            "isActive": false
+          }
+        }
+      }
+    },
+    {
+      "id": "PR-01",
+      "titulo": "PR-01 El cliente paga su reserva por completo y luego la anula",
+      "estado": "passed",
+      "duracionMs": 126,
+      "pasos": [
+        "Dado que el cliente elige una hora disponible en una cancha a 100 Bs por hora",
+        "Cuando el cliente reserva esa hora",
+        "Entonces la reserva queda temporal con 100 Bs pendientes",
+        "Cuando el cliente presenta el comprobante del anticipo",
+        "Entonces el anticipo queda pendiente de validación y el saldo sigue en 100 Bs",
+        "Cuando secretaría valida el anticipo",
+        "Entonces la reserva queda confirmada con 25 Bs pagados y 75 Bs pendientes",
+        "Cuando secretaría cobra el saldo pendiente en efectivo",
+        "Entonces quedan pagados los 100 Bs de la reserva y el saldo es cero",
+        "Cuando el cliente solicita la anulación",
+        "Entonces esa misma reserva queda cancelada"
+      ],
+      "adjuntos": {
+        "Recorrido de PR-01": {
+          "slot": {
+            "courtId": 8,
+            "date": "2026-12-01",
+            "startTime": "10:00",
+            "endTime": "11:00"
+          },
+          "balances": [
+            {
+              "reservationId": "0e859dd9-89aa-4189-b7f5-62f082bfd4b3",
+              "totalPrice": 100,
+              "advanceRequired": 25,
+              "totalPaid": 0,
+              "pendingBalance": 100,
+              "isFullyPaid": false,
+              "status": "TEMPORAL"
+            },
+            {
+              "reservationId": "0e859dd9-89aa-4189-b7f5-62f082bfd4b3",
+              "totalPrice": 100,
+              "advanceRequired": 25,
+              "totalPaid": 0,
+              "pendingBalance": 100,
+              "isFullyPaid": false,
+              "status": "PENDING_VALIDATION"
+            },
+            {
+              "reservationId": "0e859dd9-89aa-4189-b7f5-62f082bfd4b3",
+              "totalPrice": 100,
+              "advanceRequired": 25,
+              "totalPaid": 25,
+              "pendingBalance": 75,
+              "isFullyPaid": false,
+              "status": "CONFIRMED"
+            },
+            {
+              "reservationId": "0e859dd9-89aa-4189-b7f5-62f082bfd4b3",
+              "totalPrice": 100,
+              "advanceRequired": 25,
+              "totalPaid": 100,
+              "pendingBalance": 0,
+              "isFullyPaid": true,
+              "status": "CONFIRMED"
+            },
+            {
+              "reservationId": "0e859dd9-89aa-4189-b7f5-62f082bfd4b3",
+              "totalPrice": 100,
+              "advanceRequired": 25,
+              "totalPaid": 100,
+              "pendingBalance": 0,
+              "isFullyPaid": true,
+              "status": "CANCELLED"
+            }
+          ],
+          "id": "0e859dd9-89aa-4189-b7f5-62f082bfd4b3",
+          "advanceId": 1
+        }
+      }
+    }
+  ]
+}

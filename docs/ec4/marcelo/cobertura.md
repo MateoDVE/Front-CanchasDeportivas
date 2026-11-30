@@ -4,7 +4,7 @@ Marcelo realiza la medición de cobertura del backend NestJS durante la ejecuci�
 
 ## Herramientas
 
-- Node.js 22.23.2.
+- Node.js 22.20.0 en la corrida conjunta y 22.23.2 en la preliminar.
 - V8 Code Coverage.
 - c8 10.1.3.
 - Playwright 1.65.1.
@@ -13,11 +13,11 @@ Marcelo realiza la medición de cobertura del backend NestJS durante la ejecuci�
 
 ## Repetir la medición de cobertura
 
-La medición requiere dos terminales: una para iniciar el backend instrumentado y otra para ejecutar las pruebas desde el frontend.
+Abre dos terminales en las carpetas hermanas del proyecto. Usa `back-canchas-deportivas` para iniciar la API con cobertura y `FrontCanchasDeportivas` para ejecutar Playwright.
 
 ### Terminal A · Backend
 
-Desde la raíz del backend, compilar la aplicación:
+Desde `back-canchas-deportivas`, compila la aplicación para generar `dist/main.js`.
 
 ```powershell
 npm run build
@@ -90,10 +90,10 @@ npm run test:ec4 -- --list --reporter=list
 Para repetir la medición preliminar:
 
 ```powershell
-npm run test:ec4 -- --grep "CO-|PR-01"
+npm run test:ec4 -- --grep-invert CA-
 ```
 
-Para realizar la medición definitiva, una vez integrados los 17 escenarios:
+Para medir los 17 escenarios integrados en `main`, ejecuta la suite completa contra la API del puerto 3105.
 
 ```powershell
 npm run test:ec4
@@ -154,33 +154,33 @@ Abrir el reporte HTML:
 Invoke-Item (Join-Path $reporte 'index.html')
 ```
 
-## Resultado preliminar para el informe
+## Resultado de los 17 escenarios para el informe
 
-La medición se realizó el 28/11/2026 ejecutando los escenarios CO-01 a CO-08 y PR-01.
-
-Los nueve escenarios fueron aprobados, sin fallos, reintentos ni escenarios omitidos.
+La API Nest recibió el proceso de reserva, los ocho escenarios de Complejo y los ocho de Cancha. Playwright registró 17 aprobados en 2,45 segundos, con cero fallos, omisiones y reintentos. Se utilizó una instancia nueva en memoria. El comando de arriba usa el puerto 3105 como ejemplo. El registro de la ejecución identifica el puerto asignado y las versiones probadas. [Resultados y adjuntos](../evidencias/resultados.json)
 
 | Métrica | Cubierto | Total | Cobertura |
 | --- | ---: | ---: | ---: |
-| Statements | 6519 | 11095 | 58,75% |
-| Branches | 383 | 556 | 68,88% |
-| Functions | 331 | 545 | 60,73% |
-| Lines | 6519 | 11095 | 58,75% |
+| Sentencias | 6.604 | 11.095 | 59,52 % |
+| Ramas | 396 | 567 | 69,84 % |
+| Funciones | 338 | 545 | 62,01 % |
+| Líneas | 6.604 | 11.095 | 59,52 % |
 
-El [registro de cobertura](evidencia-cobertura.json) conserva los resultados numéricos, versiones y condiciones de ejecución.
+El resumen de c8 conserva el total y los contadores por archivo con rutas relativas al backend. [Resumen c8](../evidencias/coverage-summary.json) · [Captura del resumen](../evidencias/cobertura-resumen.png) · [Captura del caso de uso](../evidencias/cobertura-baja-complejo.png)
+
+En la corrida preliminar de nueve casos se obtuvo 58,75 % de líneas. Ambas mediciones están identificadas por separado en el [registro de cobertura](evidencia-cobertura.json).
 
 ## Cobertura de los componentes de Complejo
 
 | Archivo | Lines | Branches | Functions |
 | --- | ---: | ---: | ---: |
-| create-complex.use-case.ts | 100% | 60% | 60% |
-| deactivate-complex.use-case.ts | 100% | 75% | 100% |
-| update-complex.use-case.ts | 95,65% | 62,50% | 100% |
-| in-memory-complex.repository.ts | 94,87% | 71,42% | 100% |
-| supabase-complex.repository.ts | 9,87% | 0% | 0% |
-| admin-complexes.controller.ts | 85,84% | 100% | 66,66% |
-| create-complex.dto.ts | 100% | 100% | 100% |
-| update-complex.dto.ts | 100% | 100% | 100% |
+| create-complex.use-case.ts | 100 % | 60 % | 60 % |
+| deactivate-complex.use-case.ts | 100 % | 75 % | 100 % |
+| update-complex.use-case.ts | 95,65 % | 62,5 % | 100 % |
+| in-memory-complex.repository.ts | 94,87 % | 71,42 % | 100 % |
+| supabase-complex.repository.ts | 9,87 % | 0 % | 0 % |
+| admin-complexes.controller.ts | 85,84 % | 100 % | 66,66 % |
+| create-complex.dto.ts | 100 % | 100 % | 100 % |
+| update-complex.dto.ts | 100 % | 100 % | 100 % |
 
 ## Análisis de un archivo
 
@@ -227,39 +227,6 @@ Durante el cierre de la primera medición se presentó el mensaje `Precise cover
 
 Para las próximas mediciones se utilizará una llamada a `takeCoverage()` seguida de `.exit`, sin detener manualmente la instrumentación.
 
-## Medición definitiva pendiente
+## Evidencia para Ostin
 
-- [ ] Incorporar los escenarios CA-01 a CA-08 desarrollados por Robert.
-- [ ] Comprobar el inventario de los 17 escenarios.
-- [ ] Registrar los commits y el estado de ambos repositorios antes de ejecutar.
-- [ ] Iniciar una nueva instancia instrumentada del backend.
-- [ ] Coordinar con Mateo la ejecución conjunta de los 17 escenarios.
-- [ ] Generar el reporte definitivo de Playwright.
-- [ ] Generar el reporte definitivo de c8.
-- [ ] Actualizar los porcentajes de cobertura de este documento.
-- [ ] Actualizar `evidencia-cobertura.json`.
-- [ ] Conservar las capturas del resumen general y del archivo detallado.
-- [ ] Entregar los resultados definitivos a Ostin.
-
-## Evidencias
-
-Los resultados originales de la medición preliminar se encuentran en:
-
-`coverage/ec4/d204081614da425aaca19f2074c791c0/`
-
-Esta carpeta contiene los archivos JSON de V8 y el reporte generado por c8.
-
-Los resultados de las pruebas se encuentran en:
-
-- `ec4/artifacts/results.json`.
-- `ec4/artifacts/html/`.
-
-Versiones de referencia:
-
-- [Frontend registrado durante la medición](https://github.com/MateoDVE/Front-CanchasDeportivas/commit/8147900f026bff767ca180766b409ec34c178964).
-- [Frontend actual](https://github.com/MateoDVE/Front-CanchasDeportivas/commit/21ed22e011922f48011b0f73c1be18e643528b23).
-- [Backend actual](https://github.com/MateoDVE/Back-CanchasDeportivas/commit/81106aac1373aec1629e7a9dc5bd84d7e0a72667).
-
-Los commits actuales fueron confirmados posteriormente. No se dispone de un registro del estado local de ambos repositorios tomado antes de la medición preliminar.
-
-**Estado: cobertura preliminar completada. Cobertura definitiva pendiente de la ejecución conjunta de los 17 escenarios.**
+El backend correspondía a c3d9131, con árbol de trabajo limpio. El frontend partió de b108c3e e incluyó las correcciones locales de la ruta y de los rechazos de tarifa. El registro guarda ambos commits completos, el estado de Git antes de la ejecución y las huellas SHA-256 de los dos archivos de código corregidos. [Medición definitiva](evidencia-cobertura.json) · [Reporte de Playwright](../evidencias/reporte-playwright.html)

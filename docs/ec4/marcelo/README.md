@@ -51,7 +51,7 @@ npm run test:ec4:report
 
 Los ocho escenarios pasaron satisfactoriamente en la API local con repositorios en memoria.
 
-El [registro de ejecución](evidencia-complejos.json) conserva los resultados observados, los códigos HTTP, los identificadores utilizados y las versiones de referencia.
+En la corrida conjunta aprobaron CO-01 a CO-08. En cada caso, el adjunto «Evidencia del CRUD de complejos» conserva el estado HTTP y la lectura posterior. [Resultados de los 17 casos](../evidencias/resultados.json) · [Registro previo del bloque](evidencia-complejos.json)
 
 | Caso | HTTP esperado | HTTP observado | Resultado |
 | --- | ---: | ---: | --- |
@@ -64,10 +64,10 @@ El [registro de ejecución](evidencia-complejos.json) conserva los resultados ob
 | CO-07 | 200 | 200 | passed |
 | CO-08 | 204 | 204 | passed |
 
-También se ejecutó una prueba de regresión junto con PR-01:
+Antes de integrar los tres bloques se hizo una medición preliminar de Complejo y PR-01. Se puede repetir con este filtro.
 
 ```powershell
-npm run test:ec4:local -- --grep "CO-|PR-01"
+npm run test:ec4:local -- --grep-invert CA-
 ```
 
 Los nueve escenarios fueron aprobados sin fallos.
@@ -92,16 +92,4 @@ Estos problemas se resolvieron sincronizando las dependencias, corrigiendo la co
 
 ## Cobertura del backend
 
-El procedimiento y los resultados se encuentran en [COBERTURA.md](COBERTURA.md). Los valores de la medición preliminar se conservan en [evidencia-cobertura.json](evidencia-cobertura.json).
-
-La medición definitiva queda pendiente de incorporar los escenarios CA-01 a CA-08 correspondientes al CRUD de canchas y ejecutar los 17 escenarios del equipo.
-
-## Evidencias de trabajo
-
-- [Commit actual del frontend](https://github.com/MateoDVE/Front-CanchasDeportivas/commit/21ed22e011922f48011b0f73c1be18e643528b23).
-- [Commit actual del backend](https://github.com/MateoDVE/Back-CanchasDeportivas/commit/81106aac1373aec1629e7a9dc5bd84d7e0a72667).
-- [Commit base registrado por Playwright durante la medición preliminar](https://github.com/MateoDVE/Front-CanchasDeportivas/commit/8147900f026bff767ca180766b409ec34c178964).
-
-El commit actual del frontend es posterior o diferente al registrado en los metadatos de la ejecución preliminar. La equivalencia exacta del código y el estado de los cambios locales durante aquella ejecución no se han verificado.
-
-Cada ejecución genera el reporte HTML en `ec4/artifacts/html/` y el resultado JSON en `ec4/artifacts/results.json`. Se deben conservar los reportes antes de iniciar una nueva ejecución.
+La medición conjunta recorrió 6.604 de las 11.095 líneas del backend (59,52 %). La captura de detalle muestra que la baja de un complejo existente recorre 14 de 14 líneas del caso de uso y 3 de sus 4 ramas. [Procedimiento y resultados](cobertura.md) · [Guía de Ostin](../ostin/README.md)

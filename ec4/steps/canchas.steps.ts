@@ -36,6 +36,14 @@ function respuestaCon(canchas: CanchasScenario, status: number): RespuestaObserv
   return respuesta;
 }
 
+function comprobarRechazoPorTarifaCero(canchas: CanchasScenario): void {
+  const respuesta = respuestaCon(canchas, 400);
+  // El alta describe el campo en español y la edición usa su nombre en el DTO.
+  const tarifaPositiva = /(?:precio por hora|pricePerHour).*(?:mayor (?:a|que) (?:0|cero)|positiv)/i;
+  expect(respuesta.body, 'El error de validación debe indicar que la tarifa debe ser positiva')
+    .toMatchObject({ message: expect.arrayContaining([expect.stringMatching(tarifaPositiva)]) });
+}
+
 /** Envía el alta, guarda la respuesta y registra el ID para la limpieza. */
 async function registrarAlta(
   api: APIRequestContext,
@@ -118,7 +126,7 @@ When(
 );
 
 Then('el alta se rechaza y el complejo sigue sin esa cancha', async ({ adminApi, canchas }) => {
-  respuestaCon(canchas, 400);
+  comprobarRechazoPorTarifaCero(canchas);
   const nombre = canchas.nombre ?? '';
   const posterior = await buscarPorNombre(adminApi, canchas.complexId, nombre);
   await adjuntar('CA-03-listado-posterior', {
@@ -193,23 +201,24 @@ Given(
 
 When(
   'intenta cambiar la tarifa de esa cancha a {int} Bs por hora',
-  async ({ adminApi, courtId }, precio: number) => {
+  async ({ adminApi, courtId, canchas }, precio: number) => {
     const respuesta = await observar(
       await adminApi.put(`admin/courts/${courtId}`, { data: { pricePerHour: precio } }),
     );
+    canchas.respuesta = respuesta;
     await adjuntar('CA-06-intento', {
       id: courtId,
       precioEnviado: precio,
       http: respuesta.status,
       respuesta: respuesta.body,
     });
-    expect(respuesta.status, 'La API rechaza la tarifa').toBe(400);
   },
 );
 
 Then(
   'la cancha conserva su tarifa de {int} Bs por hora',
-  async ({ adminApi, courtId }, tarifa: number) => {
+  async ({ adminApi, courtId, canchas }, tarifa: number) => {
+    comprobarRechazoPorTarifaCero(canchas);
     const despues = await consultarCancha(adminApi, courtId);
     await adjuntar('CA-06-tarifa-posterior', {
       id: despues.id,

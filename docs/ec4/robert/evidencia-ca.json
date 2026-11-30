@@ -1,11 +1,39 @@
 {
   "ejecucion": {
-    "fecha": "2026-11-28T20:33:38.431Z",
-    "duracionMs": 3404,
-    "esperados": 8,
-    "fallidos": 0,
-    "entorno": "API Nest local con repositorios en memoria",
-    "commit": "a55372ebe73dec28952c3c8a5487ba1d4708ad34"
+    "inicioUTC": "2026-11-30T02:05:18.186Z",
+    "entorno": "API Nest local con repositorios en memoria y almacenamiento de comprobantes simulado",
+    "baseURL": "http://127.0.0.1:52713/api/v1",
+    "versiones": {
+      "frontendBase": "b108c3e75cf7f25148773d629edbe0d3dc8c4faf",
+      "backend": "c3d91314ce5c77a3177edfd2e72c9b542ee62ca9",
+      "frontendStatus": [
+        " M docs/ec4/marcelo/cobertura.md",
+        " M docs/ec4/ostin/README.md",
+        " M docs/ec4/robert/README.md",
+        " M ec4/playwright.local.config.ts",
+        " M ec4/steps/canchas.steps.ts"
+      ],
+      "backendStatus": [],
+      "archivosProbadosSHA256": {
+        "ec4/steps/canchas.steps.ts": "7D6EDD97CB7ADD007B40654F2BF8A6C55C13E85A08C8EEFFBA129F289BB4562F",
+        "ec4/playwright.local.config.ts": "B92BE6F0D4525C0B43D8BE035D5658303384868BF5D6AF4A474612840706419B"
+      },
+      "node": "v22.20.0",
+      "playwright": "1.65.1",
+      "playwrightBdd": "9.2.1",
+      "c8": "10.1.3"
+    },
+    "resumen": {
+      "total": 17,
+      "aprobados": 17,
+      "fallidos": 0,
+      "omitidos": 0,
+      "flaky": 0,
+      "reintentos": 0,
+      "duracionMs": 2449.1
+    },
+    "alcance": "Ocho casos de Cancha dentro de la corrida conjunta de 17.",
+    "casosDelBloque": 8
   },
   "casos": [
     {
@@ -13,6 +41,11 @@
       "titulo": "CA-01 Registrar una cancha válida en un complejo",
       "estado": "passed",
       "duracionMs": 92,
+      "pasos": [
+        "Dado que el administrador gestiona un complejo de prueba",
+        "Cuando registra la cancha \"Cancha Norte\" de tipo \"Futsal\" a 100 Bs por hora",
+        "Entonces la cancha \"Cancha Norte\" queda activa en el complejo con tipo \"Futsal\" y 100 Bs por hora"
+      ],
       "adjuntos": {
         "alta-Cancha Norte": {
           "respuesta": {
@@ -40,7 +73,12 @@
       "id": "CA-02",
       "titulo": "CA-02 Registrar una cancha válida en un complejo",
       "estado": "passed",
-      "duracionMs": 39,
+      "duracionMs": 50,
+      "pasos": [
+        "Dado que el administrador gestiona un complejo de prueba",
+        "Cuando registra la cancha \"Cancha Sur\" de tipo \"Padel\" a 150 Bs por hora",
+        "Entonces la cancha \"Cancha Sur\" queda activa en el complejo con tipo \"Padel\" y 150 Bs por hora"
+      ],
       "adjuntos": {
         "alta-Cancha Sur": {
           "respuesta": {
@@ -68,11 +106,16 @@
       "id": "CA-03",
       "titulo": "CA-03 Rechazar el alta de una cancha con tarifa cero",
       "estado": "passed",
-      "duracionMs": 41,
+      "duracionMs": 48,
+      "pasos": [
+        "Dado que el complejo de prueba no tiene una cancha con un nombre exclusivo",
+        "Cuando intenta registrar esa cancha de tipo \"Futsal\" a 0 Bs por hora",
+        "Entonces el alta se rechaza y el complejo sigue sin esa cancha"
+      ],
       "adjuntos": {
         "CA-03-intento": {
           "complexId": 3,
-          "nombre": "EC4-Cancha-26e77c3e",
+          "nombre": "EC4-Cancha-c9994a7a",
           "precioEnviado": 0,
           "http": 400,
           "respuesta": {
@@ -85,7 +128,7 @@
         },
         "CA-03-listado-posterior": {
           "complexId": 3,
-          "nombre": "EC4-Cancha-26e77c3e",
+          "nombre": "EC4-Cancha-c9994a7a",
           "encontrada": null
         }
       }
@@ -94,7 +137,12 @@
       "id": "CA-04",
       "titulo": "CA-04 Cambiar el nombre de una cancha",
       "estado": "passed",
-      "duracionMs": 50,
+      "duracionMs": 41,
+      "pasos": [
+        "Dado que el administrador tiene una cancha registrada en su complejo",
+        "Cuando cambia el nombre de esa cancha a \"Cancha Principal\"",
+        "Entonces la cancha se llama \"Cancha Principal\" y conserva su complejo"
+      ],
       "adjuntos": {
         "CA-04-lectura-posterior": {
           "id": 3,
@@ -111,7 +159,12 @@
       "id": "CA-05",
       "titulo": "CA-05 Actualizar la tarifa de una cancha",
       "estado": "passed",
-      "duracionMs": 49,
+      "duracionMs": 45,
+      "pasos": [
+        "Dado que el administrador tiene una cancha con una tarifa de 100 Bs por hora",
+        "Cuando cambia la tarifa de esa cancha a 120 Bs por hora",
+        "Entonces la cancha muestra una tarifa de 120 Bs por hora"
+      ],
       "adjuntos": {
         "CA-05-lectura-posterior": {
           "id": 4,
@@ -128,7 +181,12 @@
       "id": "CA-06",
       "titulo": "CA-06 Conservar la tarifa cuando se rechaza un precio cero",
       "estado": "passed",
-      "duracionMs": 42,
+      "duracionMs": 39,
+      "pasos": [
+        "Dado que el administrador tiene una cancha con una tarifa de 100 Bs por hora",
+        "Cuando intenta cambiar la tarifa de esa cancha a 0 Bs por hora",
+        "Entonces la cancha conserva su tarifa de 100 Bs por hora"
+      ],
       "adjuntos": {
         "CA-06-intento": {
           "id": 5,
@@ -152,7 +210,12 @@
       "id": "CA-07",
       "titulo": "CA-07 Consultar una cancha en el listado administrativo",
       "estado": "passed",
-      "duracionMs": 39,
+      "duracionMs": 35,
+      "pasos": [
+        "Dado que el administrador tiene una cancha registrada en su complejo",
+        "Cuando consulta el listado administrativo de canchas",
+        "Entonces la cancha aparece en el listado con su complejo, tipo \"Futsal\" y 100 Bs por hora"
+      ],
       "adjuntos": {
         "CA-07-fila": {
           "courtId": 6,
@@ -173,7 +236,12 @@
       "id": "CA-08",
       "titulo": "CA-08 Dar de baja una cancha activa",
       "estado": "passed",
-      "duracionMs": 34,
+      "duracionMs": 35,
+      "pasos": [
+        "Dado que el administrador tiene una cancha activa",
+        "Cuando cambia una sola vez el estado de esa cancha",
+        "Entonces la cancha queda inactiva"
+      ],
       "adjuntos": {
         "CA-08-estado-antes": {
           "id": 7,
