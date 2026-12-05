@@ -2,6 +2,12 @@
 
 **Entrega del curso: miércoles 9 de diciembre de 2026.** El equipo continúa con SportReserva y prepara pruebas de interfaz con Playwright, Gherkin y el patrón Page Object Model (POM). El alcance comprende la reserva de una cancha con su pago y anulación y los CRUD de Complejos y Canchas. Ostin redacta el informe desde cero. Cada integrante entrega el PDF que solicita la consigna.
 
+## Implementación disponible
+
+La [suite de Mateo](../../ui-bdd) contiene los tres Happy Paths de reserva. La [guía de ejecución](01-mateo-reservas.md) incluye la preparación del entorno y un comando para cada ID. Ostin puede consultar las [capturas y el reporte archivado](evidencias-mateo/README.md).
+
+**Para Marcelo y Robert.** Agreguen su archivo Gherkin en `ui-bdd/features/`, su Page Object en `ui-bdd/pages/` y sus definiciones en `ui-bdd/steps/`. Desde el archivo de pasos importen `Given`, `When` y `Then` de `../fixtures`. La fixture `adminPage` entrega una página con sesión administrativa. Úsenla para abrir `/admin` y operar la pantalla. Para preparar un registro pueden usar `sesiones.adminApi`, cuya URL base ya termina en `/api/v1/`. Las rutas relativas de preparación comienzan con `admin/`. Cada comando levanta un backend local nuevo. Den a los registros un identificador propio para que dos escenarios de la misma corrida no compartan datos por accidente.
+
 ## Reparto de responsabilidades
 
 | Responsable | Parte asignada | Qué debe entregar al equipo |
@@ -48,7 +54,7 @@ Una evidencia se puede nombrar, por ejemplo, `CA-U-05-tarifa-tras-recarga.png` d
 
 Partir de la configuración [BDD de EC4](../../ec4/playwright.config.ts) para el idioma y el registro de pasos y de la [configuración UI de EC3](../../playwright.config.ts) para el navegador, la URL del frontend y las evidencias. EC4 apunta a la API. La suite de esta instancia debe abrir la aplicación Angular y ejecutar la acción bajo evaluación mediante controles visibles.
 
-Distribución **propuesta** bajo `ui-bdd/` en el repositorio del frontend:
+Distribución implementada bajo `ui-bdd/` en el repositorio del frontend:
 
 | Carpeta o archivo | Responsable | Qué reside allí |
 |---|---|---|

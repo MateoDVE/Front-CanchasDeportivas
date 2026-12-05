@@ -1,6 +1,6 @@
 # Registro de ejecución UI de primera instancia
 
-**Estado inicial: 62 diseñados, 0 con evidencia registrada para esta suite.** Mantener una fila por ID. Quien ejecute el caso completa observado, estado y ruta de la evidencia. Ostin contrasta esos datos con el reporte de la misma corrida y los utiliza para elaborar su propia tabla del informe.
+**Estado al 5 de diciembre: 62 casos diseñados, 3 reservas aprobadas en Chromium y 59 casos de los CRUD pendientes.** Mantener una fila por ID. Quien ejecute el caso completa observado, estado y ruta de la evidencia. Ostin contrasta esos datos con el reporte de la misma corrida y los utiliza para elaborar su propia tabla del informe.
 
 **Datos de la corrida:** fecha y hora de Bolivia, versión del frontend y del backend, entorno, navegador, comando y ruta al reporte archivado. Para una reprueba, conservar el intento anterior y la nueva referencia en la misma fila o en un historial adjunto. Marcar «Aprobado» si el resultado observado coincide con el esperado, incluso cuando el sistema rechaza correctamente una entrada. Usar «Fallido» si difieren, «Bloqueado» si falta una precondición y «Omitido» si el corredor lo saltó.
 
@@ -15,9 +15,9 @@
 
 | ID | Esperado | Observado | Estado | Evidencia / corrida |
 |---|---|---|---|---|
-| PR-H-01 | Total 50 Bs, anticipo 12,50 y saldo tras aprobar 37,50. Saldo cero antes de anular y reserva cancelada. | — | Pendiente | — |
-| PR-H-02 | Total 100 Bs, anticipo 25 y saldo tras aprobar 75. Saldo cero antes de anular y reserva cancelada. | — | Pendiente | — |
-| PR-H-03 | Total 150 Bs, anticipo 37,50 y saldo tras aprobar 112,50. Saldo cero antes de anular y reserva cancelada. | — | Pendiente | — |
+| PR-H-01 | Total 50 Bs, anticipo 12,50 y saldo tras aprobar 37,50. Saldo cero antes de anular y reserva cancelada. | Reserva CB2BF7F3. Se aprobó el anticipo de 12,50 Bs, se cobró 37,50 Bs en efectivo y el saldo llegó a 0 Bs antes de la anulación. | Aprobado | [Saldo cero](evidencias-mateo/reporte/data/9b3fe0dcc72d7c7052ecb40af939343b4cd7bba2.png) · [Anulación](evidencias-mateo/reporte/data/0c6614b3ae08c220d4c45e23137210d96e3bbf4b.png) |
+| PR-H-02 | Total 100 Bs, anticipo 25 y saldo tras aprobar 75. Saldo cero antes de anular y reserva cancelada. | Reserva 494EEB81. Se aprobó el anticipo de 25 Bs, se cobró 75 Bs en efectivo y el saldo llegó a 0 Bs antes de la anulación. | Aprobado | [Saldo cero](evidencias-mateo/reporte/data/87b1150226a4f803c37e77e8b1fc2beaf773d17f.png) · [Anulación](evidencias-mateo/reporte/data/17111e63432eb3d4d42db51865f5997a633514e5.png) |
+| PR-H-03 | Total 150 Bs, anticipo 37,50 y saldo tras aprobar 112,50. Saldo cero antes de anular y reserva cancelada. | Reserva 148F8948. Se aprobó el anticipo de 37,50 Bs, se cobró 112,50 Bs en efectivo y el saldo llegó a 0 Bs antes de la anulación. | Aprobado | [Saldo cero](evidencias-mateo/reporte/data/b13dc0c169341677bef54c1563586c0eb6319c50.png) · [Anulación](evidencias-mateo/reporte/data/226fdfc415ddf50d053ab2db272c860754b9e52f.png) |
 
 Los importes de la matriz se expresan en bolivianos. En todos los casos, comprobar el estado esperado sobre la misma reserva o el mismo registro preparado. Las combinaciones completas de los CRUD se encuentran en las [matrices por ID](04-matrices-pairwise.md).
 
