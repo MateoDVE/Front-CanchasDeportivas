@@ -1,4 +1,5 @@
 {
+  "extends": "../e2e/tsconfig.json",
   "compilerOptions": {
     "target": "ES2022",
     "module": "Node16",
@@ -24,8 +25,10 @@
   ],
   "exclude": [
     "../node_modules",
+    ".generated",
     ".features-gen",
     ".features-gen-marcelo",
+    ".auth",
     "artifacts",
     "test-results",
     "playwright-report"

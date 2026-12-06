@@ -1,3 +1,4 @@
+
 {
   "name": "front-canchas-deportivas",
   "version": "0.0.0",
@@ -32,6 +33,9 @@
     "test:ec4:local": "bddgen -c ec4/playwright.local.config.ts && playwright test -c ec4/playwright.local.config.ts",
     "test:ec4:typecheck": "tsc -p ec4/tsconfig.json",
     "test:ec4:report": "playwright show-report ec4/artifacts/html",
+    "test:ui-bdd": "bddgen -c ui-bdd/playwright.config.ts && playwright test -c ui-bdd/playwright.config.ts",
+    "test:ui-bdd:typecheck": "tsc -p ui-bdd/tsconfig.json",
+    "test:ui-bdd:report": "playwright show-report ui-bdd/artifacts/html",
     "test:ui:marcelo:generate": "bddgen -c ui-bdd/playwright.marcelo.config.ts",
     "test:ui:marcelo:typecheck": "tsc -p ui-bdd/tsconfig.marcelo.json",
     "test:ui:marcelo:list": "bddgen -c ui-bdd/playwright.marcelo.config.ts && playwright test -c ui-bdd/playwright.marcelo.config.ts --list",
