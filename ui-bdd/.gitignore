@@ -1,0 +1,8 @@
+# Sesiones de autenticación temporales
+.auth/
+
+# Pruebas generadas
+.features-gen-marcelo/
+
+# Reportes y evidencias locales
+artifacts/
