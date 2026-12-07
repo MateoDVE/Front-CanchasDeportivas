@@ -1,0 +1,529 @@
+{
+  "inicioBolivia": "2026-12-07T18:28:21.874-04:00",
+  "frontend": "fea862f9c3eb4e4a6a18d71704eb05d1e1d792df",
+  "backend": "3e78d94bcaa4958bd98ceb26d05a1bdfa36bdf37",
+  "motor": "Google Chrome (Playwright channel: chrome)",
+  "entorno": "Angular (puerto 4217) y NestJS (puerto 3000) locales con repositorios en memoria",
+  "comando": "npm run test:ui:robert",
+  "estadisticasPlaywright": {
+    "startTime": "2026-12-07T22:28:21.874Z",
+    "duration": 101941.789,
+    "expected": 27,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "casos": [
+    {
+      "id": "CA-D-01",
+      "titulo": "CA-D-01 Dar de baja una cancha",
+      "estado": "passed",
+      "duracionMs": 3615,
+      "observado": "Baja lógica: ID 19 pasó de ACTIVA a INACTIVA tras recargar (el registro se conserva).",
+      "original": {
+        "id": 19,
+        "name": "Cancha Robert 0bb05d33",
+        "pricePerHour": 100,
+        "isActive": true
+      },
+      "capturas": {
+        "fila-activa-antes-de-baja": "reporte/data/ad0c1bdcb391b032db4c6eac72f7186bf3b5f412.png",
+        "dialogo-confirmacion-baja": "reporte/data/3f0baea1369553c4c4c47f7ccec2fe3687012c0d.png",
+        "baja-logica-inactiva": "reporte/data/facbc096a3ac781d8a205686844813045bc9917f.png"
+      }
+    },
+    {
+      "id": "CA-I-01",
+      "titulo": "CA-I-01 Crear una cancha",
+      "estado": "passed",
+      "duracionMs": 2827,
+      "observado": "Rechazo visible: «Nombre y complejo son requeridos para la cancha.». Listado sin altas nuevas (0 canchas).",
+      "entrada": {
+        "complejo": "Norte",
+        "nombre": "",
+        "deporte": "Futsal",
+        "tarifa": 1,
+        "portada": false
+      },
+      "capturas": {
+        "formulario-alta": "reporte/data/3151184814157a2957393ce86be2929a7497c8c1.png",
+        "rechazo-alta": "reporte/data/17cb29a350738decb5044b04b169fb12f25b9f3d.png",
+        "listado-sin-alta-nueva": "reporte/data/f9c38259e3e2050a74e0065c961ce82f8a33b4e4.png"
+      }
+    },
+    {
+      "id": "CA-I-02",
+      "titulo": "CA-I-02 Crear una cancha",
+      "estado": "passed",
+      "duracionMs": 2969,
+      "observado": "Rechazo visible: «El precio por hora debe ser mayor a 0». Listado sin altas nuevas (0 canchas).",
+      "entrada": {
+        "complejo": "Norte",
+        "nombre": "N",
+        "deporte": "Wally",
+        "tarifa": 0,
+        "portada": true
+      },
+      "capturas": {
+        "formulario-alta": "reporte/data/473773ab4201a7b6a6c0143a9e483f51a61bc895.png",
+        "rechazo-alta": "reporte/data/58441043215e4258d94bec1db0f37b94a670a26b.png",
+        "listado-sin-alta-nueva": "reporte/data/f9c38259e3e2050a74e0065c961ce82f8a33b4e4.png"
+      }
+    },
+    {
+      "id": "CA-I-03",
+      "titulo": "CA-I-03 Crear una cancha",
+      "estado": "passed",
+      "duracionMs": 2842,
+      "observado": "Rechazo visible: «Nombre y complejo son requeridos para la cancha.». Listado sin altas nuevas (0 canchas).",
+      "entrada": {
+        "complejo": "Sur",
+        "nombre": "",
+        "deporte": "Racket",
+        "tarifa": 2,
+        "portada": true
+      },
+      "capturas": {
+        "formulario-alta": "reporte/data/ae050e8e44c8cf3e5f0fe293d3dc570bd578d014.png",
+        "rechazo-alta": "reporte/data/1c1e36ac28a94d6f45532921d7b9227a604a64cb.png",
+        "listado-sin-alta-nueva": "reporte/data/f9c38259e3e2050a74e0065c961ce82f8a33b4e4.png"
+      }
+    },
+    {
+      "id": "CA-I-04",
+      "titulo": "CA-I-04 Crear una cancha",
+      "estado": "passed",
+      "duracionMs": 3354,
+      "observado": "Alta visible: ID 1 en Complejo Sur, nombre «N», Padel, Bs 100/hr, ACTIVA, sin portada.",
+      "entrada": {
+        "complejo": "Sur",
+        "nombre": "N",
+        "deporte": "Padel",
+        "tarifa": 100,
+        "portada": false
+      },
+      "capturas": {
+        "formulario-alta": "reporte/data/6544754a82185ec742802270f07e7e86a0317997.png",
+        "fila-alta-persistida": "reporte/data/1bd09bb5538182899d92246ce3ff16af4a050643.png",
+        "listado-con-alta": "reporte/data/0e29b7ad192bab9259f59e34522133af61c8f4c2.png"
+      }
+    },
+    {
+      "id": "CA-I-05",
+      "titulo": "CA-I-05 Crear una cancha",
+      "estado": "passed",
+      "duracionMs": 2882,
+      "observado": "Alta visible: ID 2 en Complejo Norte, nombre «Cancha Sur», Futsal, Bs 100/hr, ACTIVA, con portada.",
+      "entrada": {
+        "complejo": "Norte",
+        "nombre": "Cancha Sur",
+        "deporte": "Futsal",
+        "tarifa": 100,
+        "portada": true
+      },
+      "capturas": {
+        "formulario-alta": "reporte/data/ce4f907f953cd4fed5a2c655cf67df571abe7f32.png",
+        "fila-alta-persistida": "reporte/data/7b2c31cf2b3ea5096d81b127d9fb67ed04ce753b.png",
+        "listado-con-alta": "reporte/data/2d809d514dc28d246131297b175589261b8dc93b.png"
+      }
+    },
+    {
+      "id": "CA-I-06",
+      "titulo": "CA-I-06 Crear una cancha",
+      "estado": "passed",
+      "duracionMs": 2784,
+      "observado": "Alta visible: ID 3 en Complejo Norte, nombre «NNNNNNNNNNNNNNNNNNNNNNNNNNNNNN», Wally, Bs 2/hr, ACTIVA, sin portada.",
+      "entrada": {
+        "complejo": "Norte",
+        "nombre": "NNNNNNNNNNNNNNNNNNNNNNNNNNNNNN",
+        "deporte": "Wally",
+        "tarifa": 2,
+        "portada": false
+      },
+      "capturas": {
+        "formulario-alta": "reporte/data/50a8393f6f1e8b799b95e7fda3c19054f704703a.png",
+        "fila-alta-persistida": "reporte/data/f4c7c0ef07b12f85b709416e6428b4ea80c708c0.png",
+        "listado-con-alta": "reporte/data/cd9f49f8299264e3fe933bac9930fbbb50516868.png"
+      }
+    },
+    {
+      "id": "CA-I-07",
+      "titulo": "CA-I-07 Crear una cancha",
+      "estado": "passed",
+      "duracionMs": 3452,
+      "observado": "Rechazo visible: «El precio por hora debe ser mayor a 0». Listado sin altas nuevas (3 canchas).",
+      "entrada": {
+        "complejo": "Sur",
+        "nombre": "Cancha Sur",
+        "deporte": "Racket",
+        "tarifa": 0,
+        "portada": false
+      },
+      "capturas": {
+        "formulario-alta": "reporte/data/5fb18ea584ee01ea91b62e9b2b0b44a774f40d70.png",
+        "rechazo-alta": "reporte/data/cfc8fea921148bc3a57d544cbb67c03ce8bf0ffc.png",
+        "listado-sin-alta-nueva": "reporte/data/cd9f49f8299264e3fe933bac9930fbbb50516868.png"
+      }
+    },
+    {
+      "id": "CA-I-08",
+      "titulo": "CA-I-08 Crear una cancha",
+      "estado": "passed",
+      "duracionMs": 2910,
+      "observado": "Alta visible: ID 4 en Complejo Sur, nombre «NNNNNNNNNNNNNNNNNNNNNNNNNNNNNN», Padel, Bs 1/hr, ACTIVA, con portada.",
+      "entrada": {
+        "complejo": "Sur",
+        "nombre": "NNNNNNNNNNNNNNNNNNNNNNNNNNNNNN",
+        "deporte": "Padel",
+        "tarifa": 1,
+        "portada": true
+      },
+      "capturas": {
+        "formulario-alta": "reporte/data/8947674116c8fb6ad587827f0a4c1d188aedf326.png",
+        "fila-alta-persistida": "reporte/data/586a49efbc2a794269994a1ad9423588b009944d.png",
+        "listado-con-alta": "reporte/data/d625ea26da125b1106cccc503b59382edd82f641.png"
+      }
+    },
+    {
+      "id": "CA-I-09",
+      "titulo": "CA-I-09 Crear una cancha",
+      "estado": "passed",
+      "duracionMs": 2738,
+      "observado": "Alta visible: ID 5 en Complejo Norte, nombre «N», Racket, Bs 1/hr, ACTIVA, sin portada.",
+      "entrada": {
+        "complejo": "Norte",
+        "nombre": "N",
+        "deporte": "Racket",
+        "tarifa": 1,
+        "portada": false
+      },
+      "capturas": {
+        "formulario-alta": "reporte/data/450a470346aad15be20db766caf2c02821d4a8c9.png",
+        "fila-alta-persistida": "reporte/data/04dd0ca43bbe791c9e640ade30b25d14a067fd5c.png",
+        "listado-con-alta": "reporte/data/0fc233b2b51a9afb02d35dff7d799c4a767d6fce.png"
+      }
+    },
+    {
+      "id": "CA-I-10",
+      "titulo": "CA-I-10 Crear una cancha",
+      "estado": "passed",
+      "duracionMs": 2954,
+      "observado": "Alta visible: ID 6 en Complejo Norte, nombre «Cancha Sur», Padel, Bs 2/hr, ACTIVA, sin portada.",
+      "entrada": {
+        "complejo": "Norte",
+        "nombre": "Cancha Sur",
+        "deporte": "Padel",
+        "tarifa": 2,
+        "portada": false
+      },
+      "capturas": {
+        "formulario-alta": "reporte/data/376b77960b7c42c5a807b1a4f99ff8eec81e8eb7.png",
+        "fila-alta-persistida": "reporte/data/e7fdd20cf44edc71609776d55766d1f36e71caad.png",
+        "listado-con-alta": "reporte/data/9f3011df07be544fba061a762fd120bc39b7a4b6.png"
+      }
+    },
+    {
+      "id": "CA-I-11",
+      "titulo": "CA-I-11 Crear una cancha",
+      "estado": "passed",
+      "duracionMs": 2957,
+      "observado": "Rechazo visible: «Nombre y complejo son requeridos para la cancha.». Listado sin altas nuevas (6 canchas).",
+      "entrada": {
+        "complejo": "Sur",
+        "nombre": "",
+        "deporte": "Wally",
+        "tarifa": 100,
+        "portada": false
+      },
+      "capturas": {
+        "formulario-alta": "reporte/data/62160e93f3ebebc8a2fc2eb00c84d557af418be3.png",
+        "rechazo-alta": "reporte/data/fb605022bce5478c81ded61883e0461fb5ab39dc.png",
+        "listado-sin-alta-nueva": "reporte/data/9f3011df07be544fba061a762fd120bc39b7a4b6.png"
+      }
+    },
+    {
+      "id": "CA-I-12",
+      "titulo": "CA-I-12 Crear una cancha",
+      "estado": "passed",
+      "duracionMs": 2905,
+      "observado": "Alta visible: ID 7 en Complejo Sur, nombre «N», Futsal, Bs 2/hr, ACTIVA, sin portada.",
+      "entrada": {
+        "complejo": "Sur",
+        "nombre": "N",
+        "deporte": "Futsal",
+        "tarifa": 2,
+        "portada": false
+      },
+      "capturas": {
+        "formulario-alta": "reporte/data/a7dbed85b29d5e1cc00bb564514ec5b8f8dddbf7.png",
+        "fila-alta-persistida": "reporte/data/341711e909d3c2c9f4b339e5b84dc90a1cfb0286.png",
+        "listado-con-alta": "reporte/data/0836e95c4612ac491a834feab5f411e81daa3847.png"
+      }
+    },
+    {
+      "id": "CA-I-13",
+      "titulo": "CA-I-13 Crear una cancha",
+      "estado": "passed",
+      "duracionMs": 3105,
+      "observado": "Alta visible: ID 8 en Complejo Norte, nombre «Cancha Sur», Wally, Bs 1/hr, ACTIVA, sin portada.",
+      "entrada": {
+        "complejo": "Norte",
+        "nombre": "Cancha Sur",
+        "deporte": "Wally",
+        "tarifa": 1,
+        "portada": false
+      },
+      "capturas": {
+        "formulario-alta": "reporte/data/e2428819042af00a1fe4db0aedc2102d289a6b64.png",
+        "fila-alta-persistida": "reporte/data/0764011a1fb5416159209504333814bf1a819f39.png",
+        "listado-con-alta": "reporte/data/72173f9181bff1e9eb8b2c4ed895a6486e663adc.png"
+      }
+    },
+    {
+      "id": "CA-I-14",
+      "titulo": "CA-I-14 Crear una cancha",
+      "estado": "passed",
+      "duracionMs": 3130,
+      "observado": "Rechazo visible: «El precio por hora debe ser mayor a 0». Listado sin altas nuevas (8 canchas).",
+      "entrada": {
+        "complejo": "Norte",
+        "nombre": "NNNNNNNNNNNNNNNNNNNNNNNNNNNNNN",
+        "deporte": "Futsal",
+        "tarifa": 0,
+        "portada": false
+      },
+      "capturas": {
+        "formulario-alta": "reporte/data/bbc9cff374c5e4765ae57c24527c007a594ac9ff.png",
+        "rechazo-alta": "reporte/data/049ff17e577cf250038cbcee6ecd43d1eb9f0294.png",
+        "listado-sin-alta-nueva": "reporte/data/72173f9181bff1e9eb8b2c4ed895a6486e663adc.png"
+      }
+    },
+    {
+      "id": "CA-I-15",
+      "titulo": "CA-I-15 Crear una cancha",
+      "estado": "passed",
+      "duracionMs": 3109,
+      "observado": "Alta visible: ID 9 en Complejo Norte, nombre «NNNNNNNNNNNNNNNNNNNNNNNNNNNNNN», Racket, Bs 100/hr, ACTIVA, sin portada.",
+      "entrada": {
+        "complejo": "Norte",
+        "nombre": "NNNNNNNNNNNNNNNNNNNNNNNNNNNNNN",
+        "deporte": "Racket",
+        "tarifa": 100,
+        "portada": false
+      },
+      "capturas": {
+        "formulario-alta": "reporte/data/bc7bcec72dc00461fa974f35adac846b8236c62b.png",
+        "fila-alta-persistida": "reporte/data/b21be2bc6959e8e871807a5565fc1731a2fe3f4f.png",
+        "listado-con-alta": "reporte/data/3ec4a5072985e9f416dcce9f9d7b4026c9fceec1.png"
+      }
+    },
+    {
+      "id": "CA-I-16",
+      "titulo": "CA-I-16 Crear una cancha",
+      "estado": "passed",
+      "duracionMs": 3074,
+      "observado": "Rechazo visible: «Nombre y complejo son requeridos para la cancha.». Listado sin altas nuevas (9 canchas).",
+      "entrada": {
+        "complejo": "Norte",
+        "nombre": "",
+        "deporte": "Padel",
+        "tarifa": 1,
+        "portada": false
+      },
+      "capturas": {
+        "formulario-alta": "reporte/data/ac67677824f7bbbd28d1d14eead8f67a674f6f0e.png",
+        "rechazo-alta": "reporte/data/f46ba8e647f174e89eb43870123aa37fa191bf0f.png",
+        "listado-sin-alta-nueva": "reporte/data/3ec4a5072985e9f416dcce9f9d7b4026c9fceec1.png"
+      }
+    },
+    {
+      "id": "CA-I-17",
+      "titulo": "CA-I-17 Crear una cancha",
+      "estado": "passed",
+      "duracionMs": 3410,
+      "observado": "Rechazo visible: «El precio por hora debe ser mayor a 0». Listado sin altas nuevas (9 canchas).",
+      "entrada": {
+        "complejo": "Norte",
+        "nombre": "N",
+        "deporte": "Padel",
+        "tarifa": 0,
+        "portada": false
+      },
+      "capturas": {
+        "formulario-alta": "reporte/data/751d985f204c38f6e237eb9b0fc69d25b363e07a.png",
+        "rechazo-alta": "reporte/data/00f8caeddaf984addbbe8cfe0a5e48166cd4d439.png",
+        "listado-sin-alta-nueva": "reporte/data/3ec4a5072985e9f416dcce9f9d7b4026c9fceec1.png"
+      }
+    },
+    {
+      "id": "CA-S-01",
+      "titulo": "CA-S-01 Consultar una cancha",
+      "estado": "passed",
+      "duracionMs": 1817,
+      "observado": "Fila ID 18: Cancha Robert b93c102b · Futsal · Bs 100.00/hr · ACTIVA.",
+      "original": {
+        "id": 18,
+        "name": "Cancha Robert b93c102b",
+        "pricePerHour": 100,
+        "isActive": true
+      },
+      "capturas": {
+        "consulta-cancha": "reporte/data/769aaedf60fde799a06f81bdfbf3b89bd73e6f30.png"
+      }
+    },
+    {
+      "id": "CA-U-01",
+      "titulo": "CA-U-01 Ajustar la tarifa de una cancha",
+      "estado": "passed",
+      "duracionMs": 3304,
+      "observado": "Aviso «Ingresa un precio por hora válido.». Tras recargar, ID 10 sigue en Bs 80/hr.",
+      "original": {
+        "id": 10,
+        "name": "Cancha Robert a563fe4a",
+        "pricePerHour": 80,
+        "isActive": true
+      },
+      "nuevaTarifa": 0,
+      "capturas": {
+        "fila-tarifa-anterior": "reporte/data/185e6c0d5b246999106ca64409da0ec3c13d5d78.png",
+        "dialogo-ajustar-precio": "reporte/data/20562932dc321179d71de309c839513f3bac3e21.png",
+        "aviso-precio-invalido": "reporte/data/3c21d987aa4f06f15eae1e41cee8f93e4e346150.png",
+        "fila-tarifa-conservada": "reporte/data/185e6c0d5b246999106ca64409da0ec3c13d5d78.png"
+      }
+    },
+    {
+      "id": "CA-U-02",
+      "titulo": "CA-U-02 Ajustar la tarifa de una cancha",
+      "estado": "passed",
+      "duracionMs": 3121,
+      "observado": "Misma cancha ID 11: Bs 80/hr → Bs 1/hr tras recargar.",
+      "original": {
+        "id": 11,
+        "name": "Cancha Robert 248558fb",
+        "pricePerHour": 80,
+        "isActive": true
+      },
+      "nuevaTarifa": 1,
+      "capturas": {
+        "fila-tarifa-anterior": "reporte/data/a3a1d71d8d6ebb13ce16aed9424a5b61bcf27080.png",
+        "dialogo-ajustar-precio": "reporte/data/42c395ecf1fa077155c162d0a5aba0a98c611280.png",
+        "fila-tarifa-nueva": "reporte/data/e33801eae4c0f769d56697e6a488a2118c2c51fb.png"
+      }
+    },
+    {
+      "id": "CA-U-03",
+      "titulo": "CA-U-03 Ajustar la tarifa de una cancha",
+      "estado": "passed",
+      "duracionMs": 3145,
+      "observado": "Misma cancha ID 12: Bs 80/hr → Bs 2/hr tras recargar.",
+      "original": {
+        "id": 12,
+        "name": "Cancha Robert 7fedd1d8",
+        "pricePerHour": 80,
+        "isActive": true
+      },
+      "nuevaTarifa": 2,
+      "capturas": {
+        "fila-tarifa-anterior": "reporte/data/d9f92746cace837c0acef3a3407a455c5afa899b.png",
+        "dialogo-ajustar-precio": "reporte/data/1eee6f173b5120883da7990797c42c0eba20edbe.png",
+        "fila-tarifa-nueva": "reporte/data/5bb91c440e23f030169ab55cb1c8e726961d95de.png"
+      }
+    },
+    {
+      "id": "CA-U-04",
+      "titulo": "CA-U-04 Ajustar la tarifa de una cancha",
+      "estado": "passed",
+      "duracionMs": 3217,
+      "observado": "Misma cancha ID 13: Bs 80/hr → Bs 120/hr tras recargar.",
+      "original": {
+        "id": 13,
+        "name": "Cancha Robert ab2c5a94",
+        "pricePerHour": 80,
+        "isActive": true
+      },
+      "nuevaTarifa": 120,
+      "capturas": {
+        "fila-tarifa-anterior": "reporte/data/3f64050e0d70046687b8eac19581b87f61cd752e.png",
+        "dialogo-ajustar-precio": "reporte/data/1f3af0d331d15d50527a11fb1076ed09cba0adf7.png",
+        "fila-tarifa-nueva": "reporte/data/c395a2933c21b172ba71c347da610bed71cc0313.png"
+      }
+    },
+    {
+      "id": "CA-U-05",
+      "titulo": "CA-U-05 Ajustar la tarifa de una cancha",
+      "estado": "passed",
+      "duracionMs": 3370,
+      "observado": "Aviso «Ingresa un precio por hora válido.». Tras recargar, ID 14 sigue en Bs 150/hr.",
+      "original": {
+        "id": 14,
+        "name": "Cancha Robert 5834e2a5",
+        "pricePerHour": 150,
+        "isActive": true
+      },
+      "nuevaTarifa": 0,
+      "capturas": {
+        "fila-tarifa-anterior": "reporte/data/5245a6c87228a7fb928b7f67fb19d4a7465d05ab.png",
+        "dialogo-ajustar-precio": "reporte/data/ea5252fd9120c7d8f73b77c4cf585889e2998cd1.png",
+        "aviso-precio-invalido": "reporte/data/1faad570ddb99c85f9c475037c0f2c0b55950a13.png",
+        "fila-tarifa-conservada": "reporte/data/5245a6c87228a7fb928b7f67fb19d4a7465d05ab.png"
+      }
+    },
+    {
+      "id": "CA-U-06",
+      "titulo": "CA-U-06 Ajustar la tarifa de una cancha",
+      "estado": "passed",
+      "duracionMs": 3318,
+      "observado": "Misma cancha ID 15: Bs 150/hr → Bs 1/hr tras recargar.",
+      "original": {
+        "id": 15,
+        "name": "Cancha Robert 95b1177f",
+        "pricePerHour": 150,
+        "isActive": true
+      },
+      "nuevaTarifa": 1,
+      "capturas": {
+        "fila-tarifa-anterior": "reporte/data/57b0f11cb0486f22535e2dc7500fa8a1cad90c7a.png",
+        "dialogo-ajustar-precio": "reporte/data/24c47a5c039653c11ea54ec0717afcac361c6f11.png",
+        "fila-tarifa-nueva": "reporte/data/31263ce3f2af3ed9bd9bd97285ca19a62859c478.png"
+      }
+    },
+    {
+      "id": "CA-U-07",
+      "titulo": "CA-U-07 Ajustar la tarifa de una cancha",
+      "estado": "passed",
+      "duracionMs": 2969,
+      "observado": "Misma cancha ID 16: Bs 150/hr → Bs 2/hr tras recargar.",
+      "original": {
+        "id": 16,
+        "name": "Cancha Robert 2dee4dd2",
+        "pricePerHour": 150,
+        "isActive": true
+      },
+      "nuevaTarifa": 2,
+      "capturas": {
+        "fila-tarifa-anterior": "reporte/data/601ad4e0ed9541f658258d05e38622e5a3363fc8.png",
+        "dialogo-ajustar-precio": "reporte/data/36c16b26fd982161faa1f9393b3adf7ec1df6cc4.png",
+        "fila-tarifa-nueva": "reporte/data/2bab31a65b8f4c61eb034d8bf98d349d247a221b.png"
+      }
+    },
+    {
+      "id": "CA-U-08",
+      "titulo": "CA-U-08 Ajustar la tarifa de una cancha",
+      "estado": "passed",
+      "duracionMs": 3320,
+      "observado": "Misma cancha ID 17: Bs 150/hr → Bs 120/hr tras recargar.",
+      "original": {
+        "id": 17,
+        "name": "Cancha Robert f560d135",
+        "pricePerHour": 150,
+        "isActive": true
+      },
+      "nuevaTarifa": 120,
+      "capturas": {
+        "fila-tarifa-anterior": "reporte/data/15b3cbf281861f42c209466b7595b74cd658e4d7.png",
+        "dialogo-ajustar-precio": "reporte/data/0bdb364b20aaadf152077c094a65b6fe27a103fd.png",
+        "fila-tarifa-nueva": "reporte/data/e7c9e547e5947f1411b3f51bd181a4aa4bacb5ef.png"
+      }
+    }
+  ]
+}
