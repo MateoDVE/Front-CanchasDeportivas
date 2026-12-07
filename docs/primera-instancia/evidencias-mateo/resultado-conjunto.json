@@ -1,0 +1,78 @@
+{
+  "inicioBolivia": "2026-12-05T19:16:56.409000-04:00",
+  "frontend": "c1f6b0234ddec1a23d274eabc9ad1616d2ebbfe1",
+  "backend": "3e78d94bcaa4958bd98ceb26d05a1bdfa36bdf37",
+  "motor": "Chromium",
+  "entorno": "Angular y Nest local con repositorios en memoria",
+  "comando": "npm.cmd run test:ui-bdd",
+  "estadisticasPlaywright": {
+    "startTime": "2026-12-05T23:16:56.409Z",
+    "duration": 38308.017,
+    "expected": 3,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "casos": [
+    {
+      "id": "PR-H-01",
+      "estado": "passed",
+      "duracionMs": 5469,
+      "capturas": {
+        "01-bloqueo-temporal": "reporte/data/f6056ec1d7719833a530170e07d514a2a071c0c1.png",
+        "02-en-validacion": "reporte/data/f5b43384e7a9706e7095d0d8462ac7202fe80d76.png",
+        "02-saldo-en-detalle": "reporte/data/8874463ed9023b7788e7f854fcb99d034bad21eb.png",
+        "03-anticipo-aprobado": "reporte/data/aa20e362020fb7c1371a6671bb77b46194e492b4.png",
+        "04-saldo-cero": "reporte/data/9b3fe0dcc72d7c7052ecb40af939343b4cd7bba2.png",
+        "05-anulada": "reporte/data/0c6614b3ae08c220d4c45e23137210d96e3bbf4b.png"
+      },
+      "reserva": {
+        "id": "cb2bf7f3-eb06-455d-9fcb-9eae1b5107c5",
+        "cancha": "Cancha Mateo 832b1629",
+        "fecha": "2026-12-07",
+        "inicio": "09:00",
+        "fin": "09:30"
+      }
+    },
+    {
+      "id": "PR-H-02",
+      "estado": "passed",
+      "duracionMs": 5222,
+      "capturas": {
+        "01-bloqueo-temporal": "reporte/data/a3a890763e58390019c49b9c009cf877eb30b39e.png",
+        "02-en-validacion": "reporte/data/911c442b86eee8e7a394a27bab5dffb62343eb9b.png",
+        "02-saldo-en-detalle": "reporte/data/8b5e38e6630c30998a2d8e9d985f71973beaa761.png",
+        "03-anticipo-aprobado": "reporte/data/5d73c5df3e35abc0ba979d2835e7cda77c1931ed.png",
+        "04-saldo-cero": "reporte/data/87b1150226a4f803c37e77e8b1fc2beaf773d17f.png",
+        "05-anulada": "reporte/data/17111e63432eb3d4d42db51865f5997a633514e5.png"
+      },
+      "reserva": {
+        "id": "494eeb81-f940-4402-a252-b7b8b311c2c7",
+        "cancha": "Cancha Mateo 812c11e0",
+        "fecha": "2026-12-07",
+        "inicio": "10:00",
+        "fin": "11:00"
+      }
+    },
+    {
+      "id": "PR-H-03",
+      "estado": "passed",
+      "duracionMs": 5695,
+      "capturas": {
+        "01-bloqueo-temporal": "reporte/data/00fa5a345277e78805d7a32d7b8abd6e3d25731c.png",
+        "02-en-validacion": "reporte/data/8f13b7520c2edf62477051311706e8f605c4c156.png",
+        "02-saldo-en-detalle": "reporte/data/396104d94470a4f44cb5b38f71823bd675500fd2.png",
+        "03-anticipo-aprobado": "reporte/data/d87d01cddb2d91add608d4f071f8b40e91d12d71.png",
+        "04-saldo-cero": "reporte/data/b13dc0c169341677bef54c1563586c0eb6319c50.png",
+        "05-anulada": "reporte/data/226fdfc415ddf50d053ab2db272c860754b9e52f.png"
+      },
+      "reserva": {
+        "id": "148f8948-ec12-4b71-8853-70a2cef9fede",
+        "cancha": "Cancha Mateo ada13758",
+        "fecha": "2026-12-07",
+        "inicio": "14:00",
+        "fin": "15:30"
+      }
+    }
+  ]
+}

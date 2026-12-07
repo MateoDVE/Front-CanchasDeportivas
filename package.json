@@ -44,6 +44,7 @@
     "test:ui:marcelo:select": "bddgen -c ui-bdd/playwright.marcelo.config.ts && playwright test -c ui-bdd/playwright.marcelo.config.ts --grep CO-S-01",
     "test:ui:marcelo:delete": "bddgen -c ui-bdd/playwright.marcelo.config.ts && playwright test -c ui-bdd/playwright.marcelo.config.ts --grep CO-D-01",
     "test:ui:marcelo:report": "playwright show-report ui-bdd/artifacts/marcelo/html"
+    "test:ui-bdd:report": "playwright show-report ui-bdd/artifacts/html"
   },
   "prettier": {
     "printWidth": 100,

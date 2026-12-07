@@ -12,7 +12,7 @@ Tu bloque entrega tres reservas que atraviesan el mismo recorrido completo con d
 
 ## 3. Qué hacer paso a paso
 
-1. **Habilita la base del equipo.** En la carpeta propuesta `ui-bdd/`, conecta los features en español con los steps y los fixtures. La URL de navegación debe abrir Angular. Configura un reporte que permita abrir los adjuntos de cada caso.
+1. **Habilita la base del equipo.** En la carpeta `ui-bdd/`, conecta los features en español con los steps y los fixtures. La URL de navegación debe abrir Angular. Configura un reporte que permita abrir los adjuntos de cada caso.
 2. **Comparte el primer acceso.** Entrega a Marcelo y Robert la forma de entrar como administrador, dónde registrar sus archivos y el comando de generación. Pídeles que abran «Complejos & Canchas» en el mismo entorno mientras tú completas Reservas.
 3. **Prepara las dos sesiones de reserva.** Usa un contexto del navegador para el cliente y otro para secretaría. Conserva entre los pasos el código de la reserva creada y la fecha seleccionada.
 4. **Automatiza primero PR-H-02.** Escribe el esquema que aparece abajo y enlaza cada acción con el Page Object de la pantalla correspondiente. Comprueba las transiciones sobre el mismo registro. Después incorpora las otras dos filas.
@@ -57,53 +57,63 @@ El total resulta de multiplicar tarifa por horas reservadas. El anticipo equival
 | Cobrar saldo | SecretariaPage | En el turno de la cancha y fecha correctas, pulsar «Cobrar Saldo», elegir efectivo y «Registrar Cobro». Volver al detalle o tarjeta del cliente y comprobar el saldo cero. |
 | Anular | SecretariaPage y MisReservasPage | En el turno pagado, pulsar «Cancelar», escribir el motivo y «Confirmar Cancelación». En el historial del cliente buscar el mismo código y comprobar «Cancelada». |
 
-La pantalla de Mis reservas muestra código, estado, horario, precio total, anticipo requerido y saldo. Para atribuir la aprobación de dinero, conservar también el cambio de estado y la reducción del saldo. El importe rotulado «Anticipo (25%)» por sí solo indica cuánto correspondía pagar. [Vista del cliente](../../src/app/pages/my-reservations/my-reservations.html) · [Acciones de secretaría](../../src/app/pages/secretary/secretary-dashboard.html)
+La pantalla de Mis reservas muestra código, estado, horario, precio total, anticipo requerido y saldo. Para atribuir la aprobación del anticipo, conservar la transición desde «En validación» hasta «Confirmada». El tablero muestra el saldo que secretaría aún debe cobrar. El importe rotulado «Anticipo (25%)» por sí solo indica cuánto correspondía pagar. [Vista del cliente](../../src/app/pages/my-reservations/my-reservations.html) · [Acciones de secretaría](../../src/app/pages/secretary/secretary-dashboard.html)
 
 ## 4. Ejemplo guiado
 
-**PR-H-02, de 10:00 a 11:00.** El cliente elige dos bloques consecutivos y reserva. Anota el código, la cancha y la fecha. Comprueba que el total mostrado sea 100 Bs. Adjunta el comprobante y verifica «En validación». En la otra sesión, aprueba ese anticipo y vuelve a comprobar el estado del cliente. Debe aparecer «Confirmada» y el saldo debe bajar a 75 Bs. En secretaría cobra esos 75 Bs en efectivo y comprueba que el cliente ve 0 Bs pendientes. Recién entonces registra el motivo de anulación y busca «Cancelada» en el historial del mismo código.
+**PR-H-02, de 10:00 a 11:00.** El cliente elige dos bloques consecutivos y reserva. Anota el código, la cancha y la fecha. Comprueba que el total mostrado sea 100 Bs. Adjunta el comprobante y verifica «En validación». En la otra sesión, aprueba ese anticipo y vuelve a comprobar el estado del cliente. Debe aparecer «Confirmada» y el saldo al cobrar debe ser de 75 Bs. En secretaría cobra esos 75 Bs en efectivo y comprueba que el cliente ve 0 Bs pendientes. Recién entonces registra el motivo de anulación y busca «Cancelada» en el historial del mismo código.
 
-Si la bandeja no muestra el comprobante, compara cuenta, fecha y cancha en ambas sesiones. Si ves el importe «Anticipo (25%)» pero el saldo sigue en 100 Bs, revisa el estado antes de afirmar que el pago se validó. Guarda la pantalla exacta en la que se interrumpe el recorrido.
+Si la bandeja no muestra el comprobante, compara cuenta, fecha y cancha en ambas sesiones. En este entorno, la pantalla de pago anticipa el saldo al llegar. Para saber si el comprobante ya se validó, comprueba el estado, la aprobación de secretaría y el importe pendiente del mismo registro. Guarda la pantalla exacta en la que se interrumpe el recorrido.
 
-## 5. Cómo comprobar tu trabajo
+## 5. Cómo ejecutar los escenarios
 
-1. Configurar la URL del frontend y la conexión del frontend al backend de pruebas. Registrar versiones de ambos, navegador, zona horaria y datos iniciales. Mantener los archivos de integración de EC4 separados de la nueva configuración UI.
-2. Compartir la convención de IDs y preparar fixtures para los tres roles. Separar el registro preparado para cada test de los datos reales de los usuarios. Mantener fecha y horario comunes a las dos sesiones de una misma reserva.
-3. Cuando exista la configuración propuesta, generar los tests y listar la suite antes de ejecutarla. Ejemplo de comandos desde la raíz de FrontCanchasDeportivas:
-
-   ```powershell
-   npx.cmd bddgen -c ui-bdd/playwright.config.ts
-   npx.cmd playwright test -c ui-bdd/playwright.config.ts --list
-   ```
-
-   Para repetir una sola entrada:
-
-   ```powershell
-   npx.cmd playwright test -c ui-bdd/playwright.config.ts --grep PR-H-02
-   ```
-
-   Para la corrida del equipo:
-
-   ```powershell
-   npx.cmd playwright test -c ui-bdd/playwright.config.ts
-   ```
-
-   Estas rutas son propuestas para la nueva suite. Entregar a Ostin los comandos efectivamente usados, el reporte archivado y los commits de esa corrida.
-4. Revisar que el listado contenga los 62 IDs diseñados si se mantiene este modelo. Guardar una evidencia por ID y una secuencia de capturas del mismo código de reserva que muestre anticipo aprobado, saldo cero y anulación. Si un caso falla, guardar primer intento y reprueba por separado.
-
-Los comandos de esta guía se ejecutan desde la raíz de `FrontCanchasDeportivas`, después de que Mateo publique la configuración de `ui-bdd/`, el entorno de prueba esté levantado y se hayan generado los tests desde los features. Ante un cambio de Gherkin, volver a generar antes de ejecutar.
-
-Para repetir PR-H-01:
+La suite está implementada en [ui-bdd](../../ui-bdd). Utiliza Node.js 22, Chromium y dos repositorios hermanos llamados `FrontCanchasDeportivas` y `back-canchas-deportivas`. Los comandos siguientes se ejecutan desde la raíz de **FrontCanchasDeportivas**. Para una instalación nueva:
 
 ```powershell
-npx.cmd playwright test -c ui-bdd/playwright.config.ts --grep PR-H-01
+npm.cmd ci --prefix ../back-canchas-deportivas
+npm.cmd ci
+npx.cmd playwright install chromium
 ```
 
-Para repetir PR-H-03:
+Compila el backend antes de la primera corrida y cuando cambie su código:
 
 ```powershell
-npx.cmd playwright test -c ui-bdd/playwright.config.ts --grep PR-H-03
+npm.cmd run build --prefix ../back-canchas-deportivas
 ```
+
+La configuración inicia Angular en localhost:4216 y Nest en localhost:3000, con repositorios en memoria y usuarios de demostración. Ambos puertos deben estar libres. Cada comando inicia y detiene sus servidores. El proceso de Nest carga la configuración de prueba desde un directorio separado del proyecto del backend.
+
+**PR-H-01 · 30 minutos**
+
+```powershell
+npm.cmd run test:ui-bdd -- --grep PR-H-01
+```
+
+**PR-H-02 · 60 minutos**
+
+```powershell
+npm.cmd run test:ui-bdd -- --grep PR-H-02
+```
+
+**PR-H-03 · 90 minutos**
+
+```powershell
+npm.cmd run test:ui-bdd -- --grep PR-H-03
+```
+
+**Corrida integrada de los escenarios implementados**
+
+```powershell
+npm.cmd run test:ui-bdd
+```
+
+**Abrir el reporte de la última corrida local**
+
+```powershell
+npm.cmd run test:ui-bdd:report
+```
+
+Para comprobar el tipado usa `npm.cmd run test:ui-bdd:typecheck`. Para listar los escenarios disponibles usa `npm.cmd run test:ui-bdd -- --list`. Las ejecuciones posteriores reemplazan el directorio de resultados de trabajo. La [entrega para Ostin](evidencias-mateo/README.md) conserva la corrida evaluada.
 
 ## 6. Qué entregar y a quién
 
