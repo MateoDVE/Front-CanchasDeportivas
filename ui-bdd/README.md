@@ -4,6 +4,7 @@ Entrega: Behavior Driven Development con pruebas UI Based y POM — primera inst
 Fecha de ejecución individual: 6 de diciembre de 2026, 19:08:12 (Bolivia)
 Fecha de entrega del curso: 9 de diciembre de 2026
 Resultado individual: 32/32 aprobados (100 %), Chromium, 5,2 minutos.
+Actualización: integración de Marcelo-ui-bdd con main y corrección propuesta de sintaxis JSON en CI. La ejecución de 32 casos corresponde a la versión anterior a esta resolución; falta acreditar la ejecución posterior al merge.
 1. Alcance y cumplimiento de la asignación
 El bloque de Marcelo automatiza la administración de complejos deportivos desde la interfaz de SportReserva. Un administrador puede crear, editar, consultar y deshabilitar complejos. El objetivo es comprobar tanto las operaciones válidas como el rechazo de campos obligatorios vacíos, verificando el estado posterior del registro y del listado.
 Operación	IDs	Diseñados	Aprobados
@@ -25,7 +26,8 @@ Ejecución inicial y ampliación	Validación individual y corrida completa acred
 Registro individual por ID	Incluido en la sección 8
 Capturas de alta válida, edición rechazada y baja	Generación implementada; revisar y archivar adjuntos HTML para entrega
 Alta manual inicial	No consta evidencia independiente de esta actividad
-Commit, sesión/configuración compartida y corrida conjunta con Mateo	Pendiente de acreditación
+Integración de archivos compartidos	Resolución combinada propuesta para package.json, ui-bdd/.gitignore y ui-bdd/tsconfig.json; publicación y validación pendientes de confirmar
+Commit definitivo y corrida conjunta con Mateo	Pendiente de acreditación
 
 
 2. Metodología y diseño de datos
@@ -59,10 +61,12 @@ ui-bdd/
 │   ├── auth.setup.ts
 │   └── complejos.ts
 ├── marcelo.fixtures.ts
+├── playwright.config.ts         # configuración general del equipo
 ├── playwright.marcelo.config.ts
 ├── tsconfig.json
 ├── tsconfig.marcelo.json
 ├── .gitignore
+├── .generated/                 # generado por la suite general
 ├── .features-gen-marcelo/        # generado
 ├── .auth/                       # temporal y privado
 └── artifacts/marcelo/            # generado
@@ -79,7 +83,9 @@ support/auth.ts	Login administrativo por UI, lectura de credenciales de entorno,
 support/auth.setup.ts	Autenticación global, guardado de storageState y eliminación de la sesión temporal.
 marcelo.fixtures.ts	Instancia personalizada de Playwright BDD, Page Object y estado independiente de cada escenario; reutilización de sesión.
 playwright.marcelo.config.ts	Configuración individual, Chromium, un worker, sin reintentos de prueba, generación BDD, autenticación global y reportes.
-tsconfig*.json	Compilación TypeScript estricta y resolución Node16.
+playwright.config.ts	Configuración general incorporada desde main; compatibilidad con los fixtures de Marcelo pendiente de comprobar.
+tsconfig*.json	Configuración común que extiende ../e2e/tsconfig.json, con opciones Node16 y configuración individual específica.
+package.json (raíz)	Conserva scripts EC3, EC4, UI BDD general y nueve scripts individuales de Marcelo.
 .gitignore	Excluye sesión privada, pruebas generadas y artefactos locales.
 
 
@@ -153,6 +159,8 @@ ERR_CONNECTION_REFUSED en frontend/API	Levantar Angular y NestJS simultáneament
 Backend no iniciaba: JWT_SECRET ausente	Configurar una clave local aleatoria, sin versionar secretos.
 Listado inicialmente vacío	Cambiar la comprobación del contenedor de toBeVisible() a toBeAttached(), conservando botón visible y recuento de tarjetas.
 HTTP 429: demasiados intentos de login	Autenticación global y reutilización de storageState; no se modifica el límite de seguridad.
+Conflictos de merge entre Marcelo-ui-bdd y main	Resolución combinada de scripts, exclusiones y opciones TypeScript, sin eliminar la infraestructura del equipo.
+GitHub Actions: EJSONPARSE en npm ci	Corrección propuesta: coma entre propiedades de scripts y reconstrucción del JSON completo. Falta confirmar el resultado de CI.
 
 
 La optimización de autenticación reduce de 32 solicitudes iniciales de login a una normalmente por corrida (96,875 % de reducción teórica, sin reintentos). Cada escenario conserva su propio contexto de navegador. Los tokens y perfiles se guardan temporalmente y se eliminan al finalizar. La corrida final aprobada es consistente con la resolución del bloqueo, aunque el PDF no muestra el número exacto de solicitudes de login ni permite verificar por sí solo la versión final de los archivos.
@@ -180,6 +188,24 @@ Para observar un caso: npx.cmd playwright test -c ui-bdd/playwright.marcelo.conf
 Para filtrar varios IDs en Windows sin problemas de la barra vertical con npx.cmd:
 node .\node_modules\@playwright\test\cli.js test -c ui-bdd/playwright.marcelo.config.ts --grep 'CO-I-06|CO-U-06|CO-S-01|CO-D-01' --headed
 El .env.e2e local debe definir E2E_BASE_URL, E2E_API_URL, E2E_RUN, EC4_ADMIN_EMAIL y EC4_ADMIN_PASSWORD según el entorno. No versionar credenciales ni el archivo de sesión. Reiniciar el backend In-Memory antes de una corrida limpia, sin interrumpir una corrida de otro integrante.
+Scripts npm después de la resolución de conflictos
+Desde la raíz del frontend, con las dependencias instaladas:
+Comando PowerShell	Finalidad
+npm.cmd run test:ui:marcelo:generate	Generar los escenarios individuales
+npm.cmd run test:ui:marcelo:typecheck	Comprobar tipos del bloque de Marcelo
+npm.cmd run test:ui:marcelo:list	Generar y listar los 32 casos
+npm.cmd run test:ui:marcelo	Generar y ejecutar la suite individual
+npm.cmd run test:ui:marcelo:insert	Ejecutar las 15 altas
+npm.cmd run test:ui:marcelo:update	Ejecutar las 15 ediciones
+npm.cmd run test:ui:marcelo:select	Ejecutar la consulta
+npm.cmd run test:ui:marcelo:delete	Ejecutar la baja lógica
+npm.cmd run test:ui:marcelo:report	Abrir el reporte individual
+npm.cmd run test:ui-bdd	Generar y ejecutar la suite general
+npm.cmd run test:ui-bdd:typecheck	Comprobar tipos de la suite general
+npm.cmd run test:ui-bdd:report	Abrir el reporte general
+
+
+Los scripts individuales utilizan ui-bdd/playwright.marcelo.config.ts; los generales utilizan ui-bdd/playwright.config.ts. Los reportes se mantienen en rutas distintas: ui-bdd/artifacts/marcelo/html y ui-bdd/artifacts/html.
 8. Registro de ejecución y matrices completas
 Corrida M-20261206-190812 (identificador documental asignado aquí): 6/12/2026, 19:08:12; Chromium; 32 aprobadas, 0 fallidas, 0 inestables y 0 omitidas; duración total 5,2 minutos. Fuente: Playwright Test Report(4).pdf, página 1. El comando de suite descrito arriba permite reproducirla; el PDF no distingue si se usó --headed. Commits exactos pendientes de consignar.
 
@@ -238,7 +264,9 @@ CO-U-08, intentos iniciales	Bloqueos por navegador, frontend, autenticación y c
 CO-U-08, reprueba individual	1 aprobado, 13.9 s de duración total	Pasted text(20261206-213419).txt (sanitizar antes de compartir)
 Validación inicial de cuatro operaciones, 6/12/2026 18:26:40	CO-I-06, CO-U-06, CO-S-01 y CO-D-01: 4/4, 38 s	Playwright Test Report(3).pdf
 Corrida completa anterior	Bloqueos por límite de login HTTP 429	Reporte anterior, si se archivó; cantidad de afectados no acreditada aquí
-Corrida final, 6/12/2026 19:08:12	32/32, 5.2 min	Playwright Test Report(4).pdf
+Corrida final individual, 6/12/2026 19:08:12	32/32, 5.2 min	Playwright Test Report(4).pdf
+Integración posterior: workflows verificar y escenarios-ec4	Fallaron en npm ci por EJSONPARSE; no llegaron a ejecutar las pruebas	Logs de GitHub Actions compartidos; 7/12/2026 00:06–00:07 UTC (6/12, 20:06–20:07 Bolivia)
+Revalidación tras corrección JSON	Pendiente de acreditar	Nuevo reporte CI y corrida posterior al merge
 
 
 9. Evidencias y entrega a Ostin y Mateo
@@ -264,7 +292,60 @@ git rev-parse HEAD
 git status --short
 git branch --show-current
 Si hay archivos sin commit, dejar constancia de ello: un hash HEAD por sí solo no identifica modificaciones locales. Confirmar el estado del código antes de generar la corrida definitiva que se vinculará al commit. A Mateo se le entregan los 32 IDs, el código integrado y el resultado individual para contrastarlo con los 62 casos del equipo.
-10. Conclusiones y defensa
+10. Integración con main y corrección de integración continua
+10.1 Resolución de conflictos
+Durante la integración de Marcelo-ui-bdd con main se identificaron conflictos en tres archivos. La decisión fue preservar los aportes de ambas ramas, no aceptar una rama completa en detrimento de la otra. Las siguientes son las resoluciones entregadas para aplicar; no se dispone de una copia del commit resultante para verificar su publicación.
+Archivo	Resolución
+package.json	Conservar los nueve scripts individuales de Marcelo y los tres generales de main, además de los scripts previos EC3/EC4. No modificar las versiones de dependencias del archivo compartido.
+ui-bdd/.gitignore	Excluir .auth/, /.generated/, /.features-gen-marcelo/, /.features-gen/, /artifacts/, /test-results/ y /playwright-report/.
+ui-bdd/tsconfig.json	Mantener extends: ../e2e/tsconfig.json, incluir **/*.ts, utilizar ES2022 y resolución Node16, tipos Node, modo estricto y exclusiones de ambas suites.
+
+
+La configuración individual tsconfig.marcelo.json conserva su lista específica de fuentes. La compatibilidad de la configuración TypeScript común con todos los integrantes debe comprobarse con el typecheck general.
+10.2 Error detectado en GitHub Actions
+Los workflows verificar y escenarios-ec4 fallaron durante npm ci, con código de salida 1. El error fue EJSONPARSE, posición 3358, línea 47 columna 5. El fragmento del log identifica la ausencia de una coma después del script del reporte de Marcelo.
+
+Fragmento correcto (dentro de scripts):
+"test:ui:marcelo:report": "playwright show-report ui-bdd/artifacts/marcelo/html",
+"test:ui-bdd": "bddgen -c ui-bdd/playwright.config.ts && playwright test -c ui-bdd/playwright.config.ts",
+"test:ui-bdd:typecheck": "tsc -p ui-bdd/tsconfig.json",
+"test:ui-bdd:report": "playwright show-report ui-bdd/artifacts/html"
+La solución entregada fue un package.json completo con separadores JSON válidos, sin marcadores de conflicto y sin eliminar scripts. Se mantuvieron, entre otras, las versiones declaradas @playwright/test: ^1.65.1, playwright-bdd: 9.2.1, typescript: ~5.9.2 y karma-coverage: ~2.0.3 del archivo más reciente compartido.
+
+Este fallo es de configuración de instalación, no una regresión funcional demostrada en EC4 o en los complejos. No se afirma que CI ya esté en verde.
+10.3 Verificaciones antes de publicar
+node -e "JSON.parse(require('fs').readFileSync('package.json', 'utf8')); console.log('JSON valido')"
+npm.cmd ci
+npm.cmd run test:ui:marcelo:typecheck
+npm.cmd run test:ui-bdd:typecheck
+npm.cmd run test:ec4:typecheck
+npm.cmd run test:ui:marcelo:list
+npx.cmd bddgen -c ui-bdd/playwright.config.ts
+npx.cmd playwright test -c ui-bdd/playwright.config.ts --list
+git diff --name-only --diff-filter=U
+git diff --check
+git status
+Se esperan 32 casos en la configuración individual y 62 en la general cuando estén registrados todos los bloques (Mateo: 3; Marcelo: 32; Robert: 27). La lista general no acredita ejecución funcional. Revisar que la configuración compartida reconozca los fixtures personalizados, evite instancias incompatibles y reutilice la sesión sin provocar HTTP 429. Ejecutar la suite individual nuevamente y coordinar la corrida conjunta con Mateo.
+
+Si el merge sigue abierto, resolver y preparar los tres archivos antes de finalizarlo. Si ya está cerrado y solo resta la corrección JSON, realizar un commit específico:
+git branch --show-current
+git add package.json
+git diff --cached --check
+git commit -m "fix: corregir sintaxis JSON tras merge de UI BDD"
+git push origin Marcelo-ui-bdd
+El último comando supone que la rama actual es Marcelo-ui-bdd; comprobarlo primero. No versionar .env, .env.e2e con credenciales, tokens o sesiones. Confirmar en GitHub Actions que ambos workflows completan sus etapas posteriores a npm ci.
+10.4 Estado de entrega actualizado
+Elemento	Estado
+32 casos individuales y cobertura Pairwise	Acreditados por la corrida del 6/12/2026
+Resolución de tres conflictos	Propuesta completa entregada; commit resultante no verificado
+Corrección JSON	Archivo completo entregado; pendiente acreditar aplicación y CI
+Typecheck posterior al merge	Pendiente de evidencia
+Nueva corrida individual posterior al merge	Pendiente de evidencia
+Corrida conjunta de 62 casos	Pendiente de evidencia
+Capturas y enlaces de commits para Ostin	Pendientes de confirmar
+
+
+11. Conclusiones y defensa
 La implementación individual verificó satisfactoriamente las cuatro operaciones sobre complejos deportivos. Los escenarios negativos comprobaron que los campos obligatorios vacíos impiden cambios no válidos; los positivos comprobaron el guardado, la consulta y la baja lógica. La combinación de Gherkin, POM, Playwright y comprobaciones del estado posterior hace que la ejecución sea reproducible y trazable por ID.
 
 ¿Por qué Pairwise? Para cubrir todos los pares permitidos de niveles entre campos con 15 ejemplos por operación, sin probar todas las combinaciones posibles.
@@ -275,7 +356,7 @@ La implementación individual verificó satisfactoriamente las cuatro operacione
 
 ¿Qué significa Delete? Es una baja lógica: el registro conserva su ID y pasa de ACTIVO a INACTIVO.
 
-Limitaciones: el entorno In-Memory permite verificar la conservación de datos después de recargar la página mientras el servidor sigue activo, no la persistencia duradera en Supabase/PostgreSQL. Los datos del backend se acumulan durante la corrida y se reinician entre corridas; no consta limpieza física por escenario. La configuración global final no fue aportada como archivo para inspección independiente; su descripción se basa en los cambios acordados y el reporte de éxito. Los resultados finales acreditan Chromium, no una matriz multinavegador ni una ejecución conjunta.
+Limitaciones: el entorno In-Memory permite verificar la conservación de datos después de recargar la página mientras el servidor sigue activo, no la persistencia duradera en Supabase/PostgreSQL. Los datos del backend se acumulan durante la corrida y se reinician entre corridas; no consta limpieza física por escenario. La configuración global final no fue aportada como archivo para inspección independiente; su descripción se basa en los cambios acordados y el reporte de éxito. Los resultados finales acreditan Chromium, no una matriz multinavegador ni una ejecución conjunta. La corrección de integración es posterior al reporte de 32/32: no debe atribuirse ese resultado a un commit posterior sin una nueva corrida.
 Fuentes de trabajo
 - 02-marcelo-complejos.md: asignación, acciones y entregables.
 - 04-matrices-pairwise.md: diccionario, restricciones y 30 filas.
@@ -283,3 +364,5 @@ Fuentes de trabajo
 - 06-ostin-guia-del-informe.md: requisitos de trazabilidad y anexos.
 - Archivos TypeScript y HTML revisados durante el desarrollo.
 - Playwright Test Report(3).pdf y Playwright Test Report(4).pdf: resultados individuales.
+- Conflictos de merge y package.json compartidos en la conversación: base de las resoluciones de integración.
+- Logs de GitHub Actions de verificar y escenarios-ec4: evidencia del bloqueo EJSONPARSE.
