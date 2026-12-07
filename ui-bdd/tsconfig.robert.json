@@ -1,7 +1,7 @@
 {
   "extends": "./tsconfig.json",
   "include": [
-    "robert.fixtures.ts",
+    "fixtures.ts",
     "playwright.robert.config.ts",
     "data/canchas.ts",
     "pages/canchas.page.ts",

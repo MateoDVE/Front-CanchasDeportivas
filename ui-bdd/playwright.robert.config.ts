@@ -1,4 +1,5 @@
 import { randomBytes } from 'node:crypto';
+import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { defineConfig, devices } from '@playwright/test';
 import { defineBddConfig } from 'playwright-bdd';
@@ -15,10 +16,12 @@ const angular = process.env['ROBERT_BASE_URL'] || 'http://localhost:4217';
 
 const testDir = defineBddConfig({
   features: './features/canchas.feature',
-  steps: ['./robert.fixtures.ts', './steps/canchas.steps.ts'],
+  steps: ['./fixtures.ts', './steps/canchas.steps.ts'],
   outputDir: './.features-gen-robert',
   language: 'es',
 });
+
+const channel = process.env['E2E_CHANNEL'] || (existsSync('/usr/bin/google-chrome') ? 'chrome' : undefined);
 
 export default defineConfig({
   testDir,
@@ -40,7 +43,13 @@ export default defineConfig({
     screenshot: 'only-on-failure',
     trace: 'retain-on-failure',
   },
-  projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
+  projects: [{
+    name: 'chromium',
+    use: {
+      ...devices['Desktop Chrome'],
+      ...(channel ? { channel } : {}),
+    },
+  }],
   webServer: process.env['ROBERT_BASE_URL']
     ? undefined
     : [
