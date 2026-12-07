@@ -1,0 +1,12 @@
+{
+  "extends": "./tsconfig.json",
+  "include": [
+    "robert.fixtures.ts",
+    "playwright.robert.config.ts",
+    "data/canchas.ts",
+    "pages/canchas.page.ts",
+    "steps/canchas.steps.ts",
+    "support/canchas.ts"
+  ],
+  "exclude": ["../node_modules", ".features-gen-robert", "artifacts"]
+}

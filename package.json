@@ -43,7 +43,16 @@
     "test:ui:marcelo:report": "playwright show-report ui-bdd/artifacts/marcelo/html",
     "test:ui-bdd": "bddgen -c ui-bdd/playwright.config.ts && playwright test -c ui-bdd/playwright.config.ts",
     "test:ui-bdd:typecheck": "tsc -p ui-bdd/tsconfig.json",
-    "test:ui-bdd:report": "playwright show-report ui-bdd/artifacts/html"
+    "test:ui-bdd:report": "playwright show-report ui-bdd/artifacts/html",
+    "test:ui:robert:generate": "bddgen -c ui-bdd/playwright.robert.config.ts",
+    "test:ui:robert:typecheck": "tsc -p ui-bdd/tsconfig.robert.json",
+    "test:ui:robert:list": "bddgen -c ui-bdd/playwright.robert.config.ts && playwright test -c ui-bdd/playwright.robert.config.ts --list",
+    "test:ui:robert": "bddgen -c ui-bdd/playwright.robert.config.ts && playwright test -c ui-bdd/playwright.robert.config.ts",
+    "test:ui:robert:insert": "bddgen -c ui-bdd/playwright.robert.config.ts && playwright test -c ui-bdd/playwright.robert.config.ts --grep CA-I-",
+    "test:ui:robert:update": "bddgen -c ui-bdd/playwright.robert.config.ts && playwright test -c ui-bdd/playwright.robert.config.ts --grep CA-U-",
+    "test:ui:robert:select": "bddgen -c ui-bdd/playwright.robert.config.ts && playwright test -c ui-bdd/playwright.robert.config.ts --grep CA-S-01",
+    "test:ui:robert:delete": "bddgen -c ui-bdd/playwright.robert.config.ts && playwright test -c ui-bdd/playwright.robert.config.ts --grep CA-D-01",
+    "test:ui:robert:report": "playwright show-report ui-bdd/artifacts/robert/html"
   },
   "prettier": {
     "printWidth": 100,
