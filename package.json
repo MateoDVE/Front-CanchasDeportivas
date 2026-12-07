@@ -34,6 +34,16 @@
     "test:ec4:report": "playwright show-report ec4/artifacts/html",
     "test:ui-bdd": "bddgen -c ui-bdd/playwright.config.ts && playwright test -c ui-bdd/playwright.config.ts",
     "test:ui-bdd:typecheck": "tsc -p ui-bdd/tsconfig.json",
+    "test:ui-bdd:report": "playwright show-report ui-bdd/artifacts/html",
+    "test:ui:marcelo:generate": "bddgen -c ui-bdd/playwright.marcelo.config.ts",
+    "test:ui:marcelo:typecheck": "tsc -p ui-bdd/tsconfig.marcelo.json",
+    "test:ui:marcelo:list": "bddgen -c ui-bdd/playwright.marcelo.config.ts && playwright test -c ui-bdd/playwright.marcelo.config.ts --list",
+    "test:ui:marcelo": "bddgen -c ui-bdd/playwright.marcelo.config.ts && playwright test -c ui-bdd/playwright.marcelo.config.ts",
+    "test:ui:marcelo:insert": "bddgen -c ui-bdd/playwright.marcelo.config.ts && playwright test -c ui-bdd/playwright.marcelo.config.ts --grep CO-I-",
+    "test:ui:marcelo:update": "bddgen -c ui-bdd/playwright.marcelo.config.ts && playwright test -c ui-bdd/playwright.marcelo.config.ts --grep CO-U-",
+    "test:ui:marcelo:select": "bddgen -c ui-bdd/playwright.marcelo.config.ts && playwright test -c ui-bdd/playwright.marcelo.config.ts --grep CO-S-01",
+    "test:ui:marcelo:delete": "bddgen -c ui-bdd/playwright.marcelo.config.ts && playwright test -c ui-bdd/playwright.marcelo.config.ts --grep CO-D-01",
+    "test:ui:marcelo:report": "playwright show-report ui-bdd/artifacts/marcelo/html"
     "test:ui-bdd:report": "playwright show-report ui-bdd/artifacts/html"
   },
   "prettier": {
@@ -77,7 +87,7 @@
     "jasmine-core": "~5.9.0",
     "karma": "~6.4.0",
     "karma-chrome-launcher": "~3.2.0",
-    "karma-coverage": "~2.2.0",
+    "karma-coverage": "~2.0.3",
     "karma-jasmine": "~5.1.0",
     "karma-jasmine-html-reporter": "~2.1.0",
     "playwright-bdd": "9.2.1",

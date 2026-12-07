@@ -1,2 +1,15 @@
+# Sesiones de autenticación temporales
+.auth/
+
+# Pruebas generadas del equipo
 /.generated/
+
+# Pruebas generadas de Marcelo
+/.features-gen-marcelo/
+/.features-gen/
+
+# Reportes y evidencias locales
 /artifacts/
+/test-results/
+/playwright-report/
+

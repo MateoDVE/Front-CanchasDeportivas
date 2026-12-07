@@ -1,5 +1,36 @@
 {
   "extends": "../e2e/tsconfig.json",
-  "include": ["**/*.ts"],
-  "exclude": [".generated", "artifacts"]
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "Node16",
+    "moduleResolution": "Node16",
+    "lib": [
+      "ES2022",
+      "DOM",
+      "DOM.Iterable"
+    ],
+    "types": [
+      "node"
+    ],
+    "strict": true,
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "resolveJsonModule": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "forceConsistentCasingInFileNames": true
+  },
+  "include": [
+    "**/*.ts"
+  ],
+  "exclude": [
+    "../node_modules",
+    ".generated",
+    ".features-gen",
+    ".features-gen-marcelo",
+    ".auth",
+    "artifacts",
+    "test-results",
+    "playwright-report"
+  ]
 }

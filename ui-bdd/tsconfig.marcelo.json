@@ -1,0 +1,20 @@
+{
+  "extends": "./tsconfig.json",
+  "include": [
+    "marcelo.fixtures.ts",
+    "playwright.marcelo.config.ts",
+    "data/complejos.ts",
+    "pages/complejos.page.ts",
+    "steps/complejos.steps.ts",
+    "support/complejos.ts",
+    "support/auth.ts",
+    "support/auth.setup.ts"
+  ],
+  "exclude": [
+    "../node_modules",
+    ".features-gen",
+    ".features-gen-marcelo",
+    ".auth",
+    "artifacts"
+  ]
+}
