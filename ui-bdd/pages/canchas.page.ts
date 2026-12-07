@@ -276,6 +276,7 @@ export class CanchasPage {
   // ==================================================
 
   async capturarPantalla(info: TestInfo, nombre: string): Promise<void> {
+    await this.page.evaluate(() => window.scrollTo(0, 0));
     await info.attach(nombre, {
       body: await this.page.screenshot({ fullPage: true, animations: 'disabled' }),
       contentType: 'image/png',

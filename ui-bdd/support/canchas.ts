@@ -3,7 +3,7 @@ import { expect, type APIRequestContext, type TestInfo } from '@playwright/test'
 import {
   CANCHA_MENSAJES,
   COMPLEJOS_PRUEBA,
-  DEPORTE_VISIBLE,
+  DEPORTE_TABLA,
   type CanchaEntrada,
   type CanchaRegistro,
   type ComplejoCodigo,
@@ -104,14 +104,14 @@ export class CanchaSupport {
 
     await this.canchas.verificarFila(nueva.id, {
       nombre: entrada.nombre,
-      deporte: DEPORTE_VISIBLE[entrada.deporte],
+      deporte: DEPORTE_TABLA[entrada.deporte],
       tarifa: entrada.tarifa,
       activa: true,
       portada: entrada.portada,
     });
     estado.observado =
       `Alta visible: ID ${nueva.id} en ${COMPLEJOS_PRUEBA[entrada.complejo].name}, ` +
-      `nombre «${entrada.nombre}», ${DEPORTE_VISIBLE[entrada.deporte]}, Bs ${entrada.tarifa}/hr, ACTIVA` +
+      `nombre «${entrada.nombre}», ${DEPORTE_TABLA[entrada.deporte]}, Bs ${entrada.tarifa}/hr, ACTIVA` +
       (entrada.portada ? ', con portada.' : ', sin portada.');
     await this.adjuntarJson('cancha-creada', { ...nueva, images: nueva.images?.map((i) => i.slice(0, 40) + '…') });
     await this.canchas.capturarFila(this.info, nueva.id, 'fila-alta-persistida');

@@ -14,12 +14,20 @@ export const COMPLEJOS_PRUEBA: Record<ComplejoCodigo, { name: string; location: 
   Sur: { name: 'Complejo Sur', location: 'Av. del Sur 245', contactInfo: '70000020' },
 };
 
-/** Etiqueta visible de cada deporte en el selector y en la tabla. */
+/** Etiqueta visible de cada deporte en el desplegable del formulario de alta. */
 export const DEPORTE_VISIBLE: Record<DeporteCodigo, string> = {
   Futsal: 'Futsal',
   Wally: 'Wally',
   Racket: 'Racket',
   Padel: 'Pádel',
+};
+
+/** Etiqueta que muestra la tabla administrativa (court.courtType guardado). */
+export const DEPORTE_TABLA: Record<DeporteCodigo, string> = {
+  Futsal: 'Futsal',
+  Wally: 'Wally',
+  Racket: 'Racket',
+  Padel: 'Padel',
 };
 
 export const CANCHA_LIMITES = { nombre: 30, tarifaMinima: 1 } as const;
