@@ -1,6 +1,6 @@
 # Registro de ejecución UI de primera instancia
 
-**Estado al 5 de diciembre: 62 casos diseñados, 3 reservas aprobadas en Chromium y 59 casos de los CRUD pendientes.** Mantener una fila por ID. Quien ejecute el caso completa observado, estado y ruta de la evidencia. Ostin contrasta esos datos con el reporte de la misma corrida y los utiliza para elaborar su propia tabla del informe.
+**Estado al 7 de diciembre: 35 casos aprobados (3 reservas y 32 de Complejos), de 62 diseñados. Quedan pendientes las 27 pruebas de Canchas.** Mantener una fila por ID. Quien ejecute el caso completa observado, estado y ruta de la evidencia. Ostin contrasta esos datos con el reporte de la misma corrida y los utiliza para elaborar su propia tabla del informe.
 
 **Datos de la corrida:** fecha y hora de Bolivia, versión del frontend y del backend, entorno, navegador, comando y ruta al reporte archivado. Para una reprueba, conservar el intento anterior y la nueva referencia en la misma fila o en un historial adjunto. Marcar «Aprobado» si el resultado observado coincide con el esperado, incluso cuando el sistema rechaza correctamente una entrada. Usar «Fallido» si difieren, «Bloqueado» si falta una precondición y «Omitido» si el corredor lo saltó.
 
@@ -25,48 +25,48 @@ Los importes de la matriz se expresan en bolivianos. En todos los casos, comprob
 
 | ID | Esperado | Observado | Estado | Evidencia / corrida |
 |---|---|---|---|---|
-| CO-I-01 | Rechazo visible y ninguna alta nueva. | — | Pendiente | — |
-| CO-I-02 | Rechazo visible y ninguna alta nueva. | — | Pendiente | — |
-| CO-I-03 | Rechazo visible y ninguna alta nueva. | — | Pendiente | — |
-| CO-I-04 | Rechazo visible y ninguna alta nueva. | — | Pendiente | — |
-| CO-I-05 | Rechazo visible y ninguna alta nueva. | — | Pendiente | — |
-| CO-I-06 | Alta visible con datos de la fila. | — | Pendiente | — |
-| CO-I-07 | Alta visible con datos de la fila. | — | Pendiente | — |
-| CO-I-08 | Rechazo visible y ninguna alta nueva. | — | Pendiente | — |
-| CO-I-09 | Alta visible con datos de la fila. | — | Pendiente | — |
-| CO-I-10 | Rechazo visible y ninguna alta nueva. | — | Pendiente | — |
-| CO-I-11 | Alta visible con datos de la fila. | — | Pendiente | — |
-| CO-I-12 | Rechazo visible y ninguna alta nueva. | — | Pendiente | — |
-| CO-I-13 | Alta visible con datos de la fila. | — | Pendiente | — |
-| CO-I-14 | Alta visible con datos de la fila. | — | Pendiente | — |
-| CO-I-15 | Rechazo visible y ninguna alta nueva. | — | Pendiente | — |
+| CO-I-01 | Rechazo visible y ninguna alta nueva. | Rechazo visible. No se creó ningún complejo. | Aprobado | [Captura](evidencias-marcelo/CO-I-01.png) |
+| CO-I-02 | Rechazo visible y ninguna alta nueva. | Rechazo visible. No se creó ningún complejo. | Aprobado | [Captura](evidencias-marcelo/CO-I-02.png) |
+| CO-I-03 | Rechazo visible y ninguna alta nueva. | Rechazo visible. No se creó ningún complejo. | Aprobado | [Captura](evidencias-marcelo/CO-I-03.png) |
+| CO-I-04 | Rechazo visible y ninguna alta nueva. | Rechazo visible. No se creó ningún complejo. | Aprobado | [Captura](evidencias-marcelo/CO-I-04.png) |
+| CO-I-05 | Rechazo visible y ninguna alta nueva. | Rechazo visible. No se creó ningún complejo. | Aprobado | [Captura](evidencias-marcelo/CO-I-05.png) |
+| CO-I-06 | Alta visible con datos de la fila. | Alta correcta. ID creado: 1 | Aprobado | [Captura](evidencias-marcelo/CO-I-06.png) |
+| CO-I-07 | Alta visible con datos de la fila. | Alta correcta. ID creado: 2 | Aprobado | [Captura](evidencias-marcelo/CO-I-07.png) |
+| CO-I-08 | Rechazo visible y ninguna alta nueva. | Rechazo visible. No se creó ningún complejo. | Aprobado | [Captura](evidencias-marcelo/CO-I-08.png) |
+| CO-I-09 | Alta visible con datos de la fila. | Alta correcta. ID creado: 3 | Aprobado | [Captura](evidencias-marcelo/CO-I-09.png) |
+| CO-I-10 | Rechazo visible y ninguna alta nueva. | Rechazo visible. No se creó ningún complejo. | Aprobado | [Captura](evidencias-marcelo/CO-I-10.png) |
+| CO-I-11 | Alta visible con datos de la fila. | Alta correcta. ID creado: 4 | Aprobado | [Captura](evidencias-marcelo/CO-I-11.png) |
+| CO-I-12 | Rechazo visible y ninguna alta nueva. | Rechazo visible. No se creó ningún complejo. | Aprobado | [Captura](evidencias-marcelo/CO-I-12.png) |
+| CO-I-13 | Alta visible con datos de la fila. | Alta correcta. ID creado: 5 | Aprobado | [Captura](evidencias-marcelo/CO-I-13.png) |
+| CO-I-14 | Alta visible con datos de la fila. | Alta correcta. ID creado: 6 | Aprobado | [Captura](evidencias-marcelo/CO-I-14.png) |
+| CO-I-15 | Rechazo visible y ninguna alta nueva. | Rechazo visible. No se creó ningún complejo. | Aprobado | [Captura](evidencias-marcelo/CO-I-15.png) |
 
 ## Marcelo · Editar un complejo
 
 | ID | Esperado | Observado | Estado | Evidencia / corrida |
 |---|---|---|---|---|
-| CO-U-01 | Rechazo y conservación de los tres valores originales. | — | Pendiente | — |
-| CO-U-02 | Rechazo y conservación de los tres valores originales. | — | Pendiente | — |
-| CO-U-03 | Rechazo y conservación de los tres valores originales. | — | Pendiente | — |
-| CO-U-04 | Rechazo y conservación de los tres valores originales. | — | Pendiente | — |
-| CO-U-05 | Rechazo y conservación de los tres valores originales. | — | Pendiente | — |
-| CO-U-06 | Mismo complejo con los tres valores de la fila. | — | Pendiente | — |
-| CO-U-07 | Mismo complejo con los tres valores de la fila. | — | Pendiente | — |
-| CO-U-08 | Rechazo y conservación de los tres valores originales. | — | Pendiente | — |
-| CO-U-09 | Mismo complejo con los tres valores de la fila. | — | Pendiente | — |
-| CO-U-10 | Rechazo y conservación de los tres valores originales. | — | Pendiente | — |
-| CO-U-11 | Mismo complejo con los tres valores de la fila. | — | Pendiente | — |
-| CO-U-12 | Rechazo y conservación de los tres valores originales. | — | Pendiente | — |
-| CO-U-13 | Mismo complejo con los tres valores de la fila. | — | Pendiente | — |
-| CO-U-14 | Mismo complejo con los tres valores de la fila. | — | Pendiente | — |
-| CO-U-15 | Rechazo y conservación de los tres valores originales. | — | Pendiente | — |
+| CO-U-01 | Rechazo y conservación de los tres valores originales. | Edición rechazada. ID 7 conserva sus datos. | Aprobado | [Captura](evidencias-marcelo/CO-U-01.png) |
+| CO-U-02 | Rechazo y conservación de los tres valores originales. | Edición rechazada. ID 8 conserva sus datos. | Aprobado | [Captura](evidencias-marcelo/CO-U-02.png) |
+| CO-U-03 | Rechazo y conservación de los tres valores originales. | Edición rechazada. ID 9 conserva sus datos. | Aprobado | [Captura](evidencias-marcelo/CO-U-03.png) |
+| CO-U-04 | Rechazo y conservación de los tres valores originales. | Edición rechazada. ID 10 conserva sus datos. | Aprobado | [Captura](evidencias-marcelo/CO-U-04.png) |
+| CO-U-05 | Rechazo y conservación de los tres valores originales. | Edición rechazada. ID 11 conserva sus datos. | Aprobado | [Captura](evidencias-marcelo/CO-U-05.png) |
+| CO-U-06 | Mismo complejo con los tres valores de la fila. | Edición persistida en el mismo ID 12 | Aprobado | [Captura](evidencias-marcelo/CO-U-06.png) |
+| CO-U-07 | Mismo complejo con los tres valores de la fila. | Edición persistida en el mismo ID 13 | Aprobado | [Captura](evidencias-marcelo/CO-U-07.png) |
+| CO-U-08 | Rechazo y conservación de los tres valores originales. | Edición rechazada. ID 14 conserva sus datos. | Aprobado | [Captura](evidencias-marcelo/CO-U-08.png) |
+| CO-U-09 | Mismo complejo con los tres valores de la fila. | Edición persistida en el mismo ID 15 | Aprobado | [Captura](evidencias-marcelo/CO-U-09.png) |
+| CO-U-10 | Rechazo y conservación de los tres valores originales. | Edición rechazada. ID 16 conserva sus datos. | Aprobado | [Captura](evidencias-marcelo/CO-U-10.png) |
+| CO-U-11 | Mismo complejo con los tres valores de la fila. | Edición persistida en el mismo ID 17 | Aprobado | [Captura](evidencias-marcelo/CO-U-11.png) |
+| CO-U-12 | Rechazo y conservación de los tres valores originales. | Edición rechazada. ID 18 conserva sus datos. | Aprobado | [Captura](evidencias-marcelo/CO-U-12.png) |
+| CO-U-13 | Mismo complejo con los tres valores de la fila. | Edición persistida en el mismo ID 19 | Aprobado | [Captura](evidencias-marcelo/CO-U-13.png) |
+| CO-U-14 | Mismo complejo con los tres valores de la fila. | Edición persistida en el mismo ID 20 | Aprobado | [Captura](evidencias-marcelo/CO-U-14.png) |
+| CO-U-15 | Rechazo y conservación de los tres valores originales. | Edición rechazada. ID 21 conserva sus datos. | Aprobado | [Captura](evidencias-marcelo/CO-U-15.png) |
 
 ## Marcelo · Consulta y baja
 
 | ID | Esperado | Observado | Estado | Evidencia / corrida |
 |---|---|---|---|---|
-| CO-S-01 | Tarjeta del complejo con nombre, ubicación, contacto y estado ACTIVO. | — | Pendiente | — |
-| CO-D-01 | El mismo complejo queda INACTIVO tras recargar. | — | Pendiente | — |
+| CO-S-01 | Tarjeta del complejo con nombre, ubicación, contacto y estado ACTIVO. | Complejo 22 consultado en estado ACTIVO. | Aprobado | [Captura](evidencias-marcelo/CO-S-01.png) |
+| CO-D-01 | El mismo complejo queda INACTIVO tras recargar. | Baja lógica correcta. ID 23 INACTIVO. | Aprobado | [Captura](evidencias-marcelo/CO-D-01.png) |
 
 ## Robert · Crear una cancha
 

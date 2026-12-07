@@ -1,0 +1,387 @@
+{
+  "inicioUTC": "2026-12-07T20:58:59.631Z",
+  "duracionMs": 122556.76599999999,
+  "estados": {
+    "CO-S-01": "passed",
+    "CO-D-01": "passed",
+    "CO-I-01": "passed",
+    "CO-I-02": "passed",
+    "CO-I-03": "passed",
+    "CO-I-04": "passed",
+    "CO-I-05": "passed",
+    "CO-I-06": "passed",
+    "CO-I-07": "passed",
+    "CO-I-08": "passed",
+    "CO-I-09": "passed",
+    "CO-I-10": "passed",
+    "CO-I-11": "passed",
+    "CO-I-12": "passed",
+    "CO-I-13": "passed",
+    "CO-I-14": "passed",
+    "CO-I-15": "passed",
+    "CO-U-01": "passed",
+    "CO-U-02": "passed",
+    "CO-U-03": "passed",
+    "CO-U-04": "passed",
+    "CO-U-05": "passed",
+    "CO-U-06": "passed",
+    "CO-U-07": "passed",
+    "CO-U-08": "passed",
+    "CO-U-09": "passed",
+    "CO-U-10": "passed",
+    "CO-U-11": "passed",
+    "CO-U-12": "passed",
+    "CO-U-13": "passed",
+    "CO-U-14": "passed",
+    "CO-U-15": "passed",
+    "PR-H-01": "passed",
+    "PR-H-02": "passed",
+    "PR-H-03": "passed"
+  },
+  "complejos": {
+    "CO-S-01": {
+      "observado": "Complejo 22 consultado en estado ACTIVO.",
+      "idOriginal": 22,
+      "entrada": null,
+      "adjunto": "consulta-complejo-id-22",
+      "duracionMs": 1546
+    },
+    "CO-D-01": {
+      "observado": "Baja lógica correcta. ID 23 INACTIVO.",
+      "idOriginal": 23,
+      "entrada": null,
+      "adjunto": "baja-logica-persistida-id-23",
+      "duracionMs": 2498
+    },
+    "CO-I-01": {
+      "observado": "Rechazo visible. No se creó ningún complejo.",
+      "idOriginal": null,
+      "entrada": {
+        "name": "",
+        "location": "U",
+        "contactInfo": "C"
+      },
+      "adjunto": "listado-sin-alta-nueva",
+      "duracionMs": 2052
+    },
+    "CO-I-02": {
+      "observado": "Rechazo visible. No se creó ningún complejo.",
+      "idOriginal": null,
+      "entrada": {
+        "name": "",
+        "location": "Av. del Sur 245",
+        "contactInfo": "70000001"
+      },
+      "adjunto": "listado-sin-alta-nueva",
+      "duracionMs": 1824
+    },
+    "CO-I-03": {
+      "observado": "Rechazo visible. No se creó ningún complejo.",
+      "idOriginal": null,
+      "entrada": {
+        "name": "",
+        "location": "UUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUU",
+        "contactInfo": "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC"
+      },
+      "adjunto": "listado-sin-alta-nueva",
+      "duracionMs": 1789
+    },
+    "CO-I-04": {
+      "observado": "Rechazo visible. No se creó ningún complejo.",
+      "idOriginal": null,
+      "entrada": {
+        "name": "N",
+        "location": "",
+        "contactInfo": "C"
+      },
+      "adjunto": "listado-sin-alta-nueva",
+      "duracionMs": 1772
+    },
+    "CO-I-05": {
+      "observado": "Rechazo visible. No se creó ningún complejo.",
+      "idOriginal": null,
+      "entrada": {
+        "name": "N",
+        "location": "U",
+        "contactInfo": ""
+      },
+      "adjunto": "listado-sin-alta-nueva",
+      "duracionMs": 1821
+    },
+    "CO-I-06": {
+      "observado": "Alta correcta. ID creado: 1",
+      "idOriginal": null,
+      "entrada": {
+        "name": "N",
+        "location": "Av. del Sur 245",
+        "contactInfo": "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC"
+      },
+      "adjunto": "alta-persistida-id-1",
+      "duracionMs": 1659
+    },
+    "CO-I-07": {
+      "observado": "Alta correcta. ID creado: 2",
+      "idOriginal": null,
+      "entrada": {
+        "name": "N",
+        "location": "UUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUU",
+        "contactInfo": "70000001"
+      },
+      "adjunto": "alta-persistida-id-2",
+      "duracionMs": 1784
+    },
+    "CO-I-08": {
+      "observado": "Rechazo visible. No se creó ningún complejo.",
+      "idOriginal": null,
+      "entrada": {
+        "name": "Complejo Central",
+        "location": "",
+        "contactInfo": "70000001"
+      },
+      "adjunto": "listado-sin-alta-nueva",
+      "duracionMs": 2160
+    },
+    "CO-I-09": {
+      "observado": "Alta correcta. ID creado: 3",
+      "idOriginal": null,
+      "entrada": {
+        "name": "Complejo Central",
+        "location": "U",
+        "contactInfo": "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC"
+      },
+      "adjunto": "alta-persistida-id-3",
+      "duracionMs": 1755
+    },
+    "CO-I-10": {
+      "observado": "Rechazo visible. No se creó ningún complejo.",
+      "idOriginal": null,
+      "entrada": {
+        "name": "Complejo Central",
+        "location": "Av. del Sur 245",
+        "contactInfo": ""
+      },
+      "adjunto": "listado-sin-alta-nueva",
+      "duracionMs": 2092
+    },
+    "CO-I-11": {
+      "observado": "Alta correcta. ID creado: 4",
+      "idOriginal": null,
+      "entrada": {
+        "name": "Complejo Central",
+        "location": "UUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUU",
+        "contactInfo": "C"
+      },
+      "adjunto": "alta-persistida-id-4",
+      "duracionMs": 1636
+    },
+    "CO-I-12": {
+      "observado": "Rechazo visible. No se creó ningún complejo.",
+      "idOriginal": null,
+      "entrada": {
+        "name": "NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN",
+        "location": "",
+        "contactInfo": "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC"
+      },
+      "adjunto": "listado-sin-alta-nueva",
+      "duracionMs": 2109
+    },
+    "CO-I-13": {
+      "observado": "Alta correcta. ID creado: 5",
+      "idOriginal": null,
+      "entrada": {
+        "name": "NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN",
+        "location": "U",
+        "contactInfo": "70000001"
+      },
+      "adjunto": "alta-persistida-id-5",
+      "duracionMs": 2175
+    },
+    "CO-I-14": {
+      "observado": "Alta correcta. ID creado: 6",
+      "idOriginal": null,
+      "entrada": {
+        "name": "NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN",
+        "location": "Av. del Sur 245",
+        "contactInfo": "C"
+      },
+      "adjunto": "alta-persistida-id-6",
+      "duracionMs": 1711
+    },
+    "CO-I-15": {
+      "observado": "Rechazo visible. No se creó ningún complejo.",
+      "idOriginal": null,
+      "entrada": {
+        "name": "NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN",
+        "location": "UUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUU",
+        "contactInfo": ""
+      },
+      "adjunto": "listado-sin-alta-nueva",
+      "duracionMs": 2216
+    },
+    "CO-U-01": {
+      "observado": "Edición rechazada. ID 7 conserva sus datos.",
+      "idOriginal": 7,
+      "entrada": {
+        "name": "",
+        "location": "U",
+        "contactInfo": "C"
+      },
+      "adjunto": "datos-originales-conservados-id-7",
+      "duracionMs": 2719
+    },
+    "CO-U-02": {
+      "observado": "Edición rechazada. ID 8 conserva sus datos.",
+      "idOriginal": 8,
+      "entrada": {
+        "name": "",
+        "location": "Av. del Sur 245",
+        "contactInfo": "70000001"
+      },
+      "adjunto": "datos-originales-conservados-id-8",
+      "duracionMs": 2640
+    },
+    "CO-U-03": {
+      "observado": "Edición rechazada. ID 9 conserva sus datos.",
+      "idOriginal": 9,
+      "entrada": {
+        "name": "",
+        "location": "UUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUU",
+        "contactInfo": "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC"
+      },
+      "adjunto": "datos-originales-conservados-id-9",
+      "duracionMs": 3117
+    },
+    "CO-U-04": {
+      "observado": "Edición rechazada. ID 10 conserva sus datos.",
+      "idOriginal": 10,
+      "entrada": {
+        "name": "N",
+        "location": "",
+        "contactInfo": "C"
+      },
+      "adjunto": "datos-originales-conservados-id-10",
+      "duracionMs": 2540
+    },
+    "CO-U-05": {
+      "observado": "Edición rechazada. ID 11 conserva sus datos.",
+      "idOriginal": 11,
+      "entrada": {
+        "name": "N",
+        "location": "U",
+        "contactInfo": ""
+      },
+      "adjunto": "datos-originales-conservados-id-11",
+      "duracionMs": 2566
+    },
+    "CO-U-06": {
+      "observado": "Edición persistida en el mismo ID 12",
+      "idOriginal": 12,
+      "entrada": {
+        "name": "N",
+        "location": "Av. del Sur 245",
+        "contactInfo": "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC"
+      },
+      "adjunto": "edicion-persistida-id-12",
+      "duracionMs": 2291
+    },
+    "CO-U-07": {
+      "observado": "Edición persistida en el mismo ID 13",
+      "idOriginal": 13,
+      "entrada": {
+        "name": "N",
+        "location": "UUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUU",
+        "contactInfo": "70000001"
+      },
+      "adjunto": "edicion-persistida-id-13",
+      "duracionMs": 2429
+    },
+    "CO-U-08": {
+      "observado": "Edición rechazada. ID 14 conserva sus datos.",
+      "idOriginal": 14,
+      "entrada": {
+        "name": "Complejo Central",
+        "location": "",
+        "contactInfo": "70000001"
+      },
+      "adjunto": "datos-originales-conservados-id-14",
+      "duracionMs": 2763
+    },
+    "CO-U-09": {
+      "observado": "Edición persistida en el mismo ID 15",
+      "idOriginal": 15,
+      "entrada": {
+        "name": "Complejo Central",
+        "location": "U",
+        "contactInfo": "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC"
+      },
+      "adjunto": "edicion-persistida-id-15",
+      "duracionMs": 2205
+    },
+    "CO-U-10": {
+      "observado": "Edición rechazada. ID 16 conserva sus datos.",
+      "idOriginal": 16,
+      "entrada": {
+        "name": "Complejo Central",
+        "location": "Av. del Sur 245",
+        "contactInfo": ""
+      },
+      "adjunto": "datos-originales-conservados-id-16",
+      "duracionMs": 2789
+    },
+    "CO-U-11": {
+      "observado": "Edición persistida en el mismo ID 17",
+      "idOriginal": 17,
+      "entrada": {
+        "name": "Complejo Central",
+        "location": "UUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUU",
+        "contactInfo": "C"
+      },
+      "adjunto": "edicion-persistida-id-17",
+      "duracionMs": 2570
+    },
+    "CO-U-12": {
+      "observado": "Edición rechazada. ID 18 conserva sus datos.",
+      "idOriginal": 18,
+      "entrada": {
+        "name": "NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN",
+        "location": "",
+        "contactInfo": "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC"
+      },
+      "adjunto": "datos-originales-conservados-id-18",
+      "duracionMs": 2801
+    },
+    "CO-U-13": {
+      "observado": "Edición persistida en el mismo ID 19",
+      "idOriginal": 19,
+      "entrada": {
+        "name": "NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN",
+        "location": "U",
+        "contactInfo": "70000001"
+      },
+      "adjunto": "edicion-persistida-id-19",
+      "duracionMs": 2415
+    },
+    "CO-U-14": {
+      "observado": "Edición persistida en el mismo ID 20",
+      "idOriginal": 20,
+      "entrada": {
+        "name": "NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN",
+        "location": "Av. del Sur 245",
+        "contactInfo": "C"
+      },
+      "adjunto": "edicion-persistida-id-20",
+      "duracionMs": 2430
+    },
+    "CO-U-15": {
+      "observado": "Edición rechazada. ID 21 conserva sus datos.",
+      "idOriginal": 21,
+      "entrada": {
+        "name": "NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN",
+        "location": "UUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUU",
+        "contactInfo": ""
+      },
+      "adjunto": "datos-originales-conservados-id-21",
+      "duracionMs": 3066
+    }
+  }
+}

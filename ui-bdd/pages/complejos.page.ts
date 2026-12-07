@@ -547,15 +547,15 @@ async leerListado(): Promise<ComplexCardData[]> {
 
   async capturarTarjeta(
     info: TestInfo,
-    data: ComplexData,
+    data: ComplexData & { id: number },
     name: string,
   ): Promise<void> {
-    const tarjeta = this.localizarTarjeta(data)
-      .first();
+    const tarjeta = this.localizarTarjeta(data).and(this.page.getByTestId('complejo-' + data.id));
+    await expect(tarjeta).toHaveCount(1);
 
     await expect(tarjeta).toBeVisible();
 
-    await info.attach(name, {
+    await info.attach(name + '-id-' + data.id, {
       body: await tarjeta.screenshot({
         animations: 'disabled',
       }),

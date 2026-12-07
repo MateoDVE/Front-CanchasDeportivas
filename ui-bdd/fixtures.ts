@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { expect, type APIRequestContext, type BrowserContext, type Page } from '@playwright/test';
-import { createBdd, test as base } from 'playwright-bdd';
+import { createBdd } from 'playwright-bdd';
+import { complexTest as base } from './marcelo.fixtures';
 import { boliviaDate, demoLogin, type Role } from '../e2e/helpers/app';
 import { readJson } from '../ec4/support/http';
 import { CanchaDetallePage } from './pages/cancha-detalle.page';
@@ -45,7 +46,9 @@ export const test = base.extend<{
     }
   }, { scope: 'worker', timeout: 150_000 }],
 
-  storageState: async ({ sesiones }, use) => { await use(sesiones.estados.CLIENTE); },
+  storageState: async ({ sesiones }, use, info) => {
+    await use(info.tags.includes('@complejos') ? sesiones.estados.ADMIN : sesiones.estados.CLIENTE);
+  },
   adminPage: async ({ browser, sesiones, baseURL }, use) => {
     const page = await browser.newPage({ baseURL, storageState: sesiones.estados.ADMIN, timezoneId: 'America/La_Paz' });
     try { await use(page); } finally { await page.close(); }

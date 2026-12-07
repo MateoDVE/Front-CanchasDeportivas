@@ -242,7 +242,7 @@ async prepararComplejo(): Promise<ComplexRecord> {
 
     await this.complejos.capturarTarjeta(
       this.info,
-      input,
+      nuevos[0],
       'alta-persistida',
     );
   }
@@ -326,7 +326,7 @@ async prepararComplejo(): Promise<ComplexRecord> {
 
     await this.complejos.capturarTarjeta(
       this.info,
-      input,
+      persisted,
       'edicion-persistida',
     );
   }

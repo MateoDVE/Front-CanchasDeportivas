@@ -34,7 +34,7 @@
     "test:ec4:report": "playwright show-report ec4/artifacts/html",
     "test:ui:marcelo:generate": "bddgen -c ui-bdd/playwright.marcelo.config.ts",
     "test:ui:marcelo:typecheck": "tsc -p ui-bdd/tsconfig.marcelo.json",
-    "test:ui:marcelo:list": "bddgen -c ui-bdd/playwright.marcelo.config.ts && playwright test -c ui-bdd/playwright.marcelo.config.ts --list",
+    "test:ui:marcelo:list": "bddgen -c ui-bdd/playwright.marcelo.config.ts && playwright test -c ui-bdd/playwright.marcelo.config.ts --list --reporter=list",
     "test:ui:marcelo": "bddgen -c ui-bdd/playwright.marcelo.config.ts && playwright test -c ui-bdd/playwright.marcelo.config.ts",
     "test:ui:marcelo:insert": "bddgen -c ui-bdd/playwright.marcelo.config.ts && playwright test -c ui-bdd/playwright.marcelo.config.ts --grep CO-I-",
     "test:ui:marcelo:update": "bddgen -c ui-bdd/playwright.marcelo.config.ts && playwright test -c ui-bdd/playwright.marcelo.config.ts --grep CO-U-",
@@ -42,6 +42,7 @@
     "test:ui:marcelo:delete": "bddgen -c ui-bdd/playwright.marcelo.config.ts && playwright test -c ui-bdd/playwright.marcelo.config.ts --grep CO-D-01",
     "test:ui:marcelo:report": "playwright show-report ui-bdd/artifacts/marcelo/html",
     "test:ui-bdd": "bddgen -c ui-bdd/playwright.config.ts && playwright test -c ui-bdd/playwright.config.ts",
+    "test:ui-bdd:list": "bddgen -c ui-bdd/playwright.config.ts && playwright test -c ui-bdd/playwright.config.ts --list --reporter=list",
     "test:ui-bdd:typecheck": "tsc -p ui-bdd/tsconfig.json",
     "test:ui-bdd:report": "playwright show-report ui-bdd/artifacts/html"
   },

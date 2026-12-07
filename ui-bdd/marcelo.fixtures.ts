@@ -1,6 +1,5 @@
 import {
   test as base,
-  createBdd,
 } from 'playwright-bdd';
 
 import {
@@ -21,7 +20,7 @@ interface MarceloFixtures {
   complexState: ComplexScenarioState;
 }
 
-export const test = base.extend<MarceloFixtures>({
+export const complexTest = base.extend<MarceloFixtures>({
   complejosPage: async ({ page }, use) => {
     console.log(
       '[FIXTURE] Utilizando sesión administrativa guardada...',
@@ -72,9 +71,3 @@ export const test = base.extend<MarceloFixtures>({
     await use(state);
   },
 });
-
-export const {
-  Given,
-  When,
-  Then,
-} = createBdd(test);

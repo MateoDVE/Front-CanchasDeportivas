@@ -196,7 +196,7 @@
 
         <div class="complexes-grid">
           @for(comp of complexes(); track comp.id){
-            <div class="complex-card" [class.inactive]="!comp.isActive">
+            <div class="complex-card" [attr.data-testid]="'complejo-' + comp.id" [class.inactive]="!comp.isActive">
               <div class="complex-card-header">
                 <div>
                   <h3>{{ comp.name }}</h3>

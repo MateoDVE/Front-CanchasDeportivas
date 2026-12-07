@@ -4,7 +4,7 @@ import {
   Given,
   When,
   Then,
-} from '../marcelo.fixtures';
+} from '../fixtures';
 
 import {
   decodeComplexData,

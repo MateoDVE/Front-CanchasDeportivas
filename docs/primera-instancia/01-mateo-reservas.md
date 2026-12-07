@@ -113,7 +113,7 @@ npm.cmd run test:ui-bdd
 npm.cmd run test:ui-bdd:report
 ```
 
-Para comprobar el tipado usa `npm.cmd run test:ui-bdd:typecheck`. Para listar los escenarios disponibles usa `npm.cmd run test:ui-bdd -- --list`. Las ejecuciones posteriores reemplazan el directorio de resultados de trabajo. La [entrega para Ostin](evidencias-mateo/README.md) conserva la corrida evaluada.
+Para comprobar el tipado usa `npm.cmd run test:ui-bdd:typecheck`. Para listar los escenarios disponibles usa `npm.cmd run test:ui-bdd:list`. Las ejecuciones posteriores reemplazan el directorio de resultados de trabajo. La [entrega para Ostin](evidencias-mateo/README.md) conserva la corrida evaluada.
 
 ## 6. Qué entregar y a quién
 

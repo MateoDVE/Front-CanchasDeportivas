@@ -6,6 +6,7 @@ import { defineBddConfig } from 'playwright-bdd';
 const frontend = resolve(__dirname, '..');
 const output = resolve(__dirname, 'artifacts');
 const angular = 'http://localhost:4216';
+const probeHost = process.env['UI_BDD_PROBE_HOST'] || 'localhost';
 const testDir = defineBddConfig({
   features: 'features/**/*.feature',
   steps: ['fixtures.ts', 'steps/**/*.steps.ts'],
@@ -20,7 +21,7 @@ export default defineConfig({
   timeout: 90_000,
   expect: { timeout: 12_000 },
   outputDir: resolve(output, 'test-results'),
-  reporter: [
+  reporter: process.argv.includes('--list') ? 'list' : [
     ['list'],
     ['html', { outputFolder: resolve(output, 'html'), open: 'never' }],
     ['json', { outputFile: resolve(output, 'resultados.json') }],
@@ -31,7 +32,7 @@ export default defineConfig({
       // La URL de desarrollo de Angular apunta al puerto 3000. El proceso propio evita usar datos compartidos.
       command: `"${process.execPath}" "${resolve(frontend, '../back-canchas-deportivas/dist/main.js')}"`,
       cwd: __dirname,
-      url: 'http://localhost:3000',
+      url: 'http://' + probeHost + ':3000',
       reuseExistingServer: false,
       env: {
         NODE_ENV: 'test', PORT: '3000', JWT_SECRET: randomBytes(32).toString('hex'),
@@ -42,7 +43,7 @@ export default defineConfig({
     {
       command: `"${process.execPath}" node_modules/@angular/cli/bin/ng.js serve --host localhost --port 4216`,
       cwd: frontend,
-      url: angular,
+      url: 'http://' + probeHost + ':4216',
       reuseExistingServer: false,
       timeout: 120_000,
       env: { NG_CLI_ANALYTICS: 'false' },

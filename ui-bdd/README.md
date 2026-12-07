@@ -1,3 +1,23 @@
+# Resultado conjunto del 7 de diciembre de 2026
+
+La ejecución local en Chromium empezó a las 16:58 (Bolivia) y terminó en 2 min 3 s. Pasaron los 32 casos de Complejos de Marcelo y las 3 reservas de Mateo. Playwright registró cero fallos, omisiones y casos inestables. Ambas configuraciones pasaron la comprobación TypeScript.
+
+El [registro por escenario](../docs/primera-instancia/05-registro-de-ejecucion.md) enlaza las capturas. El [resumen de la corrida](../docs/primera-instancia/evidencias-marcelo/corrida.json) contiene los resultados de los 35 casos y los datos observados de los 32 de Complejos.
+
+Para reproducir la corrida en este equipo se usó la interfaz local IPv6 porque otro servicio respondía en el puerto 3000 por IPv4.
+
+```powershell
+$env:UI_BDD_PROBE_HOST = '[::1]'
+$env:E2E_API_URL = 'http://[::1]:3000/api/v1'
+npm.cmd run test:ui-bdd -- --max-failures=1
+```
+
+Para consultar los casos registrados conservando la evidencia de ejecución, usar `npm run test:ui-bdd:list` o `npm run test:ui:marcelo:list`.
+
+## Registro histórico de la corrida individual del 6 de diciembre
+
+Las cifras y los pendientes que siguen corresponden al registro individual previo a la verificación conjunta.
+
 SportReserva — Pruebas UI BDD de complejos deportivos
 Responsable: Marcelo
 Entrega: Behavior Driven Development con pruebas UI Based y POM — primera instancia

@@ -38,7 +38,7 @@ const testDir = defineBddConfig({
   features: './features/complejos.feature',
 
   steps: [
-    './marcelo.fixtures.ts',
+    './fixtures.ts',
     './steps/complejos.steps.ts',
   ],
 
