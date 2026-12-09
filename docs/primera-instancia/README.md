@@ -1,5 +1,7 @@
 # SportReserva · Plan de trabajo de primera instancia
 
+Para preparar la demostración, consulta la [guía de comandos, código y cobertura](README-defensa-comandos.md).
+
 **Entrega del curso: miércoles 9 de diciembre de 2026.** El equipo continúa con SportReserva y prepara pruebas de interfaz con Playwright, Gherkin y el patrón Page Object Model (POM). El alcance comprende la reserva de una cancha con su pago y anulación y los CRUD de Complejos y Canchas. Ostin redacta el informe desde cero. Cada integrante entrega el PDF que solicita la consigna.
 
 ## Implementación disponible
