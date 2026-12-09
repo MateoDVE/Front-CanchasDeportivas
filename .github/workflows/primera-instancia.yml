@@ -1,0 +1,60 @@
+name: Primera instancia · Reservas, complejos y canchas
+
+on:
+  push:
+    branches: [main, Dev]
+  pull_request:
+    branches: [main, Dev]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  escenarios-ui:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: frontend
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: MateoDVE/Back-CanchasDeportivas
+          ref: main
+          path: back-canchas-deportivas
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            frontend/package-lock.json
+            back-canchas-deportivas/package-lock.json
+      - name: Preparar la API local en memoria
+        working-directory: back-canchas-deportivas
+        run: |
+          git rev-parse HEAD >> "$GITHUB_STEP_SUMMARY"
+          npm ci
+          npm run build
+      - name: Preparar la suite de primera instancia
+        run: |
+          npm ci
+          npm run test:ui-bdd:typecheck
+          npx playwright install --with-deps chromium
+      - name: Ejecutar reservas, complejos y canchas en Chromium
+        env:
+          TZ: America/La_Paz
+        run: npm run test:ui-bdd
+      - name: Guardar reporte HTML, capturas adjuntas y resultados por escenario
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: primera-instancia-playwright
+          path: |
+            frontend/ui-bdd/artifacts/html
+            frontend/ui-bdd/artifacts/resultados.json
